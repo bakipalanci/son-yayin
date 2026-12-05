@@ -10,7 +10,7 @@ def icon(n,path):
     im.resize((n,n),Image.LANCZOS).save('site/'+path)
 for n,p in [(192,'icon-192.png'),(512,'icon-512.png'),(180,'apple-touch-icon.png')]:icon(n,p)
 json.dump({"id":"/","name":"Son Yayın – Kayıp Dosyaları","short_name":"Son Yayın","lang":"tr","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#07080d","theme_color":"#07080d","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open('site/manifest.webmanifest','w'),ensure_ascii=False)
-open('site/sw.js','w').write('''const C='son-yayin-v3',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
+open('site/sw.js','w').write('''const C='son-yayin-v4',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
@@ -38,7 +38,7 @@ def rep(a,n):
     assert s.count(a)==1,a
     s=s.replace(a,n)
 rep("function next(){hud();if(!queue.length)return endChapter();const s=queue.shift();STEP[s.t](s)}",
- "function next(){hud();if(!queue.length)return endChapter();S.ch=chI;save({...S,q:queue});const s=queue.shift();if(s.t==='say')S.hist=(S.hist||[]).concat(PEOPLE[s.who].n+': '+s.x).slice(-3);STEP[s.t](s)}\nfunction resume(sv){const q=sv.q;delete sv.q;S=sv;if(!q)return startChapter(sv.ch);chI=sv.ch;hud();const ev=S.ev.map(i=>EV[i].i+' '+EV[i].n).join(' · ');const sc=screen(CH[chI].cover,'<div class=\"panel\"><small>DAHA ÖNCE NELER OLDU?</small><h3>'+CH[chI].title+'</h3><p><b>Deliller:</b> '+(ev||'Henüz delil yok')+'</p>'+(S.hist||[]).map(x=>'<p><small>'+x+'</small></p>').join('')+'<button class=\"btn\">Kaldığın yerden devam ▸</button></div>','talk');sc.querySelector('.btn').onclick=()=>{queue=q;next()}}")
+ "function next(){hud();if(!queue.length)return endChapter();S.ch=chI;save({...S,q:queue});const s=queue.shift();if(s.t==='say')S.hist=(S.hist||[]).concat(PEOPLE[s.who].n+': '+s.x).slice(-3);STEP[s.t](s.t==\'if\'||s.t==\'ifnot\'?s:deep(s))}\nfunction resume(sv){const q=sv.q;delete sv.q;S=sv;if(!q)return startChapter(sv.ch);chI=sv.ch;hud();const ev=S.ev.map(i=>EV[i].i+' '+EV[i].n).join(' · ');const sc=screen(CH[chI].cover,'<div class=\"panel\"><small>DAHA ÖNCE NELER OLDU?</small><h3>'+CH[chI].title+'</h3><p><b>Deliller:</b> '+(ev||'Henüz delil yok')+'</p>'+(S.hist||[]).map(x=>'<p><small>'+x+'</small></p>').join('')+'<button class=\"btn\">Kaldığın yerden devam ▸</button></div>','talk');sc.querySelector('.btn').onclick=()=>{queue=q;next()}}")
 rep("c.onclick=()=>{S=sv;startChapter(sv.ch)}","c.onclick=()=>resume(sv)")
 rep("function startChapter(i){chI=i;","function startChapter(i){if(i>=STORY&&!CH[i])ensure(i,S);chI=i;")
 rep("'+(i+1)+' / '+CH.length+'","'+(i<STORY?(i+1)+' / '+STORY:'♾️ Sonsuz dosyalar')+'")
@@ -48,5 +48,9 @@ rep('<button class="btn">Baştan oyna</button></div>\',\'talk\');sc.querySelecto
 rep("function resume(sv){const q=sv.q;delete sv.q;S=sv;","function resume(sv){const q=sv.q;delete sv.q;S=sv;if(sv.ch>=STORY){ensure(sv.ch,S);if(!q)return startEndless(sv.ch)}")
 rep("4 bölüm · tüm kişi","4 hikâye bölümü + sonsuz dosyalar · tüm kişi")
 rep("c.onclick=()=>resume(sv)","c.onclick=()=>resume(sv);const z=el('<button class=\"btn alt\">♾️ Sonsuz dosyalar</button>');z.onclick=()=>{if(sv&&sv.ch>=STORY)return resume(sv);S=fresh();startEndless(STORY)};if(!sv||sv.ch>=STORY)sc.querySelector('.new').after(z);const nb=sc.querySelector('.new'),old=nb.onclick;if(sv)nb.onclick=e=>{if(confirm('Kayıtlı ilerlemen silinecek. Emin misin?'))old.call(nb,e)}")
-rep("\ntitle();\n","\n"+open('endless.js').read()+"\ntitle();\n")
+rep("if(confirm('Kayıtlı ilerlemen silinecek. Emin misin?'))","if(confirm(tr('Kayıtlı ilerlemen silinecek. Emin misin?')))")
+rep("\ntitle();\n","\nconst DICT="+json.dumps(json.load(open('ceviri.json')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+";\n"+open('chars.js').read()+open('endless.js').read()+open('i18n.js').read()+"\ntitle();\n")
+for a,n in [("function help(){alert(ios?","function help(){alert(tr(ios?"),("tıkla.')}","tıkla.'))}"),("b.textContent=t;b.onclick=f","b.textContent=tr(t);b.onclick=f"),("title:'Son Yayın – Kayıp Dosyaları',text:'Bu soruşturma oyununu dene:'","title:'Son Yayın – Kayıp Dosyaları',text:tr('Bu soruşturma oyununu dene:')"),("alert('Bağlantı kopyalandı:\\n'+U)","alert(tr('Bağlantı kopyalandı:')+'\\n'+U)"),("prompt('Bağlantıyı kopyala:',U)","prompt(tr('Bağlantıyı kopyala:'),U)")]:
+    assert s.count(a)==1,a
+    s=s.replace(a,n)
 open('site/index.html','w').write(s)

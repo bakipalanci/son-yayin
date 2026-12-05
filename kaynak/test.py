@@ -12,6 +12,7 @@ const op=all('.opt');if(b&&b.offsetParent){b.click();return 'btn'}if(op.length){
 N=int(sys.argv[1]) if len(sys.argv)>1 else 0
 with sync_playwright() as p:
     br=p.chromium.launch();g=br.new_page(viewport={'width':390,'height':844});err=[];g.on('pageerror',lambda e:err.append(str(e)));g.on('dialog',lambda d:d.accept())
+    g.add_init_script("try{localStorage.getItem('sonyayin_lang')||localStorage.setItem('sonyayin_lang','tr')}catch(e){}")
     g.add_init_script("const o=window.setTimeout;window.setTimeout=(f,t,...a)=>o(f,Math.min(t||0,5),...a)")
     g.goto('http://localhost:8767/');g.click('text=Sonsuz dosyalar');N=N or g.evaluate('THEMES.length')+2
     steps=0;last=0;stuck=0;reloads=0;shot=set()
@@ -32,7 +33,23 @@ with sync_playwright() as p:
     print('bolum',g.evaluate('chI+1'),'yildiz',g.evaluate('S.stars'),'adim',steps,'yenileme',reloads,'hata',err[:3])
     for lv in (1499,2999,5999,99999):
         g.evaluate(f"S=fresh();startEndless({lv})");print(g.evaluate(f"CH[{lv}].title"),len(g.evaluate(f"JSON.stringify(CH[{lv}])")))
+    # çeviri kapsamı: her dilde bütün metinler
+    for L in ('en','ar','ko'):
+        g.evaluate(f"localStorage.setItem('sonyayin_lang','{L}')");g.reload();g.wait_for_timeout(300)
+        miss=g.evaluate("""()=>{const bad=new Set,names=new Set([...MEN,...WOMEN,...IST.map(x=>x[0]),...DIS.map(x=>x[0])]);
+        const chk=s=>{if(typeof s!=='string'||!/\\p{L}/u.test(s)||names.has(s))return;if(DICT[s])return;const t=tr(s);if(t===s&&(/\\s/.test(s)||/^[A-ZÇĞİÖŞÜ]/.test(s)))bad.add(s);else if(LANG!=='en'){let x=t;for(const n of names)x=x.split(n).join('').split(n.toLocaleUpperCase('tr')).join('');if(/[a-zçğışöü]{4}/.test(x.replace(/Safari|Chrome|iPhone|iPad|Android|AKSOY/g,'')))bad.add(s+' => '+t)}};
+        const walk=(o,k)=>{if(typeof o==='string')chk(o);else if(o&&typeof o==='object')for(const[a,v]of Object.entries(o))if(!['t','who','bg','img','cover','scene','ev','flag','set','id','find','ok','proof','cond','i','at','pick','guilty'].includes(a)&&!(o.t==='choice'&&a==='2'))walk(v,a)};
+        for(let i=0;i<STORY;i++)walk(CH[i].steps.concat([CH[i].title]));
+        for(let k=0;k<THEMES.length*3;k++){const c=gen(STORY+k,THEMES.length);walk(c.steps.concat([c.title]));for(const id in PEOPLE)chk(PEOPLE[id].r);for(const id in EV){chk(EV[id].n);chk(EV[id].d)}}
+        for(const p of Object.values(PEOPLE)){if(!names.has(p.n))chk(p.n);chk(p.r)}
+        return [...bad].filter(x=>!/^(kaderSafe|kaderGone|zarfHeard|leak) =>/.test(x))}""")
+        # dört elle yazılmış bölümün her adımını ekrana bas
+        g.evaluate("""()=>{for(let i=0;i<STORY;i++)for(const s of CH[i].steps){if(['if','ifnot','flag','score'].includes(s.t))continue;S=fresh();S.ev=Object.keys(EV).slice(0,6);chI=i;queue=[JSON.parse(JSON.stringify(s))];next()}}""")
+        print(L,'eksik çeviri',len(miss),miss[:12]);err.extend(miss)
+        g.evaluate("localStorage.removeItem('sonyayin_v1')");g.reload();g.wait_for_timeout(300)
+        g.screenshot(path=f'dil_{L}.png');g.click('#app .btn.alt >> nth=0');g.wait_for_timeout(200)
+        g.screenshot(path=f'bolum_{L}.png');g.evaluate("queue=CH[chI].steps.filter(s=>s.t==='ask');next()");g.wait_for_timeout(500);g.screenshot(path=f'sorgu_{L}.png')
     br.close()
-    ok=not err and ch>=4+N
 srv.kill()
+ok=not err and ch>=4+N
 print('TEST GEÇTİ' if ok else 'TEST KALDI');sys.exit(0 if ok else 1)
