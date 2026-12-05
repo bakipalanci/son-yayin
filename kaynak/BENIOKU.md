@@ -4,6 +4,9 @@
 - `endless.js`: sonsuz bölüm sistemi. Konular `THEMES` dizisinde.
 - `chars.js`: semt listeleri (`IST`, `DIS`), meslekler, düşünceler ve çizim portreler.
 - `i18n.js`: dil seçimi (tr, en, ar, ko).
+- `kadro.js` + `yuz/`: semte özel 3D karakter kadroları. Bir yüz yalnızca tek bölümde ve tek semtte kullanılır.
+- `yol.js`: olay yerine giderken yol bulmacası. `tema.js`: görünüm, dosya haritası, karakter sesleri.
+- `../ek.js`, `../yapboz.js`, `../patlat.js`: ses, yapboz ve patlatma paketleri; `build.py` bunları yamalayıp `site/` içine kopyalar.
 - `ceviri.json`: `"Türkçe metin": [İngilizce, Arapça, Korece]`.
 - `build.py`: `site/` klasörünü üretir (`mkdir -p site && python3 build.py`).
 - `test.py`: bütün konuları otomatik oynayıp kontrol eder (`python3 test.py`).
@@ -25,4 +28,4 @@ Rol yalnızca tek cinsiyete uyuyorsa (hala, görümce gibi) `endless.js` içinde
 - Suçlu rastgele seçilir; üç şüphelinin üçü de suçlu olabilecek şekilde yazılmalı.
 - Metinler cinsiyetten bağımsız olmalı. Herkes kurgusal ve yetişkin; gerçek kişi, marka yok.
 
-Bu dal (`gelistirme`) yayına gitmez. `main` dalı canlı siteye otomatik yayınlanır; kullanıcı onayı olmadan dokunma.
+Bu dal (`gelistirme`) yayına gitmez. `main` dalı canlı siteye otomatik yayınlanır; kullanıcı onayı olmadan dokunma. Yayınlarken `site/` içeriği `main` köküne kopyalanır, `netlify.toml` korunur.

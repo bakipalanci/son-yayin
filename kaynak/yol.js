@@ -1,0 +1,27 @@
+/* ===== OLAY YERİNE YOL BULMACASI ===== */
+const ROT=m=>((m<<1)|(m>>3))&15,OPP={1:4,2:8,4:1,8:2},MV={1:[0,-1],2:[1,0],4:[0,1],8:[-1,0]};
+function roadMake(seed,N){const R=rng(seed*613+29),r0=R()*N|0;let path;
+for(let t=0;t<500&&!path;t++){const p=[[0,r0]],seen=new Set([r0*N]);let x=0,y=r0;while(x<N-1||R()<.4){const o=[[x+1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N&&!seen.has(b*N+a));if(!o.length)break;[x,y]=o[R()*o.length|0];p.push([x,y]);seen.add(y*N+x)}if(x===N-1&&p.length>=N+1&&p.length<=N*2+1)path=p}
+if(!path)path=Array.from({length:N},(_,i)=>[i,r0]);
+const dir=(a,b)=>b[0]>a[0]?2:b[0]<a[0]?8:b[1]>a[1]?4:1,sol=Array(N*N).fill(0);
+path.forEach((c,i)=>{const inn=i?OPP[dir(path[i-1],c)]:8,out=i<path.length-1?dir(c,path[i+1]):2;sol[c[1]*N+c[0]]=inn|out});
+const t=sol.map(m=>{m=m||(R()<.45?10:3);for(let k=R()*4|0;k--;)m=ROT(m);return m});
+const s={N,r0,r1:path[path.length-1][1],t,len:path.length,sol};
+if(roadTrace(s).win){const c=path[0][1]*N;s.t[c]=ROT(s.t[c])}return s}
+function roadTrace(s){const N=s.N,cells=[];let x=0,y=s.r0,from=8;while(x>=0&&y>=0&&x<N&&y<N){const i=y*N+x,m=s.t[i];if(!(m&from)||cells.includes(i))break;cells.push(i);const out=m&~from;x+=MV[out][0];y+=MV[out][1];from=OPP[out];if(x===N&&out===2&&y===s.r1)return{cells,win:true}}return{cells,win:false}}
+const CAR='<svg viewBox="0 0 120 60"><path d="M6 40q0-12 14-13l12-15q3-4 9-4h32q7 0 12 6l11 13q18 2 18 14v5H6z" fill="#e2334f"/><path d="M37 27l9-12h15v12zM66 15h8l10 12H66z" fill="#bfe6ff"/><circle cx="32" cy="46" r="10" fill="#12131c"/><circle cx="32" cy="46" r="4" fill="#ccd"/><circle cx="90" cy="46" r="10" fill="#12131c"/><circle cx="90" cy="46" r="4" fill="#ccd"/><rect x="107" y="34" width="7" height="5" rx="2" fill="#ffe27a"/><rect class="lamp" x="50" y="3" width="16" height="6" rx="3" fill="#4fc3f7"/></svg>';
+function skyline(kind,seed){const R=rng(seed+5);let p='';const col=['#1b2347','#243059','#2d3a6b'];for(let i=0;i<14;i++){const x=i*60,h=kind==='kule'||kind==='site'?40+R()*75:20+R()*35;p+='<rect x="'+x+'" y="'+(130-h)+'" width="'+(34+R()*22)+'" height="'+h+'" fill="'+col[i%3]+'"/>';for(let k=0;k<4;k++)if(R()<.5)p+='<rect x="'+(x+7+(k%2)*14)+'" y="'+(138-h+(k>>1)*16)+'" width="6" height="7" fill="#ffd96b"/>';if(kind==='tarihi'&&i%4===1)p+='<path d="M'+x+' '+(130-h)+'q20-34 40 0z" fill="'+col[1]+'"/><rect x="'+(x+44)+'" y="30" width="5" height="100" fill="'+col[2]+'"/>';if((kind==='sahil'||kind==='golet')&&i%5===2)p+='<path d="M'+x+' 120h44l-8 12h-28zM'+(x+22)+' 70v48h24z" fill="#cfe9ff"/>'}return '<svg viewBox="0 0 840 130" preserveAspectRatio="none">'+p+'</svg>'}
+STEP.road=function(s){const N=s.big?5:4,P=roadMake(s.seed,N),par=N*N*2.5;if(typeof hush==='function')hush();
+const sc=screen('studio','<div class="stitle">🚓 Olay yerine yetiş!</div><div class="drive"><div class="sky">'+skyline(s.kind,s.seed)+skyline(s.kind,s.seed)+'</div><div class="asfalt"></div><div class="car">'+CAR+'</div><div class="flag">📍</div></div><div class="yzbar"><span class="yt"></span><span class="yp"></span></div><div class="ywrap"><div class="ygrid" dir="ltr" style="--n:'+N+'"></div></div><p class="ask">Karolara dokunup döndür, arabaya yol aç.</p><button class="mini yskip">Geç ⏭</button>','yol');
+const g=sc.querySelector('.ygrid'),car=sc.querySelector('.drive .car'),yt=sc.querySelector('.yt'),yp=sc.querySelector('.yp'),turns=P.t.map(()=>0);let time=0,over=false;
+const road=m=>{const e={1:'50 0',2:'100 50',4:'50 100',8:'0 50'},k=[1,2,4,8].filter(b=>m&b),d='M'+e[k[0]]+'Q50 50 '+e[k[1]];return '<svg viewBox="0 0 100 100"><path d="'+d+'" class="r1"/><path d="'+d+'" class="r2"/></svg>'};
+const tiles=P.t.map((m,i)=>{const b=el('<button class="ytile" data-i="'+i+'">'+road(m)+'</button>');b.onclick=()=>{if(over)return;P.t[i]=ROT(P.t[i]);b.firstChild.style.transform='rotate('+(++turns[i]*90)+'deg)';SFX.tap();upd()};g.appendChild(b);return b});
+g.appendChild(el('<i class="yin" style="top:'+((P.r0+.5)/N*100)+'%">🚓</i>'));g.appendChild(el('<i class="yout" style="top:'+((P.r1+.5)/N*100)+'%">📍</i>'));
+function upd(){const t=roadTrace(P);tiles.forEach((b,i)=>b.classList.toggle('lit',t.cells.includes(i)));const f=t.win?1:Math.min(.85,t.cells.length/P.len);car.style.left=(3+f*72)+'%';sc.querySelector('.sky').style.animationDuration=(18-f*14)+'s';yp.textContent='Yol: %'+Math.round(f*100);if(t.win)win(t)}
+function win(t){if(over)return;over=true;clearInterval(clk);const stars=time<=par*.5?3:time<=par?2:1;score({r:stars*2,g:stars});SFX.win();sc.classList.add('done');
+t.cells.forEach((i,k)=>setTimeout(()=>{tiles[i].classList.add('go');SFX.tap()},k*110));car.style.left='75%';const b=el('<button class="btn">Olay yerine vardın! '+'⭐'.repeat(stars)+' ▸</button>');b.onclick=next;sc.querySelector('.yskip').replaceWith(b)}
+sc.querySelector('.yskip').onclick=()=>{over=true;clearInterval(clk);next()};
+const clk=setInterval(()=>{if(!sc.isConnected)return clearInterval(clk);time+=.5;yt.textContent='⏱ '+Math.floor(time)+' sn'},500);yt.textContent='⏱ 0 sn';upd()};
+const placeOf=t=>{const p=(t.split(': ')[1]||'').split(' · ')[1];return IST.concat(DIS).find(x=>x[0]===p)||['İstanbul','carsi']};
+const _genY=gen;gen=function(n,tc){const c=_genY(n,tc),p=placeOf(c.title);c.steps.splice(1,0,{t:'road',seed:n,kind:p[1],big:n>=24});return c};
+['kule','carsi','sahil','golet'].forEach((k,i)=>{if(!CH[i])return;const st=CH[i].steps,j=st.findIndex(x=>x.t==='search');if(j>=0&&!st.some(x=>x.t==='road'))st.splice(j,0,{t:'road',seed:i+1,kind:k})});

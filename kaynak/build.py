@@ -1,3 +1,4 @@
+import base64,os,shutil
 from PIL import Image,ImageDraw,ImageFont
 import json
 def icon(n,path):
@@ -10,7 +11,7 @@ def icon(n,path):
     im.resize((n,n),Image.LANCZOS).save('site/'+path)
 for n,p in [(192,'icon-192.png'),(512,'icon-512.png'),(180,'apple-touch-icon.png')]:icon(n,p)
 json.dump({"id":"/","name":"Son Yayın – Kayıp Dosyaları","short_name":"Son Yayın","lang":"tr","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#07080d","theme_color":"#07080d","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open('site/manifest.webmanifest','w'),ensure_ascii=False)
-open('site/sw.js','w').write('''const C='son-yayin-v4',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
+open('site/sw.js','w').write('''const C='son-yayin-v5',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
@@ -49,8 +50,27 @@ rep("function resume(sv){const q=sv.q;delete sv.q;S=sv;","function resume(sv){co
 rep("4 bölüm · tüm kişi","4 hikâye bölümü + sonsuz dosyalar · tüm kişi")
 rep("c.onclick=()=>resume(sv)","c.onclick=()=>resume(sv);const z=el('<button class=\"btn alt\">♾️ Sonsuz dosyalar</button>');z.onclick=()=>{if(sv&&sv.ch>=STORY)return resume(sv);S=fresh();startEndless(STORY)};if(!sv||sv.ch>=STORY)sc.querySelector('.new').after(z);const nb=sc.querySelector('.new'),old=nb.onclick;if(sv)nb.onclick=e=>{if(confirm('Kayıtlı ilerlemen silinecek. Emin misin?'))old.call(nb,e)}")
 rep("if(confirm('Kayıtlı ilerlemen silinecek. Emin misin?'))","if(confirm(tr('Kayıtlı ilerlemen silinecek. Emin misin?')))")
-rep("\ntitle();\n","\nconst DICT="+json.dumps(json.load(open('ceviri.json')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+";\n"+open('chars.js').read()+open('endless.js').read()+open('i18n.js').read()+"\ntitle();\n")
+rep("\ntitle();\n","\nconst DICT="+json.dumps(json.load(open('ceviri.json')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+";\n"+open('chars.js').read()+open('kadro.js').read()+'const FACE='+json.dumps({f[:-4]:base64.b64encode(open('yuz/'+f,'rb').read()).decode() for f in sorted(os.listdir('yuz')) if f.endswith('.jpg')})+';\n'+open('endless.js').read()+open('i18n.js').read()+"\ntitle();\n")
 for a,n in [("function help(){alert(ios?","function help(){alert(tr(ios?"),("tıkla.')}","tıkla.'))}"),("b.textContent=t;b.onclick=f","b.textContent=tr(t);b.onclick=f"),("title:'Son Yayın – Kayıp Dosyaları',text:'Bu soruşturma oyununu dene:'","title:'Son Yayın – Kayıp Dosyaları',text:tr('Bu soruşturma oyununu dene:')"),("alert('Bağlantı kopyalandı:\\n'+U)","alert(tr('Bağlantı kopyalandı:')+'\\n'+U)"),("prompt('Bağlantıyı kopyala:',U)","prompt(tr('Bağlantıyı kopyala:'),U)")]:
     assert s.count(a)==1,a
     s=s.replace(a,n)
 open('site/index.html','w').write(s)
+
+# yayındaki ek paketler (ses, yapboz, patlatma) + yeni yol bulmacası ve tema
+def kopya(f,reps):
+    t=open('../'+f,encoding='utf-8').read()
+    for a,b in reps:
+        if b and b in t:continue  # kök dosya zaten yamalı (yayından sonra)
+        if a in t:t=t.replace(a,b)
+        else:assert not b,(f,a)
+    open('site/'+f,'w',encoding='utf-8').write(t)
+kopya('ek.js',[("VS=AC.createBufferSource();VS.buffer=b;","VS=AC.createBufferSource();VS.buffer=b;VS.playbackRate.value=({derya:1.07,gulsum:.9,kader:1.13,ece:1.18,burak:.93,tolga:.86,emre:1.04,hamdi:.8,riza:.76,selin:1.1,kadir:.84,host:1,anlat:.95})[who]||1;"),
+ ("window.SAID.push([!!a,who,text]);if(muted||!a)return;","window.SAID.push([!!a,who,text]);if(muted||!a||LANG!=='tr')return;")])
+kopya('yapboz.js',[('style="display:none">🚓 Komiser tamamlasın (puansız)','>Geç ⏭ (puansız)'),("if(time>par)sc.querySelector('.help').style.display=''",""),
+ ("c.fillText(s.head,40,90)","c.fillText(tr(s.head),40,90)"),("y=wrapText(c,l,40,y,W-80,58)","y=wrapText(c,tr(l),40,y,W-80,58)"),("c.fillText('GİZLİ',0,10)","c.fillText(tr('GİZLİ'),0,10)")])
+kopya('patlat.js',[])
+for f in ('yol.js','tema.js'):shutil.copy(f,'site/'+f)
+h=open('site/index.html',encoding='utf-8').read()
+i=h.rindex('</body>')
+h=h[:i]+'<style id="nfpad">.scr{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}</style>'+''.join('<script src="%s"></script>'%f for f in ('ek.js','yapboz.js','patlat.js','yol.js','tema.js'))+h[i:]
+open('site/index.html','w',encoding='utf-8').write(h)

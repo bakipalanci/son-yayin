@@ -5,6 +5,17 @@ if(!LANGS[LANG]){const n=(navigator.language||'tr').slice(0,2);LANG=LANGS[n]?n:'
 const LI=['en','ar','ko'].indexOf(LANG);
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
 const PAT=[
+[/^(.+) dosyasından yırtık bir kare\. Biri görülmesini istememiş\.$/,'A torn shot from the $1 file. Someone didn\'t want it seen.','لقطة ممزقة من ملف $1. أحدهم لم يرد أن تُرى.','$1 사건의 찢어진 사진. 누군가 숨기려 했다.'],
+[/^DOSYA (\d+)$/,'CASE $1','الملف $1','사건 $1'],
+[/^Toplam yapboz puanın: (\d+)$/,'Total puzzle score: $1','مجموع نقاط الأحجية: $1','퍼즐 총점: $1'],
+[/^⏱ ([\d.]+) sn$/,'⏱ $1 s','⏱ $1 ث','⏱ $1초'],
+[/^⭐ (\d+) puan$/,'⭐ $1 points','⭐ $1 نقطة','⭐ $1점'],
+[/^\+(\d+) puan · ([\d.]+) sn( · 🏆 Rekor)?$/,'+$1 points · $2 s','+$1 نقطة · $2 ث','+$1점 · $2초'],
+[/^Yol: %(\d+)$/,'Road: $1%','الطريق: $1%','도로: $1%'],
+[/^Olay yerine vardın! (⭐+) ▸$/,'You made it! $1 ▸','وصلت! $1 ▸','도착! $1 ▸'],
+[/^Toplam yıldız: (\d+)$/,'Total stars: $1','مجموع النجوم: $1','총 별: $1'],
+[/^Olmadı! Tekrar dene \((\d+) puan\)$/,'Not quite! Try again ($1 points)','لم تنجح! حاول مجدداً ($1)','실패! 다시 ($1점)'],
+[/^🔥 ZİNCİR x(\d+)$/,'🔥 CHAIN x$1','🔥 سلسلة x$1','🔥 연쇄 x$1'],
 [/^Bölüm (\d+): ([\s\S]+)$/,'Level $1: $2','المرحلة $1: $2','$1단계: $2'],
 [/^Bölüm (\d+)$/,'Level $1','المرحلة $1','$1단계'],
 [/^Bölüm (\d+) tamam$/,'Level $1 complete','اكتملت المرحلة $1','$1단계 완료'],

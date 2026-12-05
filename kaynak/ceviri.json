@@ -3613,5 +3613,875 @@
 "I'm careful with accounts; I don't act on feelings.",
 "أنا أحسب حساباتي ولا أعمل بالعاطفة.",
 "난 계산이 분명해요. 감정으로 일 안 해요."
+],
+"Boş bir gelinlik. Kayıp bir gelin.": [
+"An empty wedding dress. A missing bride.",
+"فستان زفاف فارغ. وعروس مفقودة.",
+"빈 웨딩드레스. 사라진 신부."
+],
+"Hoş geldin! Yeni dosya sorumlusu sensin. Yalancıyı sen bulacaksın.": [
+"Welcome! You are the new case lead. You will find the liar.",
+"أهلاً! أنت المسؤول الجديد عن الملفات. ستكشف الكاذب.",
+"환영합니다! 새 사건 담당자입니다. 거짓말쟁이를 찾으세요."
+],
+"Dikkat! Delilsiz kimseyi suçlama.": [
+"Careful! Accuse no one without evidence.",
+"انتبه! لا تتهم أحداً بلا دليل.",
+"주의! 증거 없이 누구도 의심하지 마세요."
+],
+"Derya'mı kaçırdılar! Eski sevgilisi Tolga yaptı, eminim!": [
+"They took my Derya! Her ex Tolga did it, I'm sure!",
+"خطفوا ديريا! حبيبها السابق تولغا، أنا متأكدة!",
+"내 데리아가 납치됐어요! 옛 애인 톨가 짓이에요!"
+],
+"O kız bizi borçlu bırakıp gitti!": [
+"That girl left us in debt and ran!",
+"تلك الفتاة تركتنا مديونين ورحلت!",
+"그 애는 우리에게 빚만 남기고 갔어요!"
+],
+"Ne borcu?": [
+"What debt?",
+"أي دين؟",
+"무슨 빚이요?"
+],
+"Derya'nın odasındayız. Gözünü dört aç!": [
+"We're in Derya's room. Keep your eyes open!",
+"نحن في غرفة ديريا. افتح عينيك جيداً!",
+"데리아의 방입니다. 눈을 크게 뜨세요!"
+],
+"Yırtık fotoğrafı birleştir": [
+"Piece the torn photo together",
+"أعد تركيب الصورة الممزقة",
+"찢어진 사진을 맞추세요"
+],
+"Derya'nın fotoğrafı odada parça parça bulundu. Biri bu kareyi yok etmek istemiş.": [
+"Derya's photo was found in pieces. Someone wanted this shot destroyed.",
+"وُجدت صورة ديريا ممزقة. أراد أحدهم إتلافها.",
+"데리아의 사진이 조각난 채 발견됐다. 누군가 없애려 했다."
+],
+"Derya bunu büroma bırakmış.": [
+"Derya left this at my office.",
+"تركت ديريا هذا في مكتبي.",
+"데리아가 이걸 제 사무실에 두고 갔어요."
+],
+"Bana bakmayın! O gece onu görmedim bile.": [
+"Don't look at me! I didn't even see her that night.",
+"لا تنظروا إليّ! لم أرها تلك الليلة أصلاً.",
+"날 보지 마세요! 그날 밤 본 적도 없어요."
+],
+"Yırtık notu birleştir": [
+"Piece the torn note together",
+"أعد تركيب الورقة الممزقة",
+"찢어진 쪽지를 맞추세요"
+],
+"NOT": [
+"NOTE",
+"ملاحظة",
+"쪽지"
+],
+"Bu gece konuşmamız lazım.": [
+"We need to talk tonight.",
+"يجب أن نتكلم الليلة.",
+"오늘 밤 얘기해야 해."
+],
+"Kimseye söyleme.": [
+"Tell no one.",
+"لا تخبر أحداً.",
+"아무에게도 말하지 마."
+],
+"Saat 23.40, terminal.": [
+"11:40 pm, the terminal.",
+"الساعة 23:40، المحطة.",
+"밤 11시 40분, 터미널."
+],
+"\"Saat 23.40, terminal.\" Biri o gece buluşma ayarlamış.": [
+"\"11:40 pm, the terminal.\" Someone arranged a meeting that night.",
+"«23:40، المحطة». أحدهم رتّب لقاءً تلك الليلة.",
+"\"밤 11시 40분, 터미널.\" 누군가 그날 밤 약속을 잡았다."
+],
+"Tolga galerideymiş. Ama otogardan bir şey çıktı.": [
+"Tolga was at the gallery. But something turned up at the bus station.",
+"كان تولغا في المعرض، لكن ظهر شيء من محطة الحافلات.",
+"톨가는 매장에 있었어요. 그런데 터미널에서 뭔가 나왔어요."
+],
+"Ben Derya. Kaçırılmadım. Teyzemdeyim.": [
+"It's Derya. I wasn't kidnapped. I'm at my aunt's.",
+"أنا ديريا. لم أُختطف. أنا عند خالتي.",
+"저 데리아예요. 납치 아니에요. 이모 집이에요."
+],
+"Beni bulduğunuz yeri ona söylemeyin.": [
+"Don't tell him where you found me.",
+"لا تخبروه أين وجدتموني.",
+"제가 있는 곳을 그에게 말하지 마세요."
+],
+"Karar zamanı. Delilin yoksa dokunma.": [
+"Time to decide. No evidence, no arrest.",
+"وقت القرار. بلا دليل لا تلمس أحداً.",
+"결정의 시간. 증거 없으면 손대지 마세요."
+],
+"Kıyılmış belgeyi diz": [
+"Rebuild the shredded document",
+"رتّب المستند الممزق",
+"파쇄된 문서를 맞추세요"
+],
+"ATÖLYE KAYDI": [
+"WORKSHOP LOG",
+"سجل الورشة",
+"공방 기록"
+],
+"Akşam kapanış: 21.00": [
+"Evening closing: 9 pm",
+"إغلاق المساء: 21:00",
+"저녁 마감: 21:00"
+],
+"Gece kapı tekrar açıldı.": [
+"The door opened again at night.",
+"فُتح الباب مجدداً ليلاً.",
+"밤에 문이 다시 열렸다."
+],
+"İçeri giren: kayıtsız": [
+"Entered by: not recorded",
+"الداخل: غير مسجل",
+"출입자: 기록 없음"
+],
+"Sayfanın devamı koparılmış.": [
+"The rest of the page is torn off.",
+"بقية الصفحة منزوعة.",
+"나머지 페이지는 뜯겨 있다."
+],
+"Atölye kapısı kapanıştan sonra tekrar açılmış.": [
+"The workshop door was reopened after closing.",
+"أُعيد فتح باب الورشة بعد الإغلاق.",
+"마감 후 공방 문이 다시 열렸다."
+],
+"Parçalanmış kareyi birleştir": [
+"Rebuild the ripped picture",
+"أعد تركيب اللقطة",
+"조각난 사진을 맞추세요"
+],
+"Biri villanın fotoğrafını yırtıp saklamış. Kareyi dosyada tut.": [
+"Someone tore and hid the villa photo. Keep it in the file.",
+"أحدهم مزق صورة الفيلا وأخفاها. احتفظ بها.",
+"누군가 별장 사진을 찢어 숨겼다. 파일에 보관하라."
+],
+"Islak mektubu birleştir": [
+"Piece the wet letter together",
+"أعد تركيب الرسالة المبللة",
+"젖은 편지를 맞추세요"
+],
+"MEKTUP": [
+"LETTER",
+"رسالة",
+"편지"
+],
+"Beni arayacaklar.": [
+"They will look for me.",
+"سيبحثون عني.",
+"그들이 날 찾을 거야."
+],
+"Para meselesini açma.": [
+"Don't bring up the money.",
+"لا تفتح موضوع المال.",
+"돈 얘기는 꺼내지 마."
+],
+"İskeledeki kayda güvenme.": [
+"Don't trust the pier log.",
+"لا تثق بسجل الرصيف.",
+"선착장 기록은 믿지 마."
+],
+"\"Para meselesini açma.\" Saklanan bir hesap var.": [
+"\"Don't bring up the money.\" There is a hidden account.",
+"«لا تفتح موضوع المال». هناك حساب مخفي.",
+"\"돈 얘기는 꺼내지 마.\" 숨겨진 계좌가 있다."
+],
+"İzleyen Göz'ün zarfı": [
+"The Watching Eye's envelope",
+"ظرف العين المراقِبة",
+"지켜보는 눈의 봉투"
+],
+"SANA": [
+"TO YOU",
+"إليك",
+"너에게"
+],
+"Her yayını izliyorum.": [
+"I watch every broadcast.",
+"أشاهد كل بث.",
+"모든 방송을 보고 있다."
+],
+"Bir sonraki dosyayı": [
+"The next case",
+"الملف القادم",
+"다음 사건은"
+],
+"ben seçeceğim.": [
+"I will choose.",
+"أنا من سيختاره.",
+"내가 고른다."
+],
+"— Göz": [
+"— The Eye",
+"— العين",
+"— 눈"
+],
+"İzleyen Göz doğrudan sana yazmış.": [
+"The Watching Eye wrote straight to you.",
+"كتبت العين المراقِبة إليك مباشرة.",
+"지켜보는 눈이 당신에게 직접 썼다."
+],
+"Yırtılmış fotoğraf": [
+"Torn photo",
+"صورة ممزقة",
+"찢어진 사진"
+],
+"Yırtık not": [
+"Torn note",
+"ورقة ممزقة",
+"찢어진 쪽지"
+],
+"Kıyılmış kayıt": [
+"Shredded log",
+"سجل ممزق",
+"파쇄된 기록"
+],
+"Villa fotoğrafı": [
+"Villa photo",
+"صورة الفيلا",
+"별장 사진"
+],
+"Olay yeri fotoğrafı": [
+"Crime scene photo",
+"صورة مسرح الحادثة",
+"현장 사진"
+],
+"Göz'ün mesajı": [
+"The Eye's message",
+"رسالة العين",
+"눈의 메시지"
+],
+"Kimse bir şey bilmiyor sanıyorsun.": [
+"You think nobody knows anything.",
+"تظن أن لا أحد يعرف شيئاً.",
+"아무도 모른다고 생각하지."
+],
+"Üç ifadeden biri yalan.": [
+"One of the three statements is a lie.",
+"إحدى الإفادات الثلاث كاذبة.",
+"세 진술 중 하나는 거짓."
+],
+"Kayıtlara iyi bak.": [
+"Check the records closely.",
+"دقق في السجلات.",
+"기록을 잘 봐."
+],
+"\"Üç ifadeden biri yalan. Kayıtlara iyi bak.\"": [
+"\"One of the three statements is a lie. Check the records.\"",
+"«إحدى الإفادات كاذبة. دقق في السجلات».",
+"\"세 진술 중 하나는 거짓. 기록을 잘 봐.\""
+],
+"İsimsiz not": [
+"Anonymous note",
+"ورقة بلا اسم",
+"익명의 쪽지"
+],
+"Şüpheli sayısı: 3": [
+"Suspects: 3",
+"عدد المشتبه بهم: 3",
+"용의자: 3명"
+],
+"Her ifadeyi delille": [
+"Test every statement",
+"قارن كل إفادة",
+"모든 진술을"
+],
+"karşılaştır.": [
+"against evidence.",
+"بالأدلة.",
+"증거와 대조."
+],
+"Her ifadeyi bir delille karşılaştır.": [
+"Check every statement against evidence.",
+"قارن كل إفادة بدليل.",
+"모든 진술을 증거와 대조하라."
+],
+"Kıyılmış dosya sayfası": [
+"Shredded file page",
+"صفحة ملف ممزقة",
+"파쇄된 파일 페이지"
+],
+"GİZLİ": [
+"SECRET",
+"سري",
+"기밀"
+],
+"Kayıp Pazar Kasası": [
+"The Missing Market Cashbox",
+"صندوق السوق المفقود",
+"사라진 시장 금고"
+],
+"Semt pazarı kapanırken ortak kasa ortadan kayboldu.": [
+"As the street market closed, the shared cashbox vanished.",
+"عند إغلاق سوق الحي اختفى الصندوق المشترك.",
+"동네 장이 끝날 무렵 공동 금고가 사라졌다."
+],
+"Kasanın anahtarı yalnızca üç kişinin cebindeydi.": [
+"Only three people carried a key.",
+"لم يحمل المفتاح سوى ثلاثة أشخاص.",
+"열쇠를 가진 사람은 셋뿐이었다."
+],
+"Pazar kuruldu": [
+"The market was set up",
+"أقيم السوق",
+"장이 섰다"
+],
+"Kasa sayıldı": [
+"The cash was counted",
+"عُدّ المال",
+"돈을 셌다"
+],
+"Kasa boş bulundu": [
+"The box was found empty",
+"وُجد الصندوق فارغاً",
+"금고가 비어 있었다"
+],
+"pazar başkanı": [
+"market head",
+"رئيس السوق",
+"시장 회장"
+],
+"Sayımdan sonra kasaya elimi sürmedim.": [
+"I never touched the box after the count.",
+"لم ألمس الصندوق بعد العد.",
+"정산 후에는 금고에 손대지 않았어요."
+],
+"İkinci sayım fişi": [
+"Second count slip",
+"إيصال عد ثانٍ",
+"2차 정산 전표"
+],
+"Işıklar sönerken kendi başına ikinci bir sayım yapmış.": [
+"Did a second count alone as the lights went out.",
+"أجرى عداً ثانياً وحده مع انطفاء الأنوار.",
+"불이 꺼질 때 혼자 다시 정산했다."
+],
+"Toplantı tutanağı": [
+"Meeting minutes",
+"محضر اجتماع",
+"회의록"
+],
+"O saatte muhtarlıkta toplantıdaydı, imzası var.": [
+"Was in a meeting at the district office then; signed.",
+"كان في اجتماع بمكتب المختار وتوقيعه موجود.",
+"그 시각 동사무소 회의에 있었고 서명이 있다."
+],
+"gece bekçisi": [
+"night watchman",
+"حارس ليلي",
+"야간 경비"
+],
+"Elektrik kendiliğinden kesildi.": [
+"The power cut out by itself.",
+"انقطعت الكهرباء من تلقاء نفسها.",
+"전기가 저절로 나갔어요."
+],
+"Sigorta dolabı": [
+"Fuse cabinet",
+"لوحة القواطع",
+"두꺼비집"
+],
+"Sigortayı kendi anahtarıyla açıp indirdiği görülüyor.": [
+"Seen opening the cabinet with their own key and flipping the switch.",
+"يظهر وهو يفتح اللوحة بمفتاحه ويفصل القاطع.",
+"자기 열쇠로 열고 스위치를 내리는 모습이 보인다."
+],
+"Arıza kaydı": [
+"Outage record",
+"سجل العطل",
+"정전 기록"
+],
+"Kesinti bütün mahalledeydi, kurum kaydı doğruluyor.": [
+"The whole neighbourhood lost power; official records confirm.",
+"شمل الانقطاع الحي كله والسجل الرسمي يؤكد.",
+"동네 전체 정전이었고 기관 기록이 확인한다."
+],
+"tezgâh komşusu": [
+"neighbouring stallholder",
+"جار البسطة",
+"옆 좌판 상인"
+],
+"O akşam erkenden toparlandım.": [
+"I packed up early that evening.",
+"جمعت بضاعتي مبكراً ذلك المساء.",
+"그날은 일찍 정리했어요."
+],
+"Sandık dibi": [
+"Bottom of a crate",
+"قاع صندوق خضار",
+"상자 밑"
+],
+"Boş sandıklarının altında kasanın bant parçaları çıkmış.": [
+"Tape from the cashbox was under their empty crates.",
+"وُجدت قطع شريط الصندوق تحت صناديقه الفارغة.",
+"빈 상자 밑에서 금고 테이프 조각이 나왔다."
+],
+"Yol kamerası": [
+"Road camera",
+"كاميرا الطريق",
+"도로 카메라"
+],
+"Kasa sayılmadan önce aracıyla semtten ayrılmış.": [
+"Drove out of the district before the count.",
+"غادر الحي بسيارته قبل العد.",
+"정산 전에 차로 동네를 떠났다."
+],
+"Asansördeki Not": [
+"The Note in the Lift",
+"رسالة المصعد",
+"엘리베이터의 쪽지"
+],
+"Bir blokta asansöre her sabah isimsiz bir tehdit notu bırakılıyor.": [
+"Every morning an anonymous threat appears in a block's lift.",
+"كل صباح تظهر رسالة تهديد مجهولة في مصعد العمارة.",
+"아파트 승강기에 매일 아침 익명의 협박 쪽지가 붙는다."
+],
+"Son notta bir dairenin kapı şifresi yazıyordu.": [
+"The latest note showed a flat's door code.",
+"تضمنت الرسالة الأخيرة رمز باب إحدى الشقق.",
+"마지막 쪽지에는 어느 집 비밀번호가 적혀 있었다."
+],
+"İlk not asıldı": [
+"The first note appeared",
+"عُلقت أول رسالة",
+"첫 쪽지가 붙었다"
+],
+"Yönetim toplandı": [
+"The residents' board met",
+"اجتمعت الإدارة",
+"관리단이 모였다"
+],
+"Şifre ifşa edildi": [
+"The code was exposed",
+"فُضح الرمز",
+"비밀번호가 공개됐다"
+],
+"Daireye girildi": [
+"The flat was entered",
+"اقتُحمت الشقة",
+"집에 누군가 들어갔다"
+],
+"blok sorumlusu": [
+"block manager",
+"مسؤول العمارة",
+"동 대표"
+],
+"Şifreleri hiçbir yerde tutmam.": [
+"I don't keep codes anywhere.",
+"لا أحتفظ بالرموز في أي مكان.",
+"비밀번호는 어디에도 안 적어둬요."
+],
+"Şifre defteri": [
+"Code notebook",
+"دفتر الرموز",
+"비밀번호 수첩"
+],
+"Çantasındaki defterde ifşa edilen şifre işaretli.": [
+"The leaked code is marked in their notebook.",
+"الرمز المسرب معلَّم في دفتره.",
+"가방 속 수첩에 유출된 번호가 표시돼 있다."
+],
+"Teslim formu": [
+"Handover form",
+"نموذج التسليم",
+"인계 서류"
+],
+"Şifre listesi aylar önce imha edilmiş, tutanağı var.": [
+"The code list was destroyed months ago; documented.",
+"أُتلفت قائمة الرموز قبل أشهر بمحضر.",
+"번호 목록은 몇 달 전 폐기했고 기록이 있다."
+],
+"üst kat komşusu": [
+"upstairs neighbour",
+"جار الطابق العلوي",
+"위층 이웃"
+],
+"Asansöre sabahları hiç binmem.": [
+"I never take the lift in the mornings.",
+"لا أركب المصعد صباحاً أبداً.",
+"아침에는 승강기를 안 타요."
+],
+"Kat kaydı": [
+"Lift card log",
+"سجل بطاقة المصعد",
+"승강기 카드 기록"
+],
+"Her not sabahı kartıyla asansöre binmiş.": [
+"Used the lift with their card on every note morning.",
+"ركب المصعد ببطاقته صباح كل رسالة.",
+"쪽지가 붙은 아침마다 카드로 탔다."
+],
+"Fizik tedavi kaydı": [
+"Physiotherapy record",
+"سجل العلاج الطبيعي",
+"물리치료 기록"
+],
+"Bütün sabahlar hastanede tedavideydi.": [
+"Was in hospital treatment every one of those mornings.",
+"كان في العلاج بالمستشفى كل تلك الصباحات.",
+"그 아침마다 병원에서 치료 중이었다."
+],
+"temizlik görevlisi": [
+"cleaner",
+"عامل النظافة",
+"청소 담당"
+],
+"O notları ben hep söktüm.": [
+"I always took those notes down.",
+"أنا من كان ينزع تلك الرسائل.",
+"그 쪽지는 늘 제가 뗐어요."
+],
+"Yazıcı izi": [
+"Printer trace",
+"أثر الطابعة",
+"프린터 흔적"
+],
+"Notlar onun evindeki yazıcının çizgisini taşıyor.": [
+"The notes carry the streak of their home printer.",
+"تحمل الرسائل خط طابعته المنزلية.",
+"쪽지에 그 집 프린터의 줄무늬가 있다."
+],
+"Mesai çizelgesi": [
+"Shift schedule",
+"جدول الدوام",
+"근무표"
+],
+"Notların asıldığı günler izinliydi.": [
+"Was on leave on the note days.",
+"كان في إجازة أيام الرسائل.",
+"쪽지가 붙은 날은 휴무였다."
+],
+"Taş Ustasının Mirası": [
+"The Stonemason's Legacy",
+"إرث معلم الحجر",
+"석공의 유산"
+],
+"Yaşlı bir taş ustasının el yazması defteri kayboldu.": [
+"An old stonemason's handwritten notebook is gone.",
+"اختفى دفتر بخط يد معلم حجر مسن.",
+"늙은 석공의 필사 공책이 사라졌다."
+],
+"Defterde kimseye öğretmediği bir teknik yazılıydı.": [
+"It held a technique he had never taught anyone.",
+"فيه تقنية لم يعلمها لأحد.",
+"누구에게도 가르치지 않은 기법이 적혀 있었다."
+],
+"Usta defteri gösterdi": [
+"The master showed the notebook",
+"أرى المعلم الدفتر",
+"장인이 공책을 보여줬다"
+],
+"Misafirler ağırlandı": [
+"Guests were received",
+"استُقبل الضيوف",
+"손님을 맞았다"
+],
+"Sandık açık kaldı": [
+"The chest was left open",
+"بقي الصندوق مفتوحاً",
+"궤짝이 열려 있었다"
+],
+"Defter arandı": [
+"The search for the notebook began",
+"بدأ البحث عن الدفتر",
+"공책을 찾기 시작했다"
+],
+"Sandığın yerini bilmiyordum.": [
+"I didn't know where the chest was.",
+"لم أكن أعرف مكان الصندوق.",
+"궤짝이 어디 있는지 몰랐어요."
+],
+"Taş tozu": [
+"Stone dust",
+"غبار الحجر",
+"돌가루"
+],
+"Sandığın kilidinde onun atölyesindeki renkli tozdan var.": [
+"The coloured dust from their workshop is on the lock.",
+"على قفل الصندوق غبار ملون من ورشته.",
+"궤짝 자물쇠에 그의 공방 색돌가루가 있다."
+],
+"Askerlik belgesi": [
+"Military service paper",
+"وثيقة الخدمة العسكرية",
+"군 복무 서류"
+],
+"O hafta şehir dışında, resmi belgesi var.": [
+"Was out of town that week; official proof.",
+"كان خارج المدينة ذلك الأسبوع بوثيقة رسمية.",
+"그 주에는 타지에 있었고 공문서가 있다."
+],
+"koleksiyoncu": [
+"collector",
+"جامع تحف",
+"수집가"
+],
+"Deftere hiç ilgi duymadım.": [
+"I never cared about the notebook.",
+"لم أهتم بالدفتر قط.",
+"그 공책엔 관심 없었어요."
+],
+"Kapora makbuzu": [
+"Deposit receipt",
+"إيصال العربون",
+"계약금 영수증"
+],
+"Defter için kaybolmadan bir gün önce kapora hazırlamış.": [
+"Prepared a deposit for it a day before it vanished.",
+"جهّز عربوناً للدفتر قبل اختفائه بيوم.",
+"사라지기 하루 전 계약금을 준비했다."
+],
+"Bağış yazısı": [
+"Donation letter",
+"خطاب التبرع",
+"기증 서한"
+],
+"Deftere değil, müzeye bağışlanması için destek veriyormuş.": [
+"Was actually supporting its donation to a museum.",
+"كان يدعم التبرع به للمتحف لا اقتناءه.",
+"사려던 게 아니라 박물관 기증을 돕고 있었다."
+],
+"akraba": [
+"relative",
+"قريب",
+"친척"
+],
+"O gün eve hiç uğramadım.": [
+"I didn't drop by the house that day.",
+"لم أمرّ على البيت ذلك اليوم.",
+"그날은 집에 들르지 않았어요."
+],
+"Fincan izi": [
+"Print on a cup",
+"بصمة على فنجان",
+"찻잔 지문"
+],
+"Sandığın yanındaki fincanda onun parmak izi var.": [
+"Their fingerprint is on the cup by the chest.",
+"بصمته على الفنجان بجانب الصندوق.",
+"궤짝 옆 찻잔에 그의 지문이 있다."
+],
+"Otobüs bileti": [
+"Bus ticket",
+"تذكرة حافلة",
+"버스표"
+],
+"O gün başka şehirde, bileti okutulmuş.": [
+"Was in another city; the ticket was scanned.",
+"كان في مدينة أخرى وتذكرته مسجلة.",
+"그날 다른 도시에 있었고 표가 확인됐다."
+],
+"iş insanı": [
+"business owner",
+"رجل أعمال",
+"사업가"
+],
+"el işi ustası": [
+"craft artisan",
+"حرفية أشغال يدوية",
+"수공예 장인"
+],
+"emekli": [
+"retired",
+"متقاعد",
+"은퇴자"
+],
+"🗺️ Dosya haritası": [
+"🗺️ Case map",
+"🗺️ خريطة الملفات",
+"🗺️ 사건 지도"
+],
+"Dosya haritası": [
+"Case map",
+"خريطة الملفات",
+"사건 지도"
+],
+"Ana ekran": [
+"Home",
+"الرئيسية",
+"홈"
+],
+"Oyna": [
+"Play",
+"العب",
+"플레이"
+],
+"Sıradaki dosya": [
+"Next case",
+"الملف التالي",
+"다음 사건"
+],
+"Olay yerine yetiş!": [
+"Race to the scene!",
+"أسرع إلى الموقع!",
+"현장으로 달려라!"
+],
+"Karolara dokunup döndür, arabaya yol aç.": [
+"Tap tiles to rotate them and open a road for the car.",
+"المس المربعات لتدويرها وافتح طريقاً للسيارة.",
+"타일을 눌러 돌려 차의 길을 만드세요."
+],
+"Geç ⏭": [
+"Skip ⏭",
+"تخطّ ⏭",
+"건너뛰기 ⏭"
+],
+"Geç ⏭ (puansız)": [
+"Skip ⏭ (no points)",
+"تخطّ ⏭ (بلا نقاط)",
+"건너뛰기 ⏭ (점수 없음)"
+],
+"Parçaları yerine oturt. Sürükle ya da iki parçaya sırayla dokun. Hızlı olan çok puan alır!": [
+"Put the pieces in place. Drag, or tap two pieces. Faster means more points!",
+"ضع القطع في مكانها. اسحب أو المس قطعتين. الأسرع ينال نقاطاً أكثر!",
+"조각을 제자리에 놓으세요. 끌거나 두 조각을 누르세요. 빠를수록 고득점!"
+],
+"Şeritleri doğru sıraya diz. Sürükle ya da iki parçaya sırayla dokun. Hızlı olan çok puan alır!": [
+"Put the strips in order. Drag, or tap two. Faster means more points!",
+"رتّب الشرائط. اسحب أو المس قطعتين. الأسرع ينال أكثر!",
+"조각 띠를 순서대로 놓으세요. 빠를수록 고득점!"
+],
+"👁️ Göz at (+5 sn)": [
+"👁️ Peek (+5 s)",
+"👁️ ألقِ نظرة (+5 ث)",
+"👁️ 미리보기 (+5초)"
+],
+"DELİL ORTAYA ÇIKTI!": [
+"EVIDENCE REVEALED!",
+"ظهر الدليل!",
+"증거 발견!"
+],
+"Dosyaya ekle ▸": [
+"Add to file ▸",
+"أضف إلى الملف ▸",
+"파일에 추가 ▸"
+],
+"GELEN ARAMA": [
+"INCOMING CALL",
+"مكالمة واردة",
+"수신 전화"
+],
+"Bilinmeyen numara": [
+"Unknown number",
+"رقم مجهول",
+"알 수 없는 번호"
+],
+"📞 Aç": [
+"📞 Answer",
+"📞 ردّ",
+"📞 받기"
+],
+"Reddet": [
+"Decline",
+"ارفض",
+"거절"
+],
+"Tekrar arıyor…": [
+"Calling again…",
+"يتصل مجدداً…",
+"다시 걸려옵니다…"
+],
+"Bu gece canlı yayında…": [
+"Tonight, live…",
+"الليلة على الهواء…",
+"오늘 밤 생방송…"
+],
+"Bir gelin kayıp.": [
+"A bride is missing.",
+"عروس مفقودة.",
+"신부가 사라졌다."
+],
+"Gelinliği askıda kaldı.": [
+"Her dress still hangs there.",
+"بقي فستانها معلقاً.",
+"드레스만 남았다."
+],
+"Damat birini suçluyor.": [
+"The groom accuses someone.",
+"العريس يتهم أحدهم.",
+"신랑은 누군가를 지목한다."
+],
+"Kaynana bir şey saklıyor.": [
+"The mother-in-law is hiding something.",
+"الحماة تخفي شيئاً.",
+"시어머니는 뭔가 숨긴다."
+],
+"Saat 23.40": [
+"11:40 pm",
+"الساعة 23:40",
+"밤 11시 40분"
+],
+"DELİL BULUNDU!": [
+"EVIDENCE FOUND!",
+"وُجد دليل!",
+"증거 발견!"
+],
+"SÜRE BONUSU! ⚡": [
+"TIME BONUS! ⚡",
+"مكافأة الوقت! ⚡",
+"시간 보너스! ⚡"
+],
+"İncelemeyi bitir ▸": [
+"Finish search ▸",
+"أنهِ التفتيش ▸",
+"조사 끝내기 ▸"
+],
+"💡 İpucu (−3 Gerçek)": [
+"💡 Hint (−3 Truth)",
+"💡 تلميح (−3 حقيقة)",
+"💡 힌트 (−3 진실)"
+],
+"🍬 İpucu kazan (patlatma oyunu)": [
+"🍬 Win a hint (match-3)",
+"🍬 اربح تلميحاً (لعبة المطابقة)",
+"🍬 힌트 얻기 (3매치)"
+],
+"🍬 İpucu için patlat": [
+"🍬 Match for a hint",
+"🍬 طابق لتحصل على تلميح",
+"🍬 힌트를 위한 매치"
+],
+"Simgeyi sağa, sola, yukarı ya da aşağı kaydır. 3, 4, 5 yan yana: patlat!": [
+"Swipe a symbol. Line up 3, 4 or 5 to burst them!",
+"اسحب الرمز. صُفّ 3 أو 4 أو 5 لتفجيرها!",
+"기호를 밀어 3, 4, 5개를 맞춰 터뜨리세요!"
+],
+"İpucu kazandın! 💡": [
+"You won a hint! 💡",
+"ربحت تلميحاً! 💡",
+"힌트 획득! 💡"
+],
+"Doğru delil parlıyor 💡": [
+"The right evidence is glowing 💡",
+"الدليل الصحيح يلمع 💡",
+"맞는 증거가 빛납니다 💡"
+],
+"Hamle kalmadı, karıştırılıyor": [
+"No moves, shuffling",
+"لا حركات، يجري الخلط",
+"이동 불가, 섞는 중"
+],
+"💥 BEŞLİ! MUHTEŞEM!": [
+"💥 FIVE! AMAZING!",
+"💥 خمسة! مذهل!",
+"💥 5개! 대단해!"
+],
+"⚡ DÖRTLÜ! SÜPER!": [
+"⚡ FOUR! SUPER!",
+"⚡ أربعة! رائع!",
+"⚡ 4개! 최고!"
+],
+"Geç": [
+"Skip",
+"تخطّ",
+"건너뛰기"
 ]
 }
