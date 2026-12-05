@@ -42,7 +42,7 @@ with sync_playwright() as p:
     # çeviri kapsamı: her dilde bütün metinler
     for L in ('en','ar','ko'):
         g.evaluate(f"localStorage.setItem('sonyayin_lang','{L}')");g.reload();g.wait_for_timeout(300)
-        miss=g.evaluate("""()=>{const bad=new Set,names=new Set([...MEN,...WOMEN,...IST.map(x=>x[0]),...DIS.map(x=>x[0])]);
+        miss=g.evaluate("""()=>{const bad=new Set,names=new Set([...MEN,...WOMEN,...IST.map(x=>x[0]),...DIS.map(x=>x[0]),...Object.values(ADLAR)]);
         const chk=s=>{if(typeof s!=='string'||!/\\p{L}/u.test(s)||names.has(s))return;if(DICT[s])return;const t=tr(s);if(t===s&&(/\\s/.test(s)||/^[A-ZÇĞİÖŞÜ]/.test(s)))bad.add(s);else if(LANG!=='en'){let x=t;for(const n of names)x=x.split(n).join('').split(n.toLocaleUpperCase('tr')).join('');if(/[a-zçğışöü]{4}/.test(x.replace(/Safari|Chrome|iPhone|iPad|Android|AKSOY/g,'')))bad.add(s+' => '+t)}};
         const walk=(o,k)=>{if(typeof o==='string')chk(o);else if(o&&typeof o==='object')for(const[a,v]of Object.entries(o))if(!['kind','img','seed','cols','rows','big','t','who','bg','img','cover','scene','ev','flag','set','id','find','ok','proof','cond','i','at','pick','guilty'].includes(a)&&!(o.t==='choice'&&a==='2'))walk(v,a)};
         for(let i=0;i<STORY;i++)walk(CH[i].steps.concat([CH[i].title]));

@@ -14,3 +14,5 @@ const CASTS=[
 ['Bahçeşehir',[['b2',0,28,'spor antrenörü'],['b3',1,70,'emekli'],['b5',0,38,'mimar']]],
 ['Şişli',[['a3',1,65,'fırıncı'],['a4',0,27,'yazılımcı'],['a5',1,45,'iş insanı']]],
 ['Eyüpsultan',[['be3',1,58,'fırıncı'],['be4',0,26,'eczacı'],['be5',1,43,'elektrikçi']]]];
+
+const ADLAR={"es0": "Nalan", "es1": "Şükrü", "es2": "Berk", "bs0": "Koray", "bs1": "Meryem", "bs2": "Mert", "av3": "Nuray", "av4": "Bekir", "av5": "Zeynep", "es3": "Gamze", "es4": "Arda", "es5": "Müzeyyen", "b0": "Remziye", "b1": "Ferhat", "b4": "Baran", "av0": "Taner", "av1": "Işıl", "av2": "Nihat", "bs3": "Cevdet", "bs4": "Ceren", "bs5": "Fadime", "us0": "Hakan", "us1": "Perihan", "us2": "Ozan", "a0": "Yiğit", "a1": "Sabiha", "a2": "Kübra", "us3": "Defne", "us4": "Alper", "us5": "Gülizar", "be0": "Efe", "be1": "Handan", "be2": "Sibel", "b2": "Elif", "b3": "Süleyman", "b5": "Nilgün", "a3": "Yaşar", "a4": "Ayça", "a5": "Murat", "be3": "Orhan", "be4": "Rabia", "be5": "Cengiz"};
