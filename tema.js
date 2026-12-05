@@ -56,12 +56,6 @@ function konfeti(){for(let i=0;i<60;i++){const k=el('<i class="konf"></i>');k.st
 const flas=()=>{const f=el('<div class="fx"></div>');wrap.appendChild(f);setTimeout(()=>f.remove(),600)};
 const _give=STEP.give;STEP.give=function(s){_give(s);flas()};
 const _match=STEP.match;STEP.match=function(s){_match(s);const p=app.querySelector('.panel'),b=el('<button class="mini mskip">Geç ⏭</button>');b.onclick=next;p.appendChild(b)};
-/* karakter sesleri: kayıtlı replikler kişiye göre perdelenir, sonsuz bölümlerde cihazın sesi kullanılır; diğer dillerde yalnız yazı */
-const speak=(text,id)=>{try{const y=window.speechSynthesis;if(!y)return;y.cancel();const p=PEOPLE[id];if(LANG!=='tr'||muted||!p||p.m===undefined)return;let h=0;for(const c of p.n+id)h=(h*31+c.charCodeAt(0))>>>0;const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';const v=y.getVoices().filter(v=>v.lang.startsWith('tr'));if(v.length)u.voice=v[h%v.length];u.pitch=p.m?.55+(h%5)*.11:1.1+(h%5)*.15;u.rate=.9+((h>>3)%4)*.08;y.speak(u)}catch(e){}};
-const _sy=STEP.say;STEP.say=function(s){_sy(s);speak(s.x,s.who)};
-let ask=null;const _as=STEP.ask;STEP.ask=function(s){ask=s;_as(s)};
-app.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||!ask||!app.querySelector('.talk .opts'))return;const t=o.textContent.replace('❓ ','');const q=ask.qs.find(q=>tr(q[0])===t||q[0]===t);if(q)speak(tr(q[1]),ask.who)},true);
-const _nx=next;next=function(){try{speechSynthesis.cancel()}catch(e){}_nx()};
 /* harita */
 const _se=startEndless;startEndless=function(i){S.gv=3;_se(i)};
 const _re=resume;resume=function(sv){if(sv.ch>=STORY&&sv.gv!==3){delete sv.q;sv.ev=[];sv.flags={};sv.hist=[];sv.wrong=0;delete sv.tc}sv.gv=3;_re(sv)};
