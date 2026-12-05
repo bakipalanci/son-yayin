@@ -60,6 +60,13 @@ const s=mk('yz'+n,o);if(o.cols&&kind!=='shred'){s.cols=o.cols;s.rows=o.rows}cons
 (function(){const s=document.createElement('style');s.textContent=".scr .btn:not(.alt):not(.stop){min-height:64px;font-size:19px}.cine .btn.go{min-height:72px;font-size:30px}";document.head.appendChild(s);
 const wrap=document.getElementById('wrap');let seen=null,since=0;
 new MutationObserver(()=>{const c=app.firstElementChild;if(c!==seen){seen=c;since=Date.now()}}).observe(app,{childList:true});
-wrap.addEventListener('click',e=>{const sc=app.querySelector('.scr');if(!sc||!sc.contains(e.target)||sc.matches('.search,.yz')||document.querySelector('.modal'))return;if(e.target.closest('button,a,input,.opts,.grid,.evlist'))return;const r=wrap.getBoundingClientRect();if(e.clientX<r.left+r.width/2||Date.now()-since<350)return;
-if(sc.querySelector('.opt,.evbtn,.logo,.stop'))return;const b=[...sc.querySelectorAll('.btn')].filter(x=>x.offsetParent);if(b.length===1)b[0].click()})})();
+const adv=()=>{const sc=app.querySelector('.scr');if(!sc||sc.matches('.search,.yz')||sc.querySelector('.opt,.evbtn,.logo,.stop'))return null;const b=[...sc.querySelectorAll('.btn')].filter(x=>x.offsetParent);return b.length===1?b[0]:null};
+s.textContent+=".gec{position:absolute;top:58px;right:12px;z-index:12;min-width:96px;min-height:48px;background:#d6293f;color:#fff;border:2px solid #fff;border-radius:24px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px #000a}.scr.hasgec{padding-top:114px}.intro .skip{position:absolute!important;top:14px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:12;min-height:48px;min-width:96px;font-size:17px}";
+const g=el('<button class="gec" hidden>Geç ⏭</button>');wrap.appendChild(g);
+const sync=()=>{const on=!!adv(),sc=app.querySelector('.scr');g.hidden=!on;if(sc&&sc.classList.contains('hasgec')!==on)sc.classList.toggle('hasgec',on)};
+new MutationObserver(sync).observe(app,{childList:true,subtree:true});sync();
+const go=()=>{if(Date.now()-since<350||document.querySelector('.modal'))return;const b=adv();if(b)b.click()};
+g.onclick=go;
+wrap.addEventListener('click',e=>{const sc=app.querySelector('.scr');if(!sc||!sc.contains(e.target)||e.target.closest('button,a,input,.opts,.grid,.evlist'))return;const r=wrap.getBoundingClientRect();if(e.clientX>=r.left+r.width/2)go()})
+})();
 })();
