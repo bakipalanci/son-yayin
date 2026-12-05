@@ -6,15 +6,15 @@ function wrapText(c,t,x,y,max,lh){let line='';for(const w of t.split(' ')){const
 function source(s,done){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
 if(s.kind==='photo'){const im=new Image();im.onload=()=>{const k=Math.max(W/im.width,H/im.height);c.drawImage(im,(W-im.width*k)/2,0,im.width*k,im.height*k);c.strokeStyle='#f4efe2';c.lineWidth=26;c.strokeRect(13,13,W-26,H-26);done(cv)};im.onerror=()=>done(cv);im.src=img(s.img);return}
 const note=s.kind==='note';c.fillStyle=note?'#f1e6c8':'#f6f6f2';c.fillRect(0,0,W,H);c.strokeStyle=note?'#7fa6c955':'#0000001a';c.lineWidth=2;for(let y=150;y<H-20;y+=58){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
-c.fillStyle='#a3182b';c.font='bold 42px Georgia,serif';c.fillText(s.head,40,90);c.fillStyle='#1c2340';c.font=(note?'italic 40px ':'36px ')+(note?'Georgia,serif':'"Courier New",monospace');let y=190;for(const l of s.lines)y=wrapText(c,l,40,y,W-80,58);
-c.save();c.translate(430,700);c.rotate(-.25);c.strokeStyle=c.fillStyle='#c4233bcc';c.lineWidth=6;c.strokeRect(-130,-40,260,70);c.font='bold 36px sans-serif';c.textAlign='center';c.fillText('GİZLİ',0,10);c.restore();done(cv)}
+c.fillStyle='#a3182b';c.font='bold 42px Georgia,serif';c.fillText(tr(s.head),40,90);c.fillStyle='#1c2340';c.font=(note?'italic 40px ':'36px ')+(note?'Georgia,serif':'"Courier New",monospace');let y=190;for(const l of s.lines)y=wrapText(c,tr(l),40,y,W-80,58);
+c.save();c.translate(430,700);c.rotate(-.25);c.strokeStyle=c.fillStyle='#c4233bcc';c.lineWidth=6;c.strokeRect(-130,-40,260,70);c.font='bold 36px sans-serif';c.textAlign='center';c.fillText(tr('GİZLİ'),0,10);c.restore();done(cv)}
 function pieces(full,cols,rows,seed,torn){const R=rng(seed*53+11),w=W/cols,h=H/rows,N=6,J=torn?13:0;
 const V=[],Hh=[];for(let x=0;x<=cols;x++){V[x]=[];for(let y=0;y<rows;y++){const p=[];for(let i=0;i<=N;i++)p.push([x*w+((x&&x<cols&&i&&i<N)?(R()-.5)*2*J:0),y*h+h*i/N]);V[x][y]=p}}
 for(let y=0;y<=rows;y++){Hh[y]=[];for(let x=0;x<cols;x++){const p=[];for(let i=0;i<=N;i++)p.push([x*w+w*i/N,y*h+((y&&y<rows&&i&&i<N)?(R()-.5)*2*J:0)]);Hh[y][x]=p}}
 const out=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const poly=[].concat(Hh[y][x],V[x+1][y],Hh[y+1][x].slice().reverse(),V[x][y].slice().reverse());const cv=document.createElement('canvas');cv.width=w+PAD*2;cv.height=h+PAD*2;const c=cv.getContext('2d');c.translate(PAD-x*w,PAD-y*h);c.beginPath();poly.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.save();c.clip();c.drawImage(full,0,0);c.restore();c.strokeStyle='rgba(255,252,240,.85)';c.lineWidth=torn?4:2;c.stroke();out.push(cv)}return out}
 const best=()=>{try{return JSON.parse(localStorage.getItem('sonyayin_yz'))||{}}catch(e){return{}}};
 STEP.puzzle=function(s){const n=s.cols*s.rows,par=n*6;if(typeof hush==='function')hush();
-const sc=screen(s.bg||'studio','<div class="stitle">🧩 '+s.title+'</div><div class="yzbar"><span class="t"></span><span class="p"></span></div><div class="clock"><b></b></div><div class="yzwrap"><div class="yzb"></div></div><p class="ask">'+(s.kind==='shred'?'Şeritleri doğru sıraya diz.':'Parçaları yerine oturt.')+' Sürükle ya da iki parçaya sırayla dokun. Hızlı olan çok puan alır!</p><div class="sbar"><button class="mini peek">👁️ Göz at (+5 sn)</button><button class="btn alt help" style="display:none">🚓 Komiser tamamlasın (puansız)</button></div>','yz');
+const sc=screen(s.bg||'studio','<div class="stitle">🧩 '+s.title+'</div><div class="yzbar"><span class="t"></span><span class="p"></span></div><div class="clock"><b></b></div><div class="yzwrap"><div class="yzb"></div></div><p class="ask">'+(s.kind==='shred'?'Şeritleri doğru sıraya diz.':'Parçaları yerine oturt.')+' Sürükle ya da iki parçaya sırayla dokun. Hızlı olan çok puan alır!</p><div class="sbar"><button class="mini peek">👁️ Göz at (+5 sn)</button><button class="btn alt help" >Geç ⏭ (puansız)</button></div>','yz');
 const board=sc.querySelector('.yzb'),tT=sc.querySelector('.t'),tP=sc.querySelector('.p'),bar=sc.querySelector('.clock b');
 const pts=t=>100+Math.round(Math.max(0,par-t)*20);let time=0,over=false,sel=null,full,at=[],els=[],drag=null;
 const upd=()=>{tT.textContent='⏱ '+time.toFixed(1)+' sn';tP.textContent='⭐ '+pts(time)+' puan';bar.style.width=Math.max(0,100-time/par*100)+'%'};
@@ -39,7 +39,7 @@ sc.querySelector('.help').onclick=()=>{if(!full)return;at=at.map((v,i)=>i);els.f
 let clk;upd();
 source(s,cv=>{if(!sc.isConnected)return;full=cv;els=pieces(cv,s.cols,s.rows,s.seed,s.kind!=='shred');const R=rng(s.seed*97+5);at=els.map((c,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(R()*i);[at[i],at[j]]=[at[j],at[i]]}
 els.forEach(c=>{c.style.width=(c.width/W*100)+'%';c.style.height=(c.height/H*100)+'%';board.appendChild(c)});at.forEach((v,i)=>place(i));
-let last=Date.now();clk=setInterval(()=>{if(!sc.isConnected)return clearInterval(clk);const now=Date.now();if(!document.querySelector('.modal')&&!document.hidden){time+=(now-last)/1000;upd();if(time>par)sc.querySelector('.help').style.display=''}last=now},100)})};
+let last=Date.now();clk=setInterval(()=>{if(!sc.isConnected)return clearInterval(clk);const now=Date.now();if(!document.querySelector('.modal')&&!document.hidden){time+=(now-last)/1000;upd();}last=now},100)})};
 /* delil kayitlari: kayitli oyundan donunce de dosyada gorunsun */
 const mk=(id,o)=>{const s=Object.assign({t:'puzzle',id,cols:3,rows:o.kind==='shred'?1:o.kind==='note'?3:4},o);if(o.kind==='shred')s.cols=o.cols||7;EV[id]={i:o.kind==='photo'?'🖼️':'📄',n:o.ev,d:o.clue};return s};
 const STORYPZ=[
