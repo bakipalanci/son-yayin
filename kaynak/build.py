@@ -11,7 +11,7 @@ def icon(n,path):
     im.resize((n,n),Image.LANCZOS).save('site/'+path)
 for n,p in [(192,'icon-192.png'),(512,'icon-512.png'),(180,'apple-touch-icon.png')]:icon(n,p)
 json.dump({"id":"/","name":"Son Yayın – Kayıp Dosyaları","short_name":"Son Yayın","lang":"tr","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#07080d","theme_color":"#07080d","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open('site/manifest.webmanifest','w'),ensure_ascii=False)
-open('site/sw.js','w').write('''const C='son-yayin-v5',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
+open('site/sw.js','w').write('''const C='son-yayin-v6',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
@@ -60,11 +60,10 @@ open('site/index.html','w').write(s)
 def kopya(f,reps):
     t=open('../'+f,encoding='utf-8').read()
     for a,b in reps:
-        if b and b in t:continue  # kök dosya zaten yamalı (yayından sonra)
-        if a in t:t=t.replace(a,b)
-        else:assert not b,(f,a)
+        if a in t and not (a in b and b in t):t=t.replace(a,b)
+        else:assert (b and b in t) or not b,(f,a)  # kök dosya zaten yamalı (yayından sonra)
     open('site/'+f,'w',encoding='utf-8').write(t)
-kopya('ek.js',[("VS=AC.createBufferSource();VS.buffer=b;","VS=AC.createBufferSource();VS.buffer=b;VS.playbackRate.value=({derya:1.07,gulsum:.9,kader:1.13,ece:1.18,burak:.93,tolga:.86,emre:1.04,hamdi:.8,riza:.76,selin:1.1,kadir:.84,host:1,anlat:.95})[who]||1;"),
+kopya('ek.js',[("VS=AC.createBufferSource();VS.buffer=b;VS.playbackRate.value=({derya:1.07,gulsum:.9,kader:1.13,ece:1.18,burak:.93,tolga:.86,emre:1.04,hamdi:.8,riza:.76,selin:1.1,kadir:.84,host:1,anlat:.95})[who]||1;","VS=AC.createBufferSource();VS.buffer=b;"),
  ("window.SAID.push([!!a,who,text]);if(muted||!a)return;","window.SAID.push([!!a,who,text]);if(muted||!a||LANG!=='tr')return;")])
 kopya('yapboz.js',[('style="display:none">🚓 Komiser tamamlasın (puansız)','>Geç ⏭ (puansız)'),("if(time>par)sc.querySelector('.help').style.display=''",""),
  ("c.fillText(s.head,40,90)","c.fillText(tr(s.head),40,90)"),("y=wrapText(c,l,40,y,W-80,58)","y=wrapText(c,tr(l),40,y,W-80,58)"),("c.fillText('GİZLİ',0,10)","c.fillText(tr('GİZLİ'),0,10)")])
