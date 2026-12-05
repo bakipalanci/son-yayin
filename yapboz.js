@@ -56,4 +56,10 @@ if(kind==='photo')Object.assign(o,{img:c.cover,title:'Yırtık fotoğrafı birle
 if(kind==='note')Object.assign(o,{title:'Yırtık notu birleştir',head:'NOT',lines:['Kimse bir şey bilmiyor sanıyorsun.','Üç ifadeden biri yalan.','Kayıtlara iyi bak.'],ev:'İsimsiz not',clue:'"Üç ifadeden biri yalan. Kayıtlara iyi bak."',rows:lv>=12?4:3,cols:lv>=12?4:3});
 if(kind==='shred')Object.assign(o,{title:'Kıyılmış belgeyi diz',head:'DOSYA '+(n+1),lines:[T,'Şüpheli sayısı: 3','Her ifadeyi delille','karşılaştır.'],ev:'Kıyılmış dosya sayfası',clue:'Her ifadeyi bir delille karşılaştır.',cols:Math.min(7+(lv/6|0),11)});
 const s=mk('yz'+n,o);if(o.cols&&kind!=='shred'){s.cols=o.cols;s.rows=o.rows}const i=c.steps.findIndex(x=>x.t==='give');c.steps.splice(i<0?2:i,0,s);return c};
+/* kalin devam butonu + ekranin sag yarisina dokununca gecis */
+(function(){const s=document.createElement('style');s.textContent=".scr .btn:not(.alt):not(.stop){min-height:64px;font-size:19px}.cine .btn.go{min-height:72px;font-size:30px}";document.head.appendChild(s);
+const wrap=document.getElementById('wrap');let seen=null,since=0;
+new MutationObserver(()=>{const c=app.firstElementChild;if(c!==seen){seen=c;since=Date.now()}}).observe(app,{childList:true});
+wrap.addEventListener('click',e=>{const sc=app.querySelector('.scr');if(!sc||!sc.contains(e.target)||sc.matches('.search,.yz')||document.querySelector('.modal'))return;if(e.target.closest('button,a,input,.opts,.grid,.evlist'))return;const r=wrap.getBoundingClientRect();if(e.clientX<r.left+r.width/2||Date.now()-since<350)return;
+if(sc.querySelector('.opt,.evbtn,.logo,.stop'))return;const b=[...sc.querySelectorAll('.btn')].filter(x=>x.offsetParent);if(b.length===1)b[0].click()})})();
 })();
