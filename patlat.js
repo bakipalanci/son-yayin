@@ -1,6 +1,6 @@
 /* Son Yayin: ipucu icin patlatma oyunu (3'lu eslestirme) */
 (function(){
-const N=7,ICONS=['🔍','🔑','💍','📱','📷','✉️'],MOVES=15,TARGET=1200;
+const N=7,ICONS=['🔍','🔑','💍','📱','📷','✉️'],MOVES=18,TARGET=900;
 const rnd=()=>Math.random()*ICONS.length|0;
 function runs(g){const hit=new Set();let big=0,max=0;for(let d=0;d<2;d++)for(let a=0;a<N;a++){let st=0;for(let b=1;b<=N;b++){const at=k=>d?k*N+a:a*N+k;if(b<N&&g[at(b)]!==null&&g[at(b)]===g[at(st)])continue;const len=b-st;if(len>=3&&g[at(st)]!==null){max=Math.max(max,len);for(let k=st;k<b;k++)hit.add(at(k));if(len>3)big+=(len-3)*30}st=b}}return{hit,big,max}}
 function drop(g){for(let x=0;x<N;x++){let w=N-1;for(let y=N-1;y>=0;y--)if(g[y*N+x]!==null)g[w--*N+x]=g[y*N+x];while(w>=0)g[w--*N+x]=rnd()}}
@@ -16,9 +16,9 @@ function effects(box,cells,hit,max,chain){const b=box.getBoundingClientRect();[.
 const word=max>=5?'💥 BEŞLİ! MUHTEŞEM!':max===4?'⚡ DÖRTLÜ! SÜPER!':chain>1?'🔥 ZİNCİR x'+chain:'';if(word){const w=document.createElement('div');w.className='ptword';w.textContent=word;box.appendChild(w);setTimeout(()=>w.remove(),700)}
 if(max>=4||chain>2){box.classList.remove('quake');void box.offsetWidth;box.classList.add('quake')}}
 function play(onWin){const m=modal('<h3>🍬 İpucu için patlat</h3><div class="pth"><span class="mv"></span><span class="sc"></span></div><div class="clock"><b></b></div><div class="ptg"></div><p class="ask">Simgeyi sağa, sola, yukarı ya da aşağı kaydır. 3, 4, 5 yan yana: patlat!</p><button class="mini x">Vazgeç</button>');m.classList.add('pt');
-const box=m.querySelector('.ptg');let g,left,pts,busy,sel=null,down=null;
+const box=m.querySelector('.ptg');let goal=TARGET,g,left,pts,busy,sel=null,down=null;
 const cells=Array.from({length:N*N},(_,i)=>{const c=document.createElement('i');c.dataset.i=i;box.appendChild(c);return c});
-const draw=()=>{cells.forEach((c,i)=>{c.textContent=g[i]===null?'':ICONS[g[i]];c.className=(g[i]===null?'':'c'+g[i])+(sel===i?' s':'')});m.querySelector('.mv').textContent='Hamle: '+left;m.querySelector('.sc').textContent=pts+' / '+TARGET;m.querySelector('.clock b').style.width=Math.min(100,pts/TARGET*100)+'%'};
+const draw=()=>{cells.forEach((c,i)=>{c.textContent=g[i]===null?'':ICONS[g[i]];c.className=(g[i]===null?'':'c'+g[i])+(sel===i?' s':'')});m.querySelector('.mv').textContent='Hamle: '+left;m.querySelector('.sc').textContent=pts+' / '+goal;m.querySelector('.clock b').style.width=Math.min(100,pts/goal*100)+'%'};
 const start=()=>{g=fresh7();left=MOVES;pts=0;busy=false;sel=null;draw()};
 const wait=t=>new Promise(r=>setTimeout(r,t));
 const step=()=>({x:cells[1].offsetLeft-cells[0].offsetLeft,y:cells[N].offsetTop-cells[0].offsetTop});
@@ -29,8 +29,8 @@ async function fall(){const d=Array(N*N).fill(0);for(let x=0;x<N;x++){let w=N-1;
 async function move(a,b){if(busy||!near(a,b))return;busy=true;sel=null;cells[a].classList.remove('s','drag');await slide(a,b,190);if(!m.isConnected)return;sw(g,a,b);cells.forEach((c,i)=>calm(i));draw();let r=runs(g);
 if(!r.hit.size){await wait(120);await slide(a,b,190);sw(g,a,b);cells.forEach((c,i)=>calm(i));SFX.bad();busy=false;return draw()}left--;let chain=1;
 while(r.hit.size){effects(box,cells,r.hit,r.max,chain);boomSound(r.max,chain);r.hit.forEach(i=>cells[i].classList.add('boom'));pts+=(r.hit.size*10+r.big)*chain;await wait(r.max>=5?520:320);if(!m.isConnected)return;r.hit.forEach(i=>g[i]=null);await fall();draw();r=runs(g);chain++}
-if(pts>=TARGET){SFX.win();await wait(350);if(!m.isConnected)return;m.remove();return onWin()}
-if(!left){SFX.bad();const o=document.createElement('button');o.className='btn';o.textContent='Olmadı! Tekrar dene ('+pts+' puan)';m.querySelector('.box').insertBefore(o,m.querySelector('.x'));o.onclick=()=>{o.remove();start()};return}
+if(pts>=goal){SFX.win();await wait(350);if(!m.isConnected)return;m.remove();return onWin()}
+if(!left){SFX.bad();const o=document.createElement('button');o.className='btn';o.textContent='Olmadı! Tekrar dene ('+pts+' puan)';m.querySelector('.box').insertBefore(o,m.querySelector('.x'));o.onclick=()=>{o.remove();goal=Math.max(600,goal-150);start()};return}
 if(!movesOf(g).length){toast('Hamle kalmadı, karıştırılıyor');g=fresh7()}busy=false;draw()}
 const idx=e=>{const c=document.elementFromPoint(e.clientX,e.clientY);return c&&c.parentNode===box?+c.dataset.i:-1};
 const clamp1=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
