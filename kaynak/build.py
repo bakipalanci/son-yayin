@@ -11,7 +11,7 @@ def icon(n,path):
     im.resize((n,n),Image.LANCZOS).save('site/'+path)
 for n,p in [(192,'icon-192.png'),(512,'icon-512.png'),(180,'apple-touch-icon.png')]:icon(n,p)
 json.dump({"id":"/","name":"Son Yayın – Kayıp Dosyaları","short_name":"Son Yayın","lang":"tr","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#07080d","theme_color":"#07080d","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open('site/manifest.webmanifest','w'),ensure_ascii=False)
-open('site/sw.js','w').write('''const C='son-yayin-v6',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
+open('site/sw.js','w').write('''const C='son-yayin-v7',F=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
@@ -68,8 +68,8 @@ kopya('ek.js',[("VS=AC.createBufferSource();VS.buffer=b;VS.playbackRate.value=({
 kopya('yapboz.js',[('style="display:none">🚓 Komiser tamamlasın (puansız)','>Geç ⏭ (puansız)'),("if(time>par)sc.querySelector('.help').style.display=''",""),
  ("c.fillText(s.head,40,90)","c.fillText(tr(s.head),40,90)"),("y=wrapText(c,l,40,y,W-80,58)","y=wrapText(c,tr(l),40,y,W-80,58)"),("c.fillText('GİZLİ',0,10)","c.fillText(tr('GİZLİ'),0,10)")])
 kopya('patlat.js',[])
-for f in ('yol.js','tema.js'):shutil.copy(f,'site/'+f)
+for f in ('yol.js','tema.js','ses.js'):shutil.copy(f,'site/'+f)
 h=open('site/index.html',encoding='utf-8').read()
 i=h.rindex('</body>')
-h=h[:i]+'<style id="nfpad">.scr{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}</style>'+''.join('<script src="%s"></script>'%f for f in ('ek.js','yapboz.js','patlat.js','yol.js','tema.js'))+h[i:]
+h=h[:i]+'<style id="nfpad">.scr{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}</style>'+''.join('<script src="%s"></script>'%f for f in ('ek.js','ses.js','yapboz.js','patlat.js','yol.js','tema.js'))+h[i:]
 open('site/index.html','w',encoding='utf-8').write(h)
