@@ -1,0 +1,38 @@
+import subprocess,time,sys,random
+from playwright.sync_api import sync_playwright
+srv=subprocess.Popen(['python3','-m','http.server','8767','-d','site'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+# sayfa içinde ekrandaki tek doğru hamleyi yapan bot
+BOT='''()=>{const q=s=>document.querySelector('#app '+s);const all=s=>[...document.querySelectorAll('#app '+s)];
+const m=document.querySelector('.modal');if(m){m.remove()}
+if(all('.mg .opt').length){const c=all('.mg .opt');const d=q('.panel > .btn');if(d){d.click();return 'matchdone'}const closed=c.filter(b=>b.textContent==='❔');if(!closed.length)return 'w';const a=closed[0];const p=closed.find(b=>b!==a&&b.dataset.i===a.dataset.i);a.click();p.click();return 'match'}
+const o=all('.opt[data-o]');if(o.length){o.sort((a,b)=>a.dataset.o-b.dataset.o)[0].click();return 'order'}
+const j=q('.jail');if(j){const t=q('h3').textContent;const k=Object.keys(PEOPLE).find(k=>k.startsWith("p"+chI+"x")&&t.includes(PEOPLE[k].n+' ('));const n=+k.slice(1).split('x')[0];const g=EV['z'+n+'_'+'abc'.indexOf(k.slice(-1))].i!=='📌';if(!g){q('.free').click();return 'free'}j.click();const e=EV['z'+n+'_'+'abc'.indexOf(k.slice(-1))].n;const btn=all('.grid > *').find(x=>x.textContent.includes(e));if(!btn)return 'NOEV '+e+' '+q('.grid').textContent;btn.click();return 'jail'}
+const b=q('.btn:not(.stop):not(.alt)')||q('.stop');if(q('.stop')){return 'w'}
+const op=all('.opt');if(b&&b.offsetParent){b.click();return 'btn'}if(op.length){op[0].click();return 'opt'}return 'none'}'''
+N=int(sys.argv[1]) if len(sys.argv)>1 else 0
+with sync_playwright() as p:
+    br=p.chromium.launch();g=br.new_page(viewport={'width':390,'height':844});err=[];g.on('pageerror',lambda e:err.append(str(e)));g.on('dialog',lambda d:d.accept())
+    g.add_init_script("const o=window.setTimeout;window.setTimeout=(f,t,...a)=>o(f,Math.min(t||0,5),...a)")
+    g.goto('http://localhost:8767/');g.click('text=Sonsuz dosyalar');N=N or g.evaluate('THEMES.length')+2
+    steps=0;last=0;stuck=0;reloads=0;shot=set()
+    while True:
+        ch=g.evaluate('chI')
+        if ch>=4+N: break
+        for kind,sel in (('match','.mg'),('verdict','.jail'),('found','.found p')):
+            if kind not in shot and g.locator('#app '+sel).count(): shot.add(kind);g.screenshot(path=kind+'.png')
+        r=g.evaluate(BOT);steps+=1;g.wait_for_timeout(8)
+        if r.startswith('NOEV') or r=='none': stuck+=1
+        else: stuck=0
+        if stuck>30: print('TAKILDI',r,g.inner_text('#app'));break
+        if steps%137==0:
+            before=g.evaluate("[S.ch,Object.keys(S.ev).length]");g.reload();g.click('.cont');g.wait_for_timeout(20)
+            if g.locator('text=DAHA ÖNCE').count(): g.click('#app .panel .btn')
+            assert g.evaluate('chI')==before[0],('resume',before,g.evaluate('chI'));reloads+=1
+        if steps>N*200: print('limit');break
+    print('bolum',g.evaluate('chI+1'),'yildiz',g.evaluate('S.stars'),'adim',steps,'yenileme',reloads,'hata',err[:3])
+    for lv in (1499,2999,5999,99999):
+        g.evaluate(f"S=fresh();startEndless({lv})");print(g.evaluate(f"CH[{lv}].title"),len(g.evaluate(f"JSON.stringify(CH[{lv}])")))
+    br.close()
+    ok=not err and ch>=4+N
+srv.kill()
+print('TEST GEÇTİ' if ok else 'TEST KALDI');sys.exit(0 if ok else 1)
