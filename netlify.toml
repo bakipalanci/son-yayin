@@ -1,0 +1,3 @@
+[build]
+  publish = "."
+  command = '''grep -q nfpad index.html || echo '<style id="nfpad">.scr{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}</style>' >> index.html; if [ -f ek.js ] && ! grep -q 'src="ek.js"' index.html; then echo '<script src="ek.js"></script>' >> index.html; fi; if [ -f yapboz.js ] && ! grep -q 'src="yapboz.js"' index.html; then echo '<script src="yapboz.js"></script>' >> index.html; fi; if [ -f patlat.js ] && ! grep -q 'src="patlat.js"' index.html; then echo '<script src="patlat.js"></script>' >> index.html; fi'''
