@@ -28,24 +28,48 @@ const _conf=STEP.confront;STEP.confront=function(s){curConf=s;_conf(s);say(s.cla
 app.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o&&curAsk){const q=o.textContent.replace('❓ ','');const m=curAsk.qs.find(x=>x[0]===q);if(m)say(m[1],curAsk.who)}
 const v=e.target.closest('.evbtn');if(v&&curConf){const s=curConf;if(s.ok.includes(v.dataset.ev)){curConf=null;shutter();const f=el('<div class="fx"></div>');document.getElementById('wrap').appendChild(f);setTimeout(()=>{f.remove();say(s.win,s.who)},600)}else hush()}},true);
 const _choice=STEP.choice;STEP.choice=function(s){_choice(s);say(s.x,s.who)};
-STEP.search=function(s){const pts=HOT[s.scene]||{},list=s.find;let got=[],miss=0,combo=0,last=0,left=60,busy=false,bonus=0;hush();
-const sc=screen('','<div class="stitle">🔎 '+s.title+' <span></span></div><div class="clock"><b></b></div><div class="stage"><div class="pic"><img alt="'+s.title+'" src="'+img(s.scene)+'"></div></div><div class="panhint">↔ Sahneyi kaydır, nesneleri bul</div><div class="chips"></div><div class="sbar"><button class="mini hint">💡 İpucu (−3 Gerçek)</button><button class="btn done" style="display:none">İncelemeyi bitir ▸</button></div>','search');
-const pic=sc.querySelector('.pic'),bar=sc.querySelector('.clock b'),stage=sc.querySelector('.stage');setTimeout(()=>{stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2},60);say(s.title+'. Delilleri bul!','anlat');
-const clk=setInterval(()=>{if(!sc.isConnected||got.length===list.length)return clearInterval(clk);if(busy||document.querySelector('.modal'))return;left=Math.max(0,left-.25);bar.style.width=(left/60*100)+'%';if(left>0&&left<10&&left%1===0)SFX.heart()},250);bar.style.width='100%';
-const upd=()=>{sc.querySelector('.stitle span').textContent=got.length+'/'+list.length;sc.querySelector('.chips').innerHTML=list.map(i=>'<span class="chip '+(got.includes(i)?'on':'')+'">'+(got.includes(i)?'✔ '+EV[i].n:'🔍 '+EV[i].n.replace(/^(Askıdaki|Bırakılmış|Yırtık|Ters çevrilmiş|Boş|Rujlu|Damgalı|Kilidi açık|Bağlı|Para dolu) /,''))+'</span>').join('');if(got.length===list.length){sc.querySelector('.done').style.display='';sc.querySelector('.hint').style.display='none';if(!bonus){bonus=1;SFX.win();if(left>0){score({r:8,g:4});toast('SÜRE BONUSU! ⚡')}}}};
-const take=id=>{if(busy||got.includes(id))return;busy=true;got.push(id);const p=pts[id];const now=Date.now();combo=now-last<9000?combo+1:1;last=now;
+STEP.search=function(s){
+const pts=HOT[s.scene]||{},FL=(window.FILL&&FILL[s.scene])||[],evl=s.find.filter(id=>pts[id]);
+const fdat={},fl=FL.slice(0,10).map((f,k)=>{const id='f'+k;fdat[id]=f;return id});
+const hs=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const items=evl.concat(fl).sort((a,b)=>hs(s.scene+a)-hs(s.scene+b));
+const nm=id=>fdat[id]?fdat[id][0]:EV[id].n.replace(/^(Askıdaki|Bırakılmış|Yırtık|Ters çevrilmiş|Boş|Rujlu|Damgalı|Kilidi açık|Bağlı|Para dolu|Çekmecedeki|Kırmızı|Siyah) /,'');
+const ps=id=>fdat[id]?fdat[id].slice(1,5):pts[id];
+let got=[],miss=0,combo=0,last=0,left=90,busy=false,bonus=0,pts_=0,k=1.5,tx=0,ty=0;hush();
+const sc=screen('','<div class="ltop"><span class="lt1">⏱ <b class="ltm">1:30</b></span><div class="lcb"><i>x2</i><i>x3</i><i>x4</i><i>x5</i><i>x6</i></div><span class="lt1">'+s.title+'</span><span class="lt1">Puan <b class="lsc">0</b></span></div><div class="stage lstage"><div class="pic"><img alt="'+s.title+'" src="'+img(s.scene)+'" draggable="false"></div><div class="lzoom"><button class="zin">＋</button><button class="zout">－</button></div></div><div class="lbar"><div class="lcnt"><b>0</b>/'+items.length+'<small>nesne</small></div><div class="lw"></div><button class="hint">💡<small>İpucu</small></button><button class="btn done" style="display:none">İncelemeyi bitir ▸</button></div>','search lscape');
+const pic=sc.querySelector('.pic'),stage=sc.querySelector('.stage'),img_=pic.firstChild;say(s.title+'. Delilleri bul!','anlat');
+const por=()=>matchMedia('(orientation:portrait)').matches;
+const SW=()=>stage.clientWidth,SH=()=>stage.clientHeight;
+const base=()=>{const w=Math.max(SW(),SH()*16/9);return[w,w*9/16]};
+const lay=()=>{const[bw,bh]=base();pic.style.width=bw+'px';pic.style.height=bh+'px';clamp();apply()};
+const clamp=()=>{const[bw,bh]=base();k=Math.min(3.2,Math.max(1,k));tx=Math.min(0,Math.max(SW()-bw*k,tx));ty=Math.min(0,Math.max(SH()-bh*k,ty))};
+const apply=()=>{pic.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')'};
+const center=(px,py,kk)=>{const[bw,bh]=base();if(kk)k=kk;tx=SW()/2-bw*k*px/100;ty=SH()/2-bh*k*py/100;clamp();pic.style.transition='transform .45s';apply();setTimeout(()=>pic.style.transition='',500)};
+setTimeout(()=>{lay();center(50,50,1.5)},30);addEventListener('resize',()=>{if(sc.isConnected)lay()});
+const tm=sc.querySelector('.ltm'),scEl=sc.querySelector('.lsc'),cnt=sc.querySelector('.lcnt b'),lw=sc.querySelector('.lw'),cb=[...sc.querySelectorAll('.lcb i')];
+const clk=setInterval(()=>{if(!sc.isConnected||got.length===items.length)return clearInterval(clk);if(busy||document.querySelector('.modal'))return;left=Math.max(0,left-1);tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left>0&&left<10)SFX.heart()},1000);
+const upd=()=>{cnt.textContent=got.length;scEl.textContent=pts_;cb.forEach((b,i)=>b.classList.toggle('on',combo>i+1));const pend=items.filter(i=>!got.includes(i)).slice(0,6);lw.innerHTML=pend.map(i=>'<span class="lwd'+(fdat[i]?'':' ev')+'" data-i="'+i+'">'+nm(i)+'</span>').join('');
+if(got.length===items.length){sc.querySelector('.done').style.display='';sc.querySelector('.hint').style.display='none';if(!bonus){bonus=1;SFX.win();if(left>0){score({r:8,g:4});toast('SÜRE BONUSU! ⚡')}}}};
+const take=id=>{if(busy||got.includes(id))return;busy=true;got.push(id);const p=ps(id),isF=!!fdat[id];const now=Date.now();combo=now-last<9000?combo+1:1;last=now;pts_+=isF?50*combo:150*combo;
 shutter();if(navigator.vibrate)try{navigator.vibrate([40,40,120])}catch(e){}
-const fx=el('<div class="fx"></div>');document.getElementById('wrap').appendChild(fx);
-pic.style.transformOrigin=p[0]+'% '+p[1]+'%';pic.style.transform='scale(1.7)';
-const c=el('<svg class="circ" viewBox="0 0 96 96" style="left:'+p[0]+'%;top:'+p[1]+'%"><circle cx="48" cy="48" r="42"/></svg>');pic.appendChild(c);
-const st=el('<div class="found2"><b>DELİL BULUNDU!</b><small>'+EV[id].n+(combo>1?' · SERİ x'+combo+' 🔥':'')+'</small></div>');
-setTimeout(()=>{document.getElementById('wrap').appendChild(st);SFX.find();say('Delil bulundu!','host')},350);
-setTimeout(()=>{fx.remove();st.remove();pic.style.transform='';c.style.opacity=.75;
-const r=pic.getBoundingClientRect(),fl=el('<div class="fly">'+EV[id].i+'</div>');fl.style.left=(r.left+r.width*p[0]/100-22)+'px';fl.style.top=(r.top+r.height*p[1]/100-22)+'px';document.body.appendChild(fl);fl.getBoundingClientRect();
-const d=document.getElementById('dos').getBoundingClientRect();fl.style.left=d.left+'px';fl.style.top=d.top+'px';fl.style.transform='scale(.35)';
-setTimeout(()=>{fl.remove();addEv(id);tone(880,.12,'triangle',.08);const m=modal('<div class="big">'+EV[id].i+'</div><h3>'+EV[id].n+'</h3><p>'+EV[id].d+'</p><button class="btn">Tamam</button>');say(EV[id].n,'anlat');m.querySelector('.btn').onclick=()=>{hush();m.remove();busy=false;if(combo>1)score({r:combo});upd()};upd()},620)},1500)};
-pic.onclick=e=>{if(busy)return;const r=pic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;let best=null,bd=1e9;for(const id of list){if(got.includes(id)||!pts[id])continue;const p=pts[id],d=Math.hypot((x-p[0])/p[2],(y-p[1])/p[3]);if(d<=1&&d<bd){bd=d;best=id}}if(best)return take(best);if(got.length<list.length){miss++;combo=0;left=Math.max(0,left-3);SFX.bad();stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');const d=el('<div class="miss" style="left:'+x+'%;top:'+y+'%">✕</div>');pic.appendChild(d);setTimeout(()=>d.remove(),600)}};
-sc.querySelector('.hint').onclick=()=>{const id=list.find(i=>!got.includes(i));if(!id||busy)return;score({g:-3});const p=pts[id];const h=el('<div class="ring" style="left:'+p[0]+'%;top:'+p[1]+'%"></div>');pic.appendChild(h);setTimeout(()=>h.remove(),2500)};
+const c=el('<svg class="circ" viewBox="0 0 96 96" style="left:'+p[0]+'%;top:'+p[1]+'%"><circle cx="48" cy="48" r="42"/></svg>');pic.appendChild(c);setTimeout(()=>c.style.opacity=.75,900);
+SFX.find();
+if(isF){upd();toast('✔ '+nm(id)+(combo>1?' · SERİ x'+combo+' 🔥':''));setTimeout(()=>{busy=false},350);return}
+const st=el('<div class="found2"><b>DELİL BULUNDU!</b><small>'+EV[id].n+(combo>1?' · SERİ x'+combo+' 🔥':'')+'</small></div>');document.getElementById('wrap').appendChild(st);say('Delil bulundu!','host');
+setTimeout(()=>{st.remove();addEv(id);tone(880,.12,'triangle',.08);const m=modal('<div class="big">'+EV[id].i+'</div><h3>'+EV[id].n+'</h3><p>'+EV[id].d+'</p><button class="btn">Tamam</button>');say(EV[id].n,'anlat');m.querySelector('.btn').onclick=()=>{hush();m.remove();busy=false;if(combo>1)score({r:combo});upd()};upd()},1100)};
+const hit=(x,y)=>{let best=null,bd=1e9;for(const id of items){if(got.includes(id))continue;const p=ps(id),d=Math.hypot((x-p[0])/p[2],(y-p[1])/p[3]);if(d<=1&&d<bd){bd=d;best=id}}return best};
+const tap=e=>{if(busy)return;const t=e.target;if(t!==img_)return;const x=e.offsetX/img_.clientWidth*100,y=e.offsetY/img_.clientHeight*100;const b=hit(x,y);if(b)return take(b);miss++;combo=0;left=Math.max(0,left-3);SFX.bad();stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');const d=el('<div class="miss" style="left:'+x+'%;top:'+y+'%">✕</div>');pic.appendChild(d);setTimeout(()=>d.remove(),600);upd()};
+/* kaydır + sıkıştır */
+const P=new Map();let mv=0,pd=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.lzoom'))return;P.set(e.pointerId,[e.clientX,e.clientY]);mv=0;if(P.size===2){const a=[...P.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+stage.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);mv+=Math.abs(dx)+Math.abs(dy);if(P.size===2){const a=[...P.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd){const f=d/pd;const ox=SW()/2,oy=SH()/2,k0=k;k=Math.min(3.2,Math.max(1,k*f));const r=k/k0;tx=ox-(ox-tx)*r;ty=oy-(oy-ty)*r}pd=d;clamp();apply();return}
+const lx=por()?dy:dx,ly=por()?-dx:dy;tx+=lx;ty+=ly;clamp();apply()});
+const up=e=>{const was=P.has(e.pointerId);P.delete(e.pointerId);if(P.size<2)pd=0;if(was&&e.type==='pointerup'&&mv<10&&!P.size)tap(e)};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);stage.style.touchAction='none';
+sc.querySelector('.zin').onclick=()=>{const o=k;k=Math.min(3.2,k*1.35);const r=k/o;tx=SW()/2-(SW()/2-tx)*r;ty=SH()/2-(SH()/2-ty)*r;clamp();apply()};
+sc.querySelector('.zout').onclick=()=>{const o=k;k=Math.max(1,k/1.35);const r=k/o;tx=SW()/2-(SW()/2-tx)*r;ty=SH()/2-(SH()/2-ty)*r;clamp();apply()};
+const hintPos=()=>{const id=items.find(i=>!got.includes(i));return id?ps(id):null};sc._hintPos=hintPos;sc._center=center;
+sc.querySelector('.hint').onclick=()=>{const p=hintPos();if(!p||busy)return;score({g:-3});center(p[0],p[1],2);const h=el('<div class="ring" style="left:'+p[0]+'%;top:'+p[1]+'%"></div>');pic.appendChild(h);setTimeout(()=>h.remove(),3000)};
 sc.querySelector('.done').onclick=next;upd()};
 try{let src=STEP.slip.toString();const A="bar.style.animation='run 4.8s linear';timer=setTimeout(adv,4800)",B="if(over)return;over=true;clearTimeout(timer);";
 if(src.includes(A)&&src.includes(B)){src=src.replace(A,"const ms=Math.max(4800,vdur(s.lines[i])*1000+800);bar.style.animation='run '+ms+'ms linear';say(s.lines[i],s.who);timer=setTimeout(adv,ms)").replace(B,B+"hush();");STEP.slip=(0,eval)('({'+src+'}).slip')}}catch(e){}
