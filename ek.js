@@ -29,8 +29,9 @@ app.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o&&curAsk){
 const v=e.target.closest('.evbtn');if(v&&curConf){const s=curConf;if(s.ok.includes(v.dataset.ev)){curConf=null;shutter();const f=el('<div class="fx"></div>');document.getElementById('wrap').appendChild(f);setTimeout(()=>{f.remove();say(s.win,s.who)},600)}else hush()}},true);
 const _choice=STEP.choice;STEP.choice=function(s){_choice(s);say(s.x,s.who)};
 STEP.search=function(s){
-const pts=HOT[s.scene]||{},FL=(window.FILL&&FILL[s.scene])||[],evl=s.find.filter(id=>pts[id]);
-const fdat={},fl=FL.slice(0,10).map((f,k)=>{const id='f'+k;fdat[id]=f;return id});
+const pts=Object.assign({},HOT[s.scene]),FL=(window.FILL&&FILL[s.scene])||[],evl=s.find.filter(id=>pts[id]),dx=(s.dyn||[]).map(d=>d[0]);
+(s.dyn||[]).forEach(d=>{pts[d[1]]=FL[d[0]].slice(1,5);evl.push(d[1])});
+const fdat={},fl=[];FL.slice(0,10).forEach((f,k)=>{if(dx.includes(k))return;const id='f'+k;fdat[id]=f;fl.push(id)});
 const hs=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const items=evl.concat(fl).sort((a,b)=>hs(s.scene+a)-hs(s.scene+b));
 const nm=id=>fdat[id]?fdat[id][0]:EV[id].n.replace(/^(Askıdaki|Bırakılmış|Yırtık|Ters çevrilmiş|Boş|Rujlu|Damgalı|Kilidi açık|Bağlı|Para dolu|Çekmecedeki|Kırmızı|Siyah) /,'');
@@ -68,7 +69,7 @@ const up=e=>{const was=P.has(e.pointerId);P.delete(e.pointerId);if(P.size<2)pd=0
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);stage.style.touchAction='none';
 sc.querySelector('.zin').onclick=()=>{const o=k;k=Math.min(3.2,k*1.35);const r=k/o;tx=SW()/2-(SW()/2-tx)*r;ty=SH()/2-(SH()/2-ty)*r;clamp();apply()};
 sc.querySelector('.zout').onclick=()=>{const o=k;k=Math.max(1,k/1.35);const r=k/o;tx=SW()/2-(SW()/2-tx)*r;ty=SH()/2-(SH()/2-ty)*r;clamp();apply()};
-const hintPos=()=>{const id=items.find(i=>!got.includes(i));return id?ps(id):null};sc._hintPos=hintPos;sc._center=center;
+const hintPos=()=>{const id=items.find(i=>!got.includes(i));return id?ps(id):null};sc._tapAt=(x,y)=>{if(busy)return;const b=hit(x,y);if(b)take(b)};sc._hintPos=hintPos;sc._items=()=>items.filter(i=>!got.includes(i)).map(ps);sc._center=center;
 sc.querySelector('.hint').onclick=()=>{const p=hintPos();if(!p||busy)return;score({g:-3});center(p[0],p[1],2);const h=el('<div class="ring" style="left:'+p[0]+'%;top:'+p[1]+'%"></div>');pic.appendChild(h);setTimeout(()=>h.remove(),3000)};
 sc.querySelector('.done').onclick=()=>{const used=90-left;let st=1+(left>=15?1:0)+(left>=40?1:0)+(miss<=2?1:0)+(miss===0&&left>=40?1:0);st=Math.min(5,st);S.stars=(S.stars||0)+st;try{save(S)}catch(e){}
 const m=modal('<div class="scdone"><small>SAHNE TAMAMLANDI</small><h3>'+s.title+'</h3><div class="stars">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=st?'on':'')+'" style="animation-delay:'+(i*.25)+'s">★</i>').join('')+'</div><div class="scrow"><span>Puan</span><b>'+pts_+'</b></div><div class="scrow"><span>Kalan süre</span><b>'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</b></div><div class="scrow"><span>Yanlış dokunuş</span><b>'+miss+'</b></div><div class="scrow"><span>Toplam yıldız</span><b>★ '+S.stars+'</b></div><button class="btn">Devam ▸</button></div>');
