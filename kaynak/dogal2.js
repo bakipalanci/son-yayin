@@ -757,7 +757,7 @@ Object.assign(DOGAL,{
 ],
 [
 "Dedeye nasıl bakardın?",
-"Ilacını saatinde verirdim, geceleri de yanında kalırdım. Evladından fazla baktım."
+"İlacını saatinde verirdim, geceleri de yanında kalırdım. Evladından fazla baktım."
 ],
 [
 "Vasiyetten bir beklentin var mıydı?",
