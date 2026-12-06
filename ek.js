@@ -70,7 +70,10 @@ sc.querySelector('.zin').onclick=()=>{const o=k;k=Math.min(3.2,k*1.35);const r=k
 sc.querySelector('.zout').onclick=()=>{const o=k;k=Math.max(1,k/1.35);const r=k/o;tx=SW()/2-(SW()/2-tx)*r;ty=SH()/2-(SH()/2-ty)*r;clamp();apply()};
 const hintPos=()=>{const id=items.find(i=>!got.includes(i));return id?ps(id):null};sc._hintPos=hintPos;sc._center=center;
 sc.querySelector('.hint').onclick=()=>{const p=hintPos();if(!p||busy)return;score({g:-3});center(p[0],p[1],2);const h=el('<div class="ring" style="left:'+p[0]+'%;top:'+p[1]+'%"></div>');pic.appendChild(h);setTimeout(()=>h.remove(),3000)};
-sc.querySelector('.done').onclick=next;upd()};
+sc.querySelector('.done').onclick=()=>{const used=90-left;let st=1+(left>=15?1:0)+(left>=40?1:0)+(miss<=2?1:0)+(miss===0&&left>=40?1:0);st=Math.min(5,st);S.stars=(S.stars||0)+st;try{save(S)}catch(e){}
+const m=modal('<div class="scdone"><small>SAHNE TAMAMLANDI</small><h3>'+s.title+'</h3><div class="stars">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=st?'on':'')+'" style="animation-delay:'+(i*.25)+'s">★</i>').join('')+'</div><div class="scrow"><span>Puan</span><b>'+pts_+'</b></div><div class="scrow"><span>Kalan süre</span><b>'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</b></div><div class="scrow"><span>Yanlış dokunuş</span><b>'+miss+'</b></div><div class="scrow"><span>Toplam yıldız</span><b>★ '+S.stars+'</b></div><button class="btn">Devam ▸</button></div>');
+for(let i=1;i<=st;i++)setTimeout(()=>{try{tone(520+i*110,.12,'triangle',.07)}catch(e){}},i*250+200);
+m.querySelector('.btn').onclick=()=>{m.remove();next()}};upd()};
 try{let src=STEP.slip.toString();const A="bar.style.animation='run 4.8s linear';timer=setTimeout(adv,4800)",B="if(over)return;over=true;clearTimeout(timer);";
 if(src.includes(A)&&src.includes(B)){src=src.replace(A,"const ms=Math.max(4800,vdur(s.lines[i])*1000+800);bar.style.animation='run '+ms+'ms linear';say(s.lines[i],s.who);timer=setTimeout(adv,ms)").replace(B,B+"hush();");STEP.slip=(0,eval)('({'+src+'}).slip')}}catch(e){}
 const _next=next;next=function(){hush();_next()};
