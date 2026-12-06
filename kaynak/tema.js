@@ -70,3 +70,35 @@ const _ld=levelDone;levelDone=function(){const a=S.stars||0;_ld();S.st=S.st||{};
 const addHome=()=>{const l=app.querySelector('.logo');if(!l||l.querySelector('.tomap'))return;const b=el('<button class="btn alt tomap">🗺️ Dosya haritası</button>');b.onclick=harita;const f=l.querySelector('.btn');f?f.after(b):l.appendChild(b)};
 new MutationObserver(addHome).observe(app,{childList:true,subtree:true});addHome();
 })();
+/* ===== CANLI SAHNE: portre üstte, yazı altta; nefes, konuşma, kamera ===== */
+(function(){const css=document.createElement('style');css.textContent=`
+.st .bg{filter:blur(10px) brightness(.45) saturate(1.2);transform:scale(1.15);animation:none!important}
+.st .shade{background:linear-gradient(#0a062a66 0%,#0a062a00 30%,#0a062aee 78%)}
+.st .stage2{position:relative;flex:1 1 0;min-height:170px;margin-top:0!important;overflow:hidden;border-radius:26px;border:2px solid #ffffff22;box-shadow:0 12px 36px #000a;background:radial-gradient(ellipse at 50% 30%,#6a4bd7aa,#20124f 70%);animation:up .35s ease}
+.st .stage2+*{margin-top:0!important}.st .pbg{position:absolute;inset:-20px;background-size:cover;background-position:50% 30%;filter:blur(16px) brightness(.55) saturate(1.3)}
+.st .stage2 .lt{position:absolute;inset:0;background:conic-gradient(from 200deg at 50% -10%,#ffffff00,#ffe9a855 8%,#ffffff00 16%,#ffe9a833 26%,#ffffff00 36%);mix-blend-mode:screen;animation:sweep 7s ease-in-out infinite alternate;pointer-events:none;z-index:2}
+@keyframes sweep{from{transform:rotate(-6deg) scale(1.1)}to{transform:rotate(6deg) scale(1.1)}}
+.st .port{position:absolute;inset:0;background-size:contain;background-position:50% 100%;background-repeat:no-repeat;transform-origin:50% 100%;animation:cam 14s ease-in-out infinite alternate,idle 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 14px #000a) contrast(1.05) saturate(1.08)}
+@keyframes cam{from{scale:1}to{scale:1.07}}
+@keyframes idle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -3px;rotate:.35deg}}
+.st .port.speak{animation:cam 14s ease-in-out infinite alternate,talk2 .34s ease-in-out infinite}
+@keyframes talk2{0%,100%{translate:0 0;rotate:0deg}25%{translate:1px -3px;rotate:.5deg}50%{translate:0 1px;rotate:0deg}75%{translate:-1px -2px;rotate:-.5deg}}
+.st .stage2:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#000a 100%);pointer-events:none;z-index:3}
+.st .np{position:absolute;left:10px;bottom:10px;z-index:4;background:linear-gradient(90deg,#e3274aee,#7c2ae8ee);border-radius:12px;padding:6px 12px;box-shadow:0 4px 14px #000a;animation:slide .4s both}
+.st .np b{display:block;font-size:17px;color:#fff;text-shadow:0 1px 2px #0008}.st .np small{display:block;font-size:11.5px;opacity:.9}
+.st .tick{position:absolute;right:10px;top:10px;z-index:4;font-size:11px;font-weight:800;letter-spacing:.8px;background:#d3122aee;border-radius:8px;padding:3px 8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.55}}
+.st .dlg>.av,.st .dlg>div:nth-child(2){display:none}.st .dlg{grid-template-columns:1fr;padding:12px 14px}
+.st .tx{font-size:17px;min-height:2.6em}
+
+.st.zoom .port{animation:push 9s ease-in forwards,idle 4.5s ease-in-out infinite}@keyframes push{to{scale:1.22}}
+.st.zoom .stage2{box-shadow:0 0 0 2px #ff3b5c,0 0 40px #ff3b5c88;animation:thump 1.1s ease-in-out infinite}
+@keyframes thump{50%{box-shadow:0 0 0 2px #ff3b5c,0 0 60px #ff3b5ccc}}
+.scr.st{animation:cut .38s ease}@keyframes cut{0%{opacity:.1;filter:brightness(3) blur(3px);transform:scale(1.03)}100%{opacity:1;filter:none;transform:none}}
+`;document.head.appendChild(css);
+const _scr=screen;
+screen=function(bg,inner,cls){const p=(typeof PEOPLE!=='undefined')&&PEOPLE[bg];if(!p||!/\btalk\b/.test(cls||''))return _scr(bg,inner,cls);
+const extra=/confront|slip|stop/.test(cls||'')||/stamp|timer|claim/.test(inner)?' zoom':'';
+app.innerHTML='<div class="scr st '+(cls||'')+extra+'"><div class="bg" style="background-image:url('+img('studio')+')"></div><div class="shade"></div><div class="stage2"><div class="pbg" style="background-image:url('+img(bg)+')"></div><div class="lt"></div><div class="port" style="background-image:url('+img(bg)+')"></div><div class="tick">● CANLI</div><div class="np"><b>'+p.n+'</b><small>'+p.r+'</small></div></div>'+inner+'</div>';return app.firstChild};
+const _ty=type;type=function(node,text,done){const pt=document.querySelector('.port');if(pt)pt.classList.add('speak');const r=_ty(node,text,()=>{if(pt)pt.classList.remove('speak');done&&done()});return r};
+})();
