@@ -461,5 +461,335 @@ Object.assign(DOGAL,{
 ],
 "son": "Sır çıkarsa çıksın, benim saklayacak bir şeyim yok."
 }
+},
+"13": {
+"host": "Kadıköy’de üç aileye aynı fotoğraflarla dolu birer zarf bırakıldı. Fotoğrafları çeken kişi hepsinin davetindeydi. Karşımda üç kişi var, biri yalan söylüyor.",
+"p13xa": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Kartları aynı gece teslim ettim, ertesi sabah da ben aranmadım bile."
+],
+[
+"Fotoğraflar kimde kalırdı?",
+"Müşteri istemezse çekimi silerim. Çoğu zaman bir yedek de kalır, o ayrı."
+],
+[
+"Neden senden şüphelensinler?",
+"Üç davette de bendim, çekimleri ben yaptım. Herkes önce bana bakar."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Garson telefonla dolaşırdı ama bir şey söylemeyeyim, ispat edemem."
+]
+],
+"son": "Yedek diski ben kimseye vermedim. Bakmak isteyen gelsin."
+},
+"p13xb": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Davette telefonum dolaptaydı, kurallar böyle. Ceketle birlikte orada kaldı."
+],
+[
+"Gece kaçta çıktın?",
+"Son tabağı kaldırınca çıktım. Çok yorgundum, doğru eve gittim."
+],
+[
+"Fotoğrafçıyla aran nasıldı?",
+"İyiydi. Bazen bahşiş yüzünden laf olurdu, o kadar."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Davet sahibine bakın. Zarf onun adına gelmiş gibi duruyor."
+]
+],
+"son": "Garson olmak suçlu olmak değil. Telefonumu isteyen alsın."
+},
+"p13xc": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Bu zarflar beni de mağdur etti. Bir hafta uyuyamadım, misafirlerime ne diyeceğimi bilemedim."
+],
+[
+"Zarfları kim bırakmış olabilir?",
+"Kapıya gelen biri değil, postayla gelmiş gibi. Pulu yalan olsun diye yapıştırılmış."
+],
+[
+"O gece nerede kaldın?",
+"Pek iyi değildim. Gece bayağı kötüleştim, sabaha doğru hastaneye gittim."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Fotoğrafçı hepsinin kopyasını tutar. Ben olsam oraya bakardım."
+]
+],
+"son": "Benim bu işte kaybedecek çok şeyim var. Neden yapayım?"
+}
+},
+"14": {
+"host": "Beşiktaş’ta semt pazarı kapanırken ortak kasa ortadan kayboldu. Kasanın anahtarı yalnızca üç kişinin cebindeydi. Üçü de burada, biri yalan söylüyor.",
+"p14xa": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Sayımdan sonra kasaya elimi sürmedim. Hesap tamamdı, imzamı attım ve toplantıya yürüdüm."
+],
+[
+"Işıklar sönerken neredeydin?",
+"Muhtarlıktaydım, tutanakta imzam var. Işıkların gittiğini sonradan duydum."
+],
+[
+"Neden senden şüphelensinler?",
+"Pazarın başkanıyım, kasa benim sorumluluğum. Kayıp çıkınca ilk soru bana gelir."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Bekçi her şeyi bilir ama kimseye söylemez. Bir bakın derim."
+]
+],
+"son": "Aç kapıyı, bak tutanağa. Bende saklayacak bir şey yok."
+},
+"p14xb": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Elektrik kendiliğinden kesildi, ben sadece ışığı beklemeye durdum. Kasaya yaklaşmadım bile."
+],
+[
+"Sigorta dolabı nerede?",
+"Pazarın arkasında, kilitli. Anahtar ofisle bende var, bir de bakım ekibinde."
+],
+[
+"Kesinti sadece pazarda mıydı?",
+"Hayır, bütün mahalle karardı. Telefonlar boşuna çalıştı, bir sürü insan şikâyet etti."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Tezgâh komşusu erkenden çıktı, bence ona bakılmalı."
+]
+],
+"son": "Otuz yıldır geceleri bu pazarı ben beklerim. Kimse bana bunu yapamaz."
+},
+"p14xc": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"O akşam erkenden toparlandım. Hava soğuktu, mal da pek satmadı, eve gittim."
+],
+[
+"Kasanın bulunduğu yeri biliyor muydun?",
+"Tabii bilirim, hepimiz biliriz. Ama bir şeye dokunduğumu söyleyen yok."
+],
+[
+"Boş sandıkların nerede?",
+"Tezgâhın altında duruyorlar. Üstüne ne konduğunu ben ne bileyim?"
+],
+[
+"Kimden şüpheleniyorsun?",
+"Pazar başkanı sayım yaparken çok gergindi. Boşuna değil bu."
+]
+],
+"son": "Ben fakir bir esnafım ama hırsız değilim. Alın gözünüz arıyorsa bakın."
+}
+},
+"15": {
+"host": "Bahçeşehir’de bir blokta her sabah asansöre isimsiz bir tehdit notu bırakılıyor. Son notta bir dairenin kapı şifresi yazıyordu. Üç kişi karşımda, biri yalan söylüyor.",
+"p15xa": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Şifreleri hiçbir yerde tutmam, kafamda da kalmaz. Zaten kimse bana sormazdı."
+],
+[
+"Şifre listesi nerede dururdu?",
+"Eskiden bir defter vardı, sonra liste imha edildi. Teslim formunu imzaladım."
+],
+[
+"Neden senden şüphelensinler?",
+"Blok sorumlusuyum, bina benden sorulur. Bir şey olunca herkes bana bakar."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Üst kat komşusunun saat düzeni tuhaf. Ben olsam onu da sorardım."
+]
+],
+"son": "Sinirlenirim ama bu yolu seçmem. Defterime bakmak isteyen gelsin."
+},
+"p15xb": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Asansöre sabahları hiç binmem, merdiven alışkanlığım. Notları da görmüyordum zaten."
+],
+[
+"Sabahları nereye gidersin?",
+"Bazı sabahlar spor salonuna, bazı sabahlar tedaviye giderim. Eve geç dönerim."
+],
+[
+"Blok sorumlusuyla aran nasıldı?",
+"Gürültü yüzünden birkaç kez tartıştık. Ama bunun notla ne ilgisi var?"
+],
+[
+"Kimden şüpheleniyorsun?",
+"Temizlikçi notları sökerdi, elinde bir sürü kâğıt görmüşlüğüm var."
+]
+],
+"son": "Bu bina benim yuvam. Kimsenin kapısını açığa vermem."
+},
+"p15xc": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"O notları ben hep söktüm, çünkü merdiveni kirletiyorlardı. Kimin yazdığını bilmem."
+],
+[
+"Notlar hangi günler asılıyordu?",
+"Genelde hafta başı. O günler benim izin günümdü, notları başkası görürdü."
+],
+[
+"Evinde yazıcı var mı?",
+"Var, çocuğum ödev basar. Ama bu notlarla ne ilgisi var, anlamadım."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Blok sorumlusu şifreleri bilir. Ben sadece merdiveni silerim."
+]
+],
+"son": "Ekmeğimi bu binadan kazanıyorum. Böyle bir şey yapıp da kapıdan atılmayı mı isterim?"
+}
+},
+"16": {
+"host": "Şişli’de yaşlı bir taş ustasının el yazması defteri kayboldu. Defterde kimseye öğretmediği bir teknik yazılıydı. Karşımda üç kişi var, biri yalan söylüyor.",
+"p16xa": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Sandığın yerini bilmiyordum, ustam hiç göstermedi. Zaten o hafta şehir dışındaydım."
+],
+[
+"Ustanla aran nasıldı?",
+"Ona çok şey borçluyum. Ama bir şeyi hiç öğretmedi, bunu içimde taşıdım."
+],
+[
+"Atölyede en son ne zaman bulundun?",
+"Sandık kaybolmadan önceki hafta, işlerin sonunda. Elim toz içindeydi, yine de bir şeye dokunmadım."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Koleksiyoncu o defteri birçok kez sordu. Bence ona bakın."
+]
+],
+"son": "Usta benim için baba gibiydi. O deftere zarar verir miyim?"
+},
+"p16xb": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Deftere hiç ilgi duymadım, ben taştan değil ağaçtan anlarım. Onu da yüzüne söylerdim."
+],
+[
+"Ustayla ne konuşuyordunuz?",
+"Eski eserleri. Bazen bir şey satın almak isterdim, o hep gülerdi."
+],
+[
+"Defter için bir ödeme yaptın mı?",
+"Bir ara kapora hazırladım, yanlış anlaşıldı. Sonra vazgeçtim."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Çırak bu defterin peşindeydi. Gözleri hep sandıktaydı."
+]
+],
+"son": "Müzeye bağış için destek vermiştim. Bu bile sizin işinize yarar, bakın."
+},
+"p16xc": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"O gün eve hiç uğramadım. Zaten onunla bayramlardan başka görüşmezdik."
+],
+[
+"Usta ile akrabalığınız nasıl?",
+"Uzaktan akrabayız. Ama defteri bırakacağı kişi benim diye düşünürdüm."
+],
+[
+"Evde en son ne zaman bulundun?",
+"Geçen ay çay içmeye gitmiştim. Kimse kırılmasın diye bir fincanı bile toplamıştım."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Çırak aceleciydi. Ustanın yaşlandığını görüp tedirgindi."
+]
+],
+"son": "Ben başka şehirde yaşıyorum, kayıp için gelip gitmem. Bileti de gösteririm."
+}
+},
+"17": {
+"host": "Eyüpsultan’da yaşlı bir dedenin ölümünden sonra ikinci bir vasiyet çıktı. İmza tanıdık, tarih ise şüpheli. Üç kişi burada, biri yalan söylüyor.",
+"p17xa": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"O zarfı ilk kez noterde gördüm, ondan önce haberim bile yoktu. Şaşırdım."
+],
+[
+"Dedeyle ne sıklıkla görüşürdün?",
+"Haftada bir. Çay içer, gazete okurduk. Kimse beni ihmalle suçlayamaz."
+],
+[
+"Vasiyet neden şüpheli?",
+"Tarihi garip. Dede o hafta hastanedeydi, imza atacak halde değildi diyorlar."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Bakıcı evin her şeyini bilir. Ben ona bakardım."
+]
+],
+"son": "Yazıcım bir aydır serviste, fişi de var. Kimse beni karalamasın."
+},
+"p17xb": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"İmza günü evde değildim, izinliydim. Kardeşimin düğününe gitmiştim."
+],
+[
+"Dedeye nasıl bakardın?",
+"Ilacını saatinde verirdim, geceleri de yanında kalırdım. Evladından fazla baktım."
+],
+[
+"Vasiyetten bir beklentin var mıydı?",
+"Bir şey bırakır diye düşünmedim dersem yalan olur. Ama sahte kâğıt başka şey."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Büyük yeğen eve çok girer çıkardı. Anahtarı da vardı."
+]
+],
+"son": "O gün otobüs kartım şehrin öbür ucunda basıldı. Kayıtlara bakın yeter."
+},
+"p17xc": {
+"qs": [
+[
+"O gün için ne diyorsun?",
+"Dedeyle yıllardır görüşmüyordum, aramız ortaklık yüzünden bozulmuştu. Cenazeye bile gizlice gittim."
+],
+[
+"Ortaklık nasıl bitti?",
+"Hesaplarda anlaşamadık. Bir gün kapıyı kapattım, bir daha da açılmadı."
+],
+[
+"Telefonunda dedenin numarası var mı?",
+"Eski bir kayıt var, arayıp bakabilirsiniz. Son haftalarda da arayan çok oldu, bilmiyorum."
+],
+[
+"Kimden şüpheleniyorsun?",
+"Bakıcıyla büyük yeğene bakın derim. İkisi de evi benden iyi bilir."
+]
+],
+"son": "Bu yaşta kimseye kâğıt uydurmam. Dedeye karşı ayıp olur."
+}
 }
 });
