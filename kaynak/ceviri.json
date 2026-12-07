@@ -6073,5 +6073,250 @@
 "I gave his medicine on time and stayed by him at night. I cared more than his own children.",
 "كنت أعطيه دواءه في وقته وأبقى بجانبه ليلاً. اعتنيت به أكثر من أولاده.",
 "약은 제때 드렸고 밤에도 곁을 지켰어요. 자식들보다 더 잘 돌봤죠."
+],
+"Sahildeki Bağış Kutusu": [
+"The Donation Box on the Shore",
+"صندوق التبرعات على الشاطئ",
+"해변의 기부함"
+],
+"Sahil şenliğinde toplanan bağış kutusu kapanışta boş çıktı.": [
+"The donation box from the seaside festival turned out empty at closing time.",
+"تبيّن عند الإغلاق أن صندوق التبرعات في مهرجان الشاطئ فارغ.",
+"해변 축제의 기부함이 폐막 때 텅 비어 있었다."
+],
+"Kutunun mührü kesilmişti ama kimse bir şey görmemişti.": [
+"The box's seal had been cut, yet nobody had seen a thing.",
+"كان ختم الصندوق مقطوعاً، ومع ذلك لم يرَ أحد شيئاً.",
+"상자의 봉인은 잘려 있었지만 아무도 본 사람이 없었다."
+],
+"Şenlik sahilde açıldı": [
+"The festival opened on the shore",
+"افتُتح المهرجان على الشاطئ",
+"축제가 해변에서 열렸다"
+],
+"Kutu mühürlendi": [
+"The box was sealed",
+"تم ختم الصندوق",
+"상자에 봉인이 붙었다"
+],
+"Elektrik kısa süre kesildi": [
+"The power went out briefly",
+"انقطعت الكهرباء لوقت قصير",
+"전기가 잠시 나갔다"
+],
+"Kutu boş bulundu": [
+"The box was found empty",
+"وُجد الصندوق فارغاً",
+"상자가 빈 채로 발견되었다"
+],
+"gönüllü koordinatör": [
+"volunteer coordinator",
+"منسّق المتطوعين",
+"자원봉사 코디네이터"
+],
+"Kapanıştan sonra kutuya yaklaşmadım.": [
+"I didn't go near the box after closing.",
+"لم أقترب من الصندوق بعد الإغلاق.",
+"폐막 후에는 상자 근처에 가지 않았어요."
+],
+"Mühür kesiği": [
+"Seal cut",
+"قطع الختم",
+"봉인 절단면"
+],
+"Mühürdeki kesik, çantasında bulunan makasın ağzıyla birebir uyuyor.": [
+"The cut in the seal matches the blades of the scissors found in the bag exactly.",
+"القطع في الختم يطابق تماماً شفرتي المقص الموجود في حقيبته.",
+"봉인의 절단면이 가방에서 나온 가위 날과 정확히 일치한다."
+],
+"Çıkış kaydı": [
+"Exit log",
+"سجل الخروج",
+"퇴장 기록"
+],
+"Kapanıştan önce alandan ayrılmış; yaka kartı çıkışta okutulmuş.": [
+"Left the grounds before closing; the badge was scanned at the exit.",
+"غادر المكان قبل الإغلاق؛ وقد مُرّرت بطاقته عند المخرج.",
+"폐막 전에 행사장을 떠났고, 출구에서 명찰이 인식되었다."
+],
+"ses teknisyeni": [
+"sound technician",
+"فنّي الصوت",
+"음향 기사"
+],
+"Elektrik kesilirken mikserin başındaydım.": [
+"I was at the mixer when the power went out.",
+"كنت عند الميكسر حين انقطعت الكهرباء.",
+"전기가 나갔을 때 저는 믹서 앞에 있었어요."
+],
+"Telsiz kaydı": [
+"Radio recording",
+"تسجيل اللاسلكي",
+"무전 녹음"
+],
+"Kesinti anında telsizden bağış masasının yanında konuştuğu duyuluyor.": [
+"During the outage, the radio picks up this person talking beside the donation table.",
+"وقت الانقطاع يُسمع عبر اللاسلكي صوته وهو يتحدث بجانب طاولة التبرعات.",
+"정전 순간 무전에서 기부 테이블 옆에서 말하는 소리가 들린다."
+],
+"Mikser kaydı": [
+"Mixer recording",
+"تسجيل الميكسر",
+"믹서 기록"
+],
+"Kesinti boyunca mikserin başında; düğme hareketleri kayıtta kesintisiz.": [
+"At the mixer throughout the outage; the knob movements are continuous in the recording.",
+"عند الميكسر طوال الانقطاع؛ وحركات الأزرار متواصلة في التسجيل.",
+"정전 내내 믹서 앞에 있었고, 기록에 조절 동작이 끊김 없이 남아 있다."
+],
+"Akşam boyunca tezgâhımdan ayrılmadım.": [
+"I never left my stall all evening.",
+"لم أغادر كشكي طوال المساء.",
+"저녁 내내 가판대를 떠나지 않았어요."
+],
+"Kasa fişleri": [
+"Receipt roll",
+"إيصالات الصندوق",
+"계산 영수증"
+],
+"Kesinti sırasında hiç fiş kesilmemiş; kasası on dakika boş kalmış.": [
+"No receipt was printed during the outage; the register sat unattended for ten minutes.",
+"لم يُصدر أي إيصال أثناء الانقطاع؛ وبقي الصندوق بلا أحد عشر دقائق.",
+"정전 중 영수증이 한 장도 발행되지 않았고, 계산대가 10분간 비어 있었다."
+],
+"Tezgâh kamerası": [
+"Stall camera",
+"كاميرا الكشك",
+"가판대 카메라"
+],
+"Bütün akşam tezgâhın arkasında görünüyor, çay servisi hiç aksamamış.": [
+"Seen behind the stall all evening; tea service never stopped.",
+"يظهر خلف الكشك طوال المساء، ولم تتوقف خدمة الشاي أبداً.",
+"저녁 내내 가판대 뒤에 보이며, 차 서비스도 한 번도 끊기지 않았다."
+],
+"Açılıştaki Boş Duvar": [
+"The Empty Wall at the Opening",
+"الجدار الفارغ في الافتتاح",
+"개막식의 빈 벽"
+],
+"Yeni galerinin açılış gecesi bir tablo duvardan kayboldu.": [
+"On the opening night of the new gallery, a painting vanished from the wall.",
+"في ليلة افتتاح المعرض الجديد اختفت لوحة من الجدار.",
+"새 갤러리 개막식 밤에 그림 한 점이 벽에서 사라졌다."
+],
+"Işıklar kısa süre kısıldı, kimse bir şey görmedi.": [
+"The lights dimmed for a moment and nobody saw anything.",
+"خفتت الأضواء لوقت قصير ولم يرَ أحد شيئاً.",
+"조명이 잠깐 어두워졌고 아무도 아무것도 보지 못했다."
+],
+"Sergi açıldı": [
+"The exhibition opened",
+"افتُتح المعرض",
+"전시가 시작되었다"
+],
+"Işıklar kısıldı": [
+"The lights dimmed",
+"خفتت الأضواء",
+"조명이 어두워졌다"
+],
+"Duvar boş kaldı": [
+"The wall was left bare",
+"بقي الجدار فارغاً",
+"벽이 비어 버렸다"
+],
+"Kayıtlar istendi": [
+"The records were requested",
+"طُلبت السجلات",
+"기록 제출이 요청되었다"
+],
+"galeri sahibi": [
+"gallery owner",
+"صاحب المعرض",
+"갤러리 주인"
+],
+"Akşam boyunca tabloya hiç dokunmadım.": [
+"I never touched the painting all evening.",
+"لم ألمس اللوحة طوال المساء.",
+"저녁 내내 그림에 손을 대지 않았어요."
+],
+"Çerçeve vidaları": [
+"Frame screws",
+"براغي الإطار",
+"액자 나사"
+],
+"Çerçevenin vidaları, cebindeki tornavidayla aynı izi taşıyor.": [
+"The frame's screws bear the same marks as the screwdriver in his pocket.",
+"براغي الإطار تحمل الأثر نفسه الذي يحمله المفك الموجود في جيبه.",
+"액자 나사에 남은 자국이 주머니 속 드라이버와 같다."
+],
+"Açılış fotoğrafları": [
+"Opening photos",
+"صور الافتتاح",
+"개막식 사진"
+],
+"Işıklar kısılırken bütün karelerde kalabalığın ortasında, elinde kadeh var.": [
+"As the lights dim, every frame shows this person in the middle of the crowd, glass in hand.",
+"عند خفوت الأضواء تظهره كل الصور وسط الحشد وفي يده كأس.",
+"조명이 어두워지는 순간 모든 사진에서 잔을 든 채 인파 한가운데 있다."
+],
+"sanat danışmanı": [
+"art consultant",
+"مستشار فني",
+"미술 자문위원"
+],
+"Tablonun fiyatını bile bilmiyordum.": [
+"I didn't even know the painting's price.",
+"لم أكن أعرف حتى سعر اللوحة.",
+"그 그림의 가격조차 몰랐어요."
+],
+"Değerleme raporu": [
+"Valuation report",
+"تقرير التقييم",
+"감정 보고서"
+],
+"Tablo için kendi imzasıyla bir değerleme raporu hazırlamış.": [
+"Prepared a valuation report for the painting under their own signature.",
+"أعدّ تقرير تقييم للّوحة بتوقيعه الشخصي.",
+"본인 서명으로 그 그림의 감정 보고서를 작성했다."
+],
+"Yetki iptali": [
+"Access revoked",
+"إلغاء الصلاحية",
+"권한 취소"
+],
+"Danışmanlığı aylar önce bitmiş; tablolara dair hiçbir belgeye erişimi yok.": [
+"Their consultancy ended months ago; they have no access to any document about the paintings.",
+"انتهت استشارته قبل أشهر؛ ولا يملك وصولاً إلى أي وثيقة تخص اللوحات.",
+"자문 계약이 몇 달 전에 끝나, 작품 관련 문서에 접근할 수 없다."
+],
+"nakliye şoförü": [
+"delivery driver",
+"سائق النقل",
+"운송 기사"
+],
+"Sergiden önce galeriye hiç girmedim.": [
+"I never set foot in the gallery before the show.",
+"لم أدخل المعرض قبل افتتاحه قط.",
+"전시 전에는 갤러리에 들어간 적이 없어요."
+],
+"Teslim fişi": [
+"Delivery slip",
+"إيصال التسليم",
+"인수증"
+],
+"Tablo sandıklarını bir gün önce galeriye kendisi teslim etmiş, imzası var.": [
+"Delivered the painting crates to the gallery personally a day earlier; the signature is on the slip.",
+"سلّم صناديق اللوحات إلى المعرض بنفسه قبل يوم، والتوقيع موجود على الإيصال.",
+"그림 상자들을 하루 전에 직접 갤러리에 전달했고 인수증에 서명이 남아 있다."
+],
+"Araç takip kaydı": [
+"Vehicle tracking log",
+"سجل تتبع المركبة",
+"차량 추적 기록"
+],
+"Sergi gecesi aracı başka bir ilde teslimatta; takip kaydı rotayı gösteriyor.": [
+"On the night of the show, the vehicle was on a delivery in another province; the tracking log shows the route.",
+"في ليلة المعرض كانت مركبته في توصيل بمحافظة أخرى؛ وسجل التتبع يُظهر المسار.",
+"전시 당일 밤 차량은 다른 도시에서 배송 중이었고, 추적 기록이 경로를 보여 준다."
 ]
 }
