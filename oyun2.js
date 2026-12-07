@@ -40,8 +40,30 @@ st.textContent=`
 .pfx .cand.ok{border-color:#2e9e57;box-shadow:0 0 16px #2e9e57}
 .pfx .cand.hint{border-color:#ffd54f;box-shadow:0 0 14px #ffd54f}
 .pfx .bar{height:8px;border-radius:5px;background:#ffffff22;overflow:hidden}.pfx .bar u{display:block;height:100%;width:0;background:#ffd54f;transition:width .15s}
+
+/* ---- YATAY EKRAN ---- */
+@media (orientation:landscape) and (max-height:560px){
+ #wrap{max-width:none!important}
+ .scr:not(.search){padding:44px 18px 10px!important;justify-content:flex-start!important;overflow-y:auto!important;overflow-x:hidden}
+ .scr:not(.search)>*{flex-shrink:0!important}
+ .scr:not(.search) .panel,.scr:not(.search) .found,.scr:not(.search) .dlg{max-height:none!important;overflow:visible!important}
+ .scr.talk{display:grid!important;grid-template-columns:minmax(150px,34%) 1fr;grid-auto-rows:min-content;column-gap:14px;row-gap:8px;align-content:start}
+ .scr.talk>.stage2{grid-column:1;grid-row:1/span 6;align-self:start;height:calc(100dvh - 60px);min-height:0!important;max-height:none}
+ .scr.talk>*:not(.bg):not(.shade):not(.stage2){grid-column:2;min-width:0}
+ .scr.talk>.bg+.shade+*:not(.stage2){grid-column:1/-1}
+ .labdoc{width:min(94vw,640px)!important;max-height:none!important}
+ .scr:not(.search)>.labdoc{margin:0 auto}
+ .acards{flex-wrap:wrap}
+ .mg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(70px,92px))!important;justify-content:center;max-width:100%}
+ .mg .opt{min-width:0}
+ .evx .tbl{height:120px}.evx .itm{font-size:56px}
+ .pfx canvas.cv,.pfx canvas.top{max-height:46vh;width:auto;margin:0 auto}
+ .pfx .row{grid-template-columns:repeat(4,minmax(0,90px));justify-content:center}
+ .modal .box{max-height:94vh;overflow-y:auto}
+ .logo{max-width:640px;margin:0 auto}
+}
 /* ---- sahne cilası ---- */
-.lscape .lstage,.search .stage{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lscape .lstage,.search .stage{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .lscape .lstage img,.search .stage img{filter:contrast(1.07) saturate(1.12) brightness(.96)}
 .lscape .lstage::after,.search .stage .pic::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
  background:radial-gradient(ellipse at 50% 45%,transparent 52%,#000000aa 100%),var(--g);background-blend-mode:normal;mix-blend-mode:multiply;opacity:.9}
@@ -62,6 +84,10 @@ function dustOn(stage){
  (function loop(){if(!c.isConnected)return;t+=.016;x.clearRect(0,0,w,h);for(const p of P){p.x+=p.vx+Math.sin(t+p.p)*.12;p.y+=p.vy;if(p.y<-4){p.y=h+4;p.x=Math.random()*w}if(p.x>w+4)p.x=-4;x.globalAlpha=p.a*(.6+.4*Math.sin(t*2+p.p));x.fillStyle='#fff3c8';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(loop)})();
 }
 new MutationObserver(()=>{document.querySelectorAll('.lscape .lstage').forEach(dustOn)}).observe(document.body,{childList:true,subtree:true});
+
+
+/* aynı nesneden sahnede birden fazla olanları (ördek, ayı, peluş, bebek) listeden çıkar: her nesneden sahnede yalnızca 1 tane kalsın */
+try{for(const k of Object.keys(FILL))FILL[k]=FILL[k].filter(f=>!/ördek|ayı|peluş|^bebek/i.test(f[0]))}catch(e){}
 
 /* ===== 1) OLAYLARI SIRALA: anında geri bildirim ===== */
 STEP.order=function(s){
