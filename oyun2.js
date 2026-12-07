@@ -54,6 +54,10 @@ st.textContent=`
  .labdoc{width:min(94vw,640px)!important;max-height:none!important}
  .scr:not(.search)>.labdoc{margin:0 auto}
  .acards{flex-wrap:wrap}
+ .panel.ord{display:grid!important;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}
+ .panel.ord>h3,.panel.ord>.hl{grid-column:1/-1}
+ .panel.ord .opts{display:flex;flex-direction:column;gap:6px}
+ .panel.ord .opt{padding:9px;font-size:13px}
  .mg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(70px,92px))!important;justify-content:center;max-width:100%}
  .mg .opt{min-width:0}
  .evx .tbl{height:120px}.evx .itm{font-size:56px}
@@ -88,6 +92,28 @@ new MutationObserver(()=>{document.querySelectorAll('.lscape .lstage').forEach(d
 
 /* aynı nesneden sahnede birden fazla olanları (ördek, ayı, peluş, bebek) listeden çıkar: her nesneden sahnede yalnızca 1 tane kalsın */
 try{for(const k of Object.keys(FILL))FILL[k]=FILL[k].filter(f=>!/ördek|ayı|peluş|^bebek/i.test(f[0]))}catch(e){}
+
+
+/* ---- OYUN SADECE YATAY ---- */
+const rs=document.createElement('style');rs.textContent=`
+#rot{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 40%,#2b2370,#0d0f17 70%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;font:800 22px system-ui}
+#rot .ph{font-size:84px;animation:rotph 2.2s ease-in-out infinite}#rot span{font:600 15px system-ui;opacity:.75}
+@keyframes rotph{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){#rot{display:flex}}
+.lcol,.rcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (orientation:landscape) and (max-height:560px){
+ .logo[data-sp]{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 22px;max-width:820px;margin:0 auto;align-items:center;padding:12px 20px!important}
+ .logo[data-sp] h1{font-size:44px!important;line-height:1.05}.logo[data-sp] .cast i{width:44px;height:44px}
+ .logo[data-sp] .btn{padding:10px!important;font-size:15px}.logo[data-sp] .pwa{display:flex;gap:6px}.logo[data-sp] .pwa .btn{flex:1;font-size:12px;padding:8px 4px!important}
+}`;document.head.appendChild(rs);
+const rot=document.createElement('div');rot.id='rot';rot.innerHTML='<div class="ph">📱</div><div>Oyun yatay oynanır</div><span>Telefonu yan çevir</span>';document.body.appendChild(rot);
+function splitLogo(){const l=document.querySelector('.logo');if(!l)return;if(!l.dataset.sp&&l.children.length>=8){l.dataset.sp=1;const L=document.createElement('div'),R=document.createElement('div');L.className='lcol';R.className='rcol';[...l.children].forEach((c,i)=>(i<5?L:R).appendChild(c));l.append(L,R)}
+ const rc=l.querySelector(':scope>.rcol'),pw=l.querySelector(':scope>.pwa');if(rc&&pw)rc.appendChild(pw)}
+new MutationObserver(splitLogo).observe(document.body,{childList:true,subtree:true});splitLogo();
+addEventListener('pointerdown',()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},{once:true});
+
+/* araba yol bulmacasını kaldır */
+STEP.road=function(){next()};
 
 /* ===== 1) OLAYLARI SIRALA: anında geri bildirim ===== */
 STEP.order=function(s){
