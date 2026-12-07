@@ -44,7 +44,7 @@ st.textContent=`
 /* ---- YATAY EKRAN ---- */
 @media (orientation:landscape) and (max-height:560px){
  #wrap{max-width:none!important}
- .scr:not(.search){padding:44px 18px 10px!important;justify-content:flex-start!important;overflow-y:auto!important;overflow-x:hidden}
+ .scr:not(.search){padding:44px 18px 56px!important;justify-content:flex-start!important;overflow-y:auto!important;overflow-x:hidden}
  .scr:not(.search)>*{flex-shrink:0!important}
  .scr:not(.search) .panel,.scr:not(.search) .found,.scr:not(.search) .dlg{max-height:none!important;overflow:visible!important}
  .scr.talk{display:grid!important;grid-template-columns:minmax(150px,34%) 1fr;grid-auto-rows:min-content;column-gap:14px;row-gap:8px;align-content:start}
@@ -214,4 +214,93 @@ STEP.lab=function(s){
   }
  };
 };
+
+/* ===== CRIMINAL CASE DÜZENİ: alt sekmeler, şüpheli kartı, mahkeme, aferin ===== */
+const cs=document.createElement('style');cs.textContent=`
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;height:46px;background:linear-gradient(#1b1f3a,#0e1024);border-top:2px solid #8d7bff66;box-shadow:0 -6px 20px #0008}
+#tabs.on{display:flex}
+#tabs button{flex:1;border:0;background:none;color:#cfd3ff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border-right:1px solid #ffffff14;padding:0 4px}
+#tabs button b{font-size:18px}
+#tabs button.cur{background:linear-gradient(#3b44c8,#2a2f94);color:#fff;box-shadow:inset 0 3px 0 #ffd54f}
+.lscape~#tabs,.lscape #tabs{display:none}
+.tabov{position:fixed;inset:0;z-index:70;background:#0b0d1aef;display:flex;flex-direction:column;padding:12px 16px 56px;color:#fff;overflow:auto}
+.tabov h3{font-size:18px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}.tabov h3 button{background:#d6293f;border:0;color:#fff;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer}
+.tabov .grid,.tabov .pcard{flex:none}
+.tabov .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tabov .it{background:#1c2250;border:2px solid #8d7bff55;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:flex-start}
+.tabov .it b{display:block;font-size:14px}.tabov .it small{display:block;opacity:.8;line-height:1.35;font-size:12px;margin-top:2px}.tabov .it .e{font-size:28px}
+.tabov .it img{width:90px;height:56px;object-fit:cover;border-radius:8px}
+.pcard{background:linear-gradient(#2f6fb1,#1f4f86);border:3px solid #9fd0ff;border-radius:14px;padding:8px;position:relative;color:#fff;text-align:center;overflow:hidden}
+.pcard .hd{background:#0d2a4e;border-radius:8px;padding:4px 8px;font-weight:900;letter-spacing:.5px;font-size:13px;color:#cfe8ff}
+.pcard .pr{display:flex;gap:8px;margin-top:6px;align-items:center;text-align:left}
+.pcard .pr .av{width:64px;height:64px;border-radius:10px;border:2px solid #fff;background-size:cover;background-position:50% 15%;flex:none}
+.pcard .pr small{display:block;opacity:.9;font-size:11px;line-height:1.35}
+.pcard .ic{display:flex;gap:6px;margin-top:6px;justify-content:center}
+.pcard .ic span{width:38px;height:38px;border-radius:8px;background:#0d2a4e;border:2px solid #6aa7e6;display:grid;place-items:center;font-size:17px}
+.pcard .ic span.q{opacity:.55;font-weight:900}
+.pcard .ic span.m{border-color:#7dff9b;background:#12532a}
+.pcard .stp{position:absolute;right:4px;top:-2px;transform:rotate(-8deg);color:#ff3b5c;border:3px solid #ff3b5c;border-radius:8px;padding:1px 6px;font-weight:900;font-size:13px;background:#fffd}
+.court{display:flex;flex-direction:column;gap:10px;align-items:center;min-height:0}
+.court .bench{width:min(560px,92%);height:110px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,#6b3f1d 0 16px,#5a3216 16px 32px);border:3px solid #3a200d;position:relative;box-shadow:inset 0 -20px 30px #0006}
+.court .judge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:84px;height:96px;border-radius:50% 50% 8px 8px;background-size:cover;background-position:50% 18%;border:3px solid #111;box-shadow:0 0 0 4px #1a1a1a}
+.court .scale{position:absolute;right:14px;top:6px;font-size:34px}
+.wd{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:#000a;animation:up .3s}
+.wd .bd{background:#0f1c3a;border:4px solid #ffd54f;border-radius:20px;padding:18px 34px;text-align:center;box-shadow:0 0 40px #ffd54f88;transform:rotate(-4deg);animation:stamp .5s ease}
+.wd .bd i{font-style:normal;font-size:64px;display:block}.wd .bd b{display:block;font-size:44px;letter-spacing:4px;color:#ffd54f;text-shadow:0 3px 0 #7a5d00}.wd .bd span{display:block;margin-top:6px;opacity:.85}
+.scr.talk .dlg{background:#fbfbfb!important;color:#1d2433!important;border:2px solid #cfd6e6!important;border-radius:12px!important;box-shadow:0 6px 20px #0007!important}
+.scr.talk .dlg *{color:inherit}
+`;document.head.appendChild(cs);
+
+/* takip: bu bölümün mekânları, laboratuvar sonuçları, şüpheliler */
+const TRK={scenes:[],labs:[],sus:[],prof:null,tr:{},cul:null,ch:-1};
+const trkReset=()=>{if(TRK.ch!==chI){TRK.ch=chI;TRK.scenes=[];TRK.labs=[];TRK.sus=[];TRK.prof=null;TRK.tr={};TRK.cul=null}};
+const tabs=document.createElement('div');tabs.id='tabs';
+const TB=[['scene','🔎','Suç Mahalleri'],['kit','🧰','Adli Kit'],['lab','🧪','Laboratuvar'],['sus','🕵️','Şüpheliler']];
+tabs.innerHTML=TB.map(t=>'<button data-t="'+t[0]+'"><b>'+t[1]+'</b><span>'+T(t[2])+'</span></button>').join('');
+(document.getElementById('wrap')||document.body).appendChild(tabs);
+const ICO=['🩸','✋','👓'];
+function pcard(id,full){const P=PEOPLE[id]||{n:'?',r:''},tr=TRK.tr[id],pf=TRK.prof;
+ let ic='',match=false;
+ if(tr){const ms=tr.map(t=>pf&&pf.includes(t));match=ms.every(Boolean);ic=tr.map((t,i)=>'<span class="'+(ms[i]?'m':'')+'" title="'+t+'">'+ICO[i]+'</span>').join('')}
+ else ic=ICO.map(i=>'<span class="q">?</span>').join('');
+ return '<div class="pcard">'+(match&&full?'<div class="stp">'+T('EŞLEŞME!')+'</div>':'')+'<div class="hd">'+P.n.toLocaleUpperCase('tr')+'</div><div class="pr"><div class="av" style="background-image:url('+img(id)+')"></div><div><small><b>'+P.r+'</b></small>'+(tr?'<small>'+tr.join(' · ')+'</small>':'<small>'+T('Profil bilgisi henüz yok')+'</small>')+'</div></div><div class="ic">'+ic+'</div></div>'}
+function openTab(k){trkReset();const ov=document.createElement('div');ov.className='tabov';let h='';
+ const name={scene:'Suç Mahalleri',kit:'Adli Kit',lab:'Laboratuvar',sus:'Şüpheliler'}[k];
+ if(k==='scene'){h=TRK.scenes.length?TRK.scenes.map(c=>'<div class="it"><img src="'+img(c.scene)+'"><div><b>'+c.title+'</b><small>'+T('Bu mekânda delil arandı.')+'</small></div></div>').join(''):'<p>'+T('Henüz mekân yok.')+'</p>'}
+ if(k==='kit'){const L=(S.ev||[]).map(id=>EV[id]).filter(Boolean);h=L.length?L.map(e=>'<div class="it"><span class="e">'+e.i+'</span><div><b>'+e.n+'</b><small>'+e.d+'</small></div></div>').join(''):'<p>'+T('Henüz delil toplanmadı.')+'</p>'}
+ if(k==='lab'){h=TRK.labs.length?TRK.labs.map(l=>'<div class="it"><span class="e">🧪</span><div><b>'+l.title+'</b><small>'+l.rows.map(r=>r[0]+': '+r[1]).join('<br>')+'</small></div></div>').join(''):'<p>'+T('Henüz rapor yok.')+'</p>'}
+ if(k==='sus'){h=TRK.sus.length?'<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">'+TRK.sus.map(id=>pcard(id,true)).join('')+'</div>':'<p>'+T('Henüz şüpheli yok.')+'</p>'}
+ ov.innerHTML='<h3>'+T(name)+'<button>✕</button></h3>'+(k==='sus'?h:'<div class="grid">'+h+'</div>');
+ ov.querySelector('button').onclick=()=>ov.remove();document.body.appendChild(ov)}
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=document.querySelector('.tabov');if(o)o.remove();openTab(b.dataset.t)});
+
+/* her adımda evreyi işaretle ve takip et */
+const PH={search:'scene',give:'kit',match:'kit',order:'kit',lab:'lab',ask:'sus',say:'sus',slip:'sus',arrest:'sus',verdict:'sus'};
+for(const k of Object.keys(STEP)){const f=STEP[k];STEP[k]=function(st){trkReset();
+  if(k==='search'&&!TRK.scenes.some(c=>c.scene===st.scene))TRK.scenes.push({scene:st.scene,title:st.title||'Olay yeri'});
+  if(k==='lab'&&st.rows)TRK.labs.push({title:st.title,rows:st.rows});
+  if(k==='ask'&&st.who&&!TRK.sus.includes(st.who)&&PEOPLE[st.who]&&/^p/.test(st.who))TRK.sus.push(st.who);
+  if(k==='arrest'){TRK.prof=st.prof;TRK.cul=st.cul;st.sus.forEach(x=>{TRK.tr[x.id]=x.tr;if(!TRK.sus.includes(x.id))TRK.sus.push(x.id)})}
+  if(k==='verdict'&&st.list){const g=st.list.find(x=>x.guilty);if(g)TRK.cul=g.id}
+  const ph=PH[k];tabs.classList.add('on');tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',b.dataset.t===ph));
+  return f.apply(this,arguments)}}
+
+/* tutuklama kartlarına EŞLEŞME damgası */
+const _arr=STEP.arrest;STEP.arrest=function(st){_arr(st);const cards=[...app.querySelectorAll('.acard')];cards.forEach((c,i)=>{const x=st.sus[i];if(x&&x.tr.every(t=>st.prof.includes(t))){const d=document.createElement('div');d.className='stp';d.textContent=T('EŞLEŞME!');d.style.cssText='position:absolute;right:4px;top:6px;transform:rotate(-12deg);color:#ff3b5c;border:3px solid #ff3b5c;border-radius:8px;padding:1px 6px;font:900 13px system-ui;background:#fffd;pointer-events:none';c.style.position='relative';c.appendChild(d)}})};
+
+/* ===== MAHKEME + AFERİN ===== */
+function wellDone(cb){const w=document.createElement('div');w.className='wd';w.innerHTML='<div class="bd"><i>🚓</i><b>'+T('AFERİN!')+'</b><span>'+T('Dosya kapandı. Katil adalete teslim edildi.')+'</span></div>';document.body.appendChild(w);try{SFX.win()}catch(e){}w.onclick=()=>{w.remove();cb()};setTimeout(()=>{if(w.isConnected){w.remove();cb()}},3600)}
+function court(cb){trkReset();const kid=TRK.cul,kn=(PEOPLE[kid]||{n:'Sanık'}).n;const R=typeof rng==='function'?rng(chI*131+7):Math.random;
+ let jf='';try{jf=portrait(R,true,'carsi','mahkeme').src}catch(e){}
+ const lines=[
+  'Duruşmayı açıyorum. Sanığın dosyası karşımda.',
+  'Olay yerinden toplanan deliller, laboratuvar raporları ve ifadeler tek bir kişiyi gösteriyor.',
+  'Sanığı kasten öldürmekten ağırlaştırılmış müebbet hapis cezasına çarptırıyorum. Duruşma sona erdi.'];
+ let i=0;const sc=screen('studio','<div class="court"><div class="bench"><span class="scale">⚖️</span><div class="judge" style="background-image:url('+jf+')"></div></div><div class="dlg" style="width:min(640px,94%);padding:12px 16px;font-size:16px"><b style="color:#2563eb;display:block;font-size:13px">'+T('Yargıç Hilmi Kalkan')+' · '+T('Sanık')+': '+kn+'</b><p class="ct"></p></div><button class="btn" style="width:min(640px,94%)">'+T('Devam ▸')+'</button></div>','talk');
+ const ct=sc.querySelector('.ct'),b=sc.querySelector('.btn');
+ const show=()=>{ct.textContent=T(lines[i]);try{say(lines[i],'anlat')}catch(e){}b.textContent=i<lines.length-1?T('Devam ▸'):T('Karar ▸')};show();
+ b.onclick=()=>{i++;if(i<lines.length)return show();hush();wellDone(cb)}}
+const _ti=title;title=function(){tabs.classList.remove('on');return _ti.apply(this,arguments)};
+const _ec=endChapter;endChapter=function(){if(window.__courtDone===chI)return _ec();window.__courtDone=chI;court(()=>_ec())};
+
 })();
