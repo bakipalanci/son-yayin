@@ -6318,5 +6318,255 @@
 "On the night of the show, the vehicle was on a delivery in another province; the tracking log shows the route.",
 "في ليلة المعرض كانت مركبته في توصيل بمحافظة أخرى؛ وسجل التتبع يُظهر المسار.",
 "전시 당일 밤 차량은 다른 도시에서 배송 중이었고, 추적 기록이 경로를 보여 준다."
+],
+"Provadaki Boş Kılıf": [
+"The Empty Case at Rehearsal",
+"الغطاء الفارغ في البروفة",
+"리허설의 빈 케이스"
+],
+"Konser provasında ustadan kalma sedefli bağlama ortadan kayboldu.": [
+"During a concert rehearsal, a pearl-inlaid bağlama passed down from a master vanished.",
+"خلال بروفة الحفل اختفى ساز مطعّم بالصدف ورثته الفرقة عن أستاذها.",
+"콘서트 리허설 중에 스승이 남긴 자개 장식 바을라마(터키 현악기)가 사라졌다."
+],
+"Dolap kilitliydi; kılıf yerinde, içi ise boştu.": [
+"The cabinet was locked; the case was still there, but empty.",
+"كانت الخزانة مقفلة؛ والغطاء في مكانه، لكنه فارغ.",
+"장은 잠겨 있었고, 케이스는 그대로였지만 속은 비어 있었다."
+],
+"Prova başladı": [
+"The rehearsal began",
+"بدأت البروفة",
+"리허설이 시작됐다"
+],
+"Bağlama dolaba kilitlendi": [
+"The bağlama was locked in the cabinet",
+"أُقفل على الساز في الخزانة",
+"바을라마를 장에 넣고 잠갔다"
+],
+"Yemek arası verildi": [
+"They broke for dinner",
+"أُعلنت استراحة الطعام",
+"식사 휴식에 들어갔다"
+],
+"Kılıf boş bulundu": [
+"The case was found empty",
+"وُجد الغطاء فارغاً",
+"케이스가 빈 채로 발견됐다"
+],
+"koro şefi": [
+"choir director",
+"قائد الكورال",
+"합창단 지휘자"
+],
+"Yemek arasında prova salonuna hiç dönmedim.": [
+"I never went back to the rehearsal hall during the dinner break.",
+"لم أعد إلى قاعة البروفة إطلاقاً خلال استراحة الطعام.",
+"식사 시간에는 연습실에 한 번도 돌아가지 않았어요."
+],
+"Koridor kamerası": [
+"Hallway camera",
+"كاميرا الممر",
+"복도 카메라"
+],
+"Yemek arasının ortasında salona tek başına girdiği görülüyor.": [
+"Shows this person entering the hall alone in the middle of the dinner break.",
+"تُظهره يدخل القاعة وحده في منتصف استراحة الطعام.",
+"식사 시간 도중 혼자 연습실에 들어가는 모습이 찍혔다."
+],
+"Lokanta kamerası": [
+"Restaurant camera",
+"كاميرا المطعم",
+"식당 카메라"
+],
+"Ara boyunca karşıdaki lokantada, masadan hiç kalkmadan oturuyor.": [
+"Sits in the restaurant across the street for the whole break without ever leaving the table.",
+"يجلس طوال الاستراحة في المطعم المقابل دون أن يغادر الطاولة.",
+"휴식 내내 길 건너 식당에서 한 번도 자리를 뜨지 않고 앉아 있다."
+],
+"ritim sanatçısı": [
+"percussionist",
+"عازف الإيقاع",
+"타악기 연주자"
+],
+"Dolabın anahtarı bende hiç olmadı.": [
+"I never had a key to that cabinet.",
+"لم يكن معي مفتاح الخزانة قط.",
+"그 장의 열쇠는 가져 본 적이 없어요."
+],
+"Anahtarcı fişi": [
+"Locksmith's receipt",
+"إيصال صانع المفاتيح",
+"열쇠 가게 영수증"
+],
+"Bir hafta önce dolap anahtarının kopyasını kendi adına yaptırmış.": [
+"Had a copy of the cabinet key cut a week earlier, under their own name.",
+"استخرج قبل أسبوع نسخة من مفتاح الخزانة باسمه.",
+"일주일 전에 본인 이름으로 장 열쇠를 복사해 갔다."
+],
+"Ara fotoğrafları": [
+"Break-time photos",
+"صور الاستراحة",
+"휴식 시간 사진"
+],
+"Ara boyunca bahçedeki sofrada; art arda çekilen bütün karelerde görünüyor.": [
+"At the table in the garden throughout the break, visible in every one of the burst of photos.",
+"كان على المائدة في الحديقة طوال الاستراحة، ويظهر في كل اللقطات المتتالية.",
+"휴식 내내 마당의 식탁에 있었고, 연달아 찍은 모든 사진에 나온다."
+],
+"salon görevlisi": [
+"hall attendant",
+"موظف القاعة",
+"홀 관리인"
+],
+"O bağlamayı satmak aklımdan bile geçmedi.": [
+"Selling that bağlama never even crossed my mind.",
+"لم يخطر ببالي قط أن أبيع ذلك الساز.",
+"그 바을라마를 판다는 생각은 해 본 적도 없어요."
+],
+"İlan taslağı": [
+"Draft listing",
+"مسودة إعلان",
+"판매 글 초안"
+],
+"Telefonunda aynı sedefli bağlama için akşam saatinde kaydedilmiş bir satış ilanı var.": [
+"Their phone holds a sale listing for that very pearl-inlaid bağlama, saved that evening.",
+"في هاتفه إعلان بيع للساز المطعّم بالصدف نفسه، حُفظ مساء ذلك اليوم.",
+"휴대전화에 바로 그 자개 바을라마의 판매 글이 그날 저녁 저장되어 있다."
+],
+"Bina çıkış kaydı": [
+"Building exit log",
+"سجل الخروج من المبنى",
+"건물 출입 기록"
+],
+"Yemek arasından önce binadan çıkmış, ancak ertesi sabah dönmüş.": [
+"Left the building before the dinner break and did not return until the next morning.",
+"غادر المبنى قبل استراحة الطعام ولم يعد إلا في صباح اليوم التالي.",
+"식사 휴식 전에 건물을 나갔고 다음 날 아침에야 돌아왔다."
+],
+"Fazla Çıkan Zarflar": [
+"The Extra Envelopes",
+"المظاريف الزائدة",
+"남아도는 봉투"
+],
+"Site yönetimi seçiminde sayım, imza listesiyle tutmadı.": [
+"At the residents' board election, the count did not match the sign-in sheet.",
+"في انتخابات إدارة المجمع السكني لم يتطابق الفرز مع قائمة التواقيع.",
+"아파트 단지 운영위원 선거에서 개표 수가 서명 명부와 맞지 않았다."
+],
+"Sandıktan fazla zarf çıktı; fazlaların hepsi aynı kalemle işaretlenmişti.": [
+"The box held extra envelopes, and every extra one was marked with the same pen.",
+"خرجت من الصندوق مظاريف زائدة، وكلها معلّمة بالقلم نفسه.",
+"투표함에서 봉투가 더 나왔고, 남는 표는 모두 같은 펜으로 표시돼 있었다."
+],
+"Boş sandık mühürlendi": [
+"The empty ballot box was sealed",
+"خُتم الصندوق وهو فارغ",
+"빈 투표함을 봉인했다"
+],
+"Oylama başladı": [
+"Voting began",
+"بدأ التصويت",
+"투표가 시작됐다"
+],
+"Çay molası verildi": [
+"There was a tea break",
+"أُعلنت استراحة الشاي",
+"차 마시는 휴식 시간이 있었다"
+],
+"Sayımda fazla zarf çıktı": [
+"The count turned up extra envelopes",
+"ظهرت مظاريف زائدة عند الفرز",
+"개표에서 남는 봉투가 나왔다"
+],
+"yönetim adayı": [
+"board candidate",
+"مرشح للإدارة",
+"운영위원 후보"
+],
+"Molada sandığın durduğu odaya girmedim.": [
+"I didn't go into the room with the ballot box during the break.",
+"لم أدخل الغرفة التي فيها الصندوق خلال الاستراحة.",
+"휴식 시간에 투표함이 있는 방에는 들어가지 않았어요."
+],
+"Kapı kartı kaydı": [
+"Door card log",
+"سجل بطاقة الباب",
+"출입 카드 기록"
+],
+"Mola sırasında o odanın kapısı onun kartıyla açılmış.": [
+"That room's door was opened with their card during the break.",
+"فُتح باب تلك الغرفة ببطاقته أثناء الاستراحة.",
+"휴식 시간에 그 방의 문이 이 사람의 카드로 열렸다."
+],
+"Otopark kamerası": [
+"Car park camera",
+"كاميرا موقف السيارات",
+"주차장 카메라"
+],
+"Mola boyunca otoparkta, aracının yanında telefonla konuşuyor.": [
+"Is in the car park for the whole break, talking on the phone beside their car.",
+"يظهر طوال الاستراحة في الموقف يتحدث بالهاتف بجانب سيارته.",
+"휴식 내내 주차장의 자기 차 옆에서 통화하고 있다."
+],
+"site muhasebecisi": [
+"residents' board accountant",
+"محاسب المجمع السكني",
+"단지 회계 담당자"
+],
+"Yedek oy zarflarına elimi bile sürmedim.": [
+"I never so much as touched the spare ballot envelopes.",
+"لم ألمس مظاريف التصويت الاحتياطية أصلاً.",
+"예비 투표 봉투에는 손도 대지 않았어요."
+],
+"Açılmış zarf paketi": [
+"Opened envelope pack",
+"رزمة مظاريف مفتوحة",
+"뜯긴 봉투 묶음"
+],
+"Çantasında, fazla zarf sayısı kadar eksiği olan açılmış bir yedek paket var.": [
+"Their bag holds an opened spare pack, short by exactly the number of extra envelopes.",
+"في حقيبته رزمة احتياطية مفتوحة ينقصها بالضبط عدد المظاريف الزائدة.",
+"가방에 뜯긴 예비 묶음이 있는데, 남는 봉투 수만큼 비어 있다."
+],
+"Toplantı videosu": [
+"Meeting video",
+"تسجيل الاجتماع",
+"회의 영상"
+],
+"Sandık mühürlendiği andan sayıma kadar salonda, sakinlerin sorularını yanıtlıyor.": [
+"Is in the hall answering residents' questions from the moment the box was sealed until the count.",
+"يبقى في القاعة يجيب عن أسئلة السكان من لحظة ختم الصندوق حتى الفرز.",
+"투표함 봉인부터 개표까지 줄곧 회의장에서 주민들의 질문에 답하고 있다."
+],
+"güvenlik görevlisi": [
+"security guard",
+"حارس الأمن",
+"경비원"
+],
+"Seçimi kimin kazanacağı beni hiç ilgilendirmiyor.": [
+"I couldn't care less who wins the election.",
+"لا يهمني إطلاقاً من يفوز في الانتخابات.",
+"누가 선거에서 이기든 저는 전혀 관심 없어요."
+],
+"Mesaj kaydı": [
+"Message log",
+"سجل الرسائل",
+"메시지 기록"
+],
+"Bir adaya \"Merak etme, sayım senin istediğin gibi bitecek\" diye yazmış.": [
+"Wrote to a candidate: \"Don't worry, the count will end the way you want.\"",
+"كتب لأحد المرشحين: \"لا تقلق، سينتهي الفرز كما تريد\".",
+"한 후보에게 \"걱정 마세요, 개표는 원하시는 대로 끝날 겁니다\"라고 보냈다."
+],
+"Devriye kaydı": [
+"Patrol log",
+"سجل الدورية",
+"순찰 기록"
+],
+"Oylama boyunca sitenin en uzak kapısında; devriye noktalarını aralıksız okutmuş.": [
+"Was at the farthest gate of the complex throughout the vote, scanning patrol points without a gap.",
+"كان طوال التصويت عند أبعد بوابة في المجمع، ومسح نقاط الدورية دون انقطاع.",
+"투표 내내 단지에서 가장 먼 출입문에 있었고, 순찰 지점을 빠짐없이 찍었다."
 ]
 }
