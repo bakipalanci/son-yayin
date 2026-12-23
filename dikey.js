@@ -5,34 +5,34 @@ const st=document.createElement('style');st.textContent=`
 #tabs{height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 .acard .av{background-position:50% 15%}
 /* olay yeri: resim kaydırılmaz. Dik ekranda iki parça (sol, sağ), yan ekranda bütün. Üstüne karartma ve ışık binmez. */
-.lscape .lstage::before,.lscape .lstage::after,.lscape .stage .pic::after{display:none!important}
-.lscape .lstage img{filter:contrast(1.04) saturate(1.1) brightness(1.06)!important}
-.lscape .lstage{cursor:pointer;touch-action:manipulation!important;background:#0b0e16;scrollbar-width:none}
-.lscape .lad{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffd54a}
-.lscape .lyan{display:flex;gap:8px;padding:6px 10px;background:#1b2233;flex:none}
-.lscape .lyan button{flex:1;min-height:40px;border:2px solid #4a5680;border-radius:12px;background:#28324f;color:#cfd3ff;font:700 15px system-ui;cursor:pointer}
-.lscape .lyan button.on{background:#4f5be0;border-color:#ffd54f;color:#fff}.lscape .lyan button b{color:#ffd54f;margin-inline-start:4px}
-.lscape .lyan button.ok b{color:#7dff9b}
-.lscape .lyar{margin:0;color:#cfd3ff;font:500 13px/1.35 system-ui;text-align:center}
-.lscape .lwd{border:2px solid #56649a;cursor:pointer;color:#fff;font:700 15px/1.2 system-ui;border-radius:12px;padding:8px 10px;min-height:44px;text-align:center}
-.lscape .lwd i{font-style:normal}
-.lscape .lwd.ev{background:#a8380b;border-color:#ff9a5c}
-.lscape .lwd.var{background:#17402a;border-color:#2e9e57;color:#9fe5b8;opacity:.75}
-.lscape .lw{max-height:none;overflow:visible}
-.lscape .hint{min-height:46px;font-size:22px;padding:4px 18px;cursor:pointer}.lscape .hint small{display:inline;font-size:14px;margin-inline-start:6px;font-weight:700}
+#app .lscape .lstage::before,#app .lscape .lstage::after,#app .lscape .stage .pic::after{display:none!important}
+#app .lscape .lstage img{filter:contrast(1.04) saturate(1.1) brightness(1.06)!important}
+#app .lscape .lstage{cursor:pointer;touch-action:manipulation!important;background:#0b0e16;scrollbar-width:none}
+#app .lscape .lad{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffd54a}
+#app .lscape .lyan{display:flex;gap:8px;padding:6px 10px;background:#1b2233;flex:none}
+#app .lscape .lyan button{flex:1 1 0;min-width:0;min-height:40px;border:2px solid #4a5680;border-radius:12px;background:#28324f;color:#cfd3ff;font:700 15px system-ui;cursor:pointer}
+#app .lscape .lyan button.on{background:#4f5be0;border-color:#ffd54f;color:#fff}#app .lscape .lyan button b{color:#ffd54f;margin-inline-start:4px}
+#app .lscape .lyan button.ok b{color:#7dff9b}
+#app .lscape .lyar{margin:0;color:#cfd3ff;font:500 13px/1.35 system-ui;text-align:center}
+#app .lscape .lwd{border:2px solid #56649a;cursor:pointer;color:#fff;font:700 15px/1.2 system-ui;border-radius:12px;padding:8px 10px;min-height:44px;text-align:center}
+#app .lscape .lwd i{font-style:normal}
+#app .lscape .lwd.ev{background:#a8380b;border-color:#ff9a5c}
+#app .lscape .lwd.var{background:#17402a;border-color:#2e9e57;color:#9fe5b8;opacity:.75}
+#app .lscape .lw{max-height:none;overflow:visible}
+#app .lscape .hint{min-height:46px;font-size:22px;padding:4px 18px;cursor:pointer}#app .lscape .hint small{display:inline;font-size:14px;margin-inline-start:6px;font-weight:700}
 .parla{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;background:radial-gradient(circle,#ffe27a66,#ffd54f33 55%,#ffd54f00 72%);box-shadow:0 0 0 3px #ffe27acc,0 0 30px #ffd54f;animation:parla 1.2s ease-in-out infinite}
 @keyframes parla{50%{opacity:.45}}
 @media (orientation:landscape){
- .scr.search.lscape{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(170px,24vw);padding-left:env(safe-area-inset-left)!important;padding-right:env(safe-area-inset-right)!important}
- .lscape .ltop{grid-column:1/-1}.lscape .lyan{display:none}.lscape .lstage{height:auto;min-height:0}
- .lscape .lbar{flex-direction:column;align-items:stretch;overflow-y:auto;gap:6px}
- .lscape .lw{flex:0 0 auto;flex-direction:column;flex-wrap:nowrap}.lscape .lwd{min-height:34px;padding:4px 8px;font-size:13px}
- .lscape .lyar{font-size:11px}.lscape .btn.done{white-space:normal}
+ #app .scr.search.lscape{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(170px,24vw);padding-left:env(safe-area-inset-left)!important;padding-right:env(safe-area-inset-right)!important}
+ #app .lscape .ltop{grid-column:1/-1}#app .lscape .lyan{display:none}#app .lscape .lstage{height:auto;min-height:0}
+ #app .lscape .lbar{flex-direction:column;align-items:stretch;overflow-y:auto;gap:6px}
+ #app .lscape .lw{flex:0 0 auto;flex-direction:column;flex-wrap:nowrap}#app .lscape .lwd{min-height:34px;padding:4px 8px;font-size:13px}
+ #app .lscape .lyar{font-size:11px}#app .lscape .btn.done{white-space:normal}
 }
 @media (orientation:portrait){
- .lscape .ltop{padding:calc(8px + env(safe-area-inset-top)) 12px 6px;font-size:15px}
- .lscape .lbar{flex:1 1 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));min-height:0;overflow-y:auto}
- .lscape .lw{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #app .lscape .ltop{padding:calc(8px + env(safe-area-inset-top)) 12px 6px;font-size:15px}
+ #app .lscape .lbar{flex:1 1 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));min-height:0;overflow-y:auto}
+ #app .lscape .lw{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  #wrap{max-width:620px}
  .scr:not(.search){padding-top:calc(60px + env(safe-area-inset-top))}
  .gec{top:calc(58px + env(safe-area-inset-top))!important}
