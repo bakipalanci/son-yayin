@@ -44,7 +44,7 @@ const taraf=id=>!iki||ps(id)[0]<50?0:1,kalan=y=>items.filter(i=>!got.includes(i)
 /* resim her zaman ekrana sığar; dik ekranda bir parça resmin %54'üdür, ortadaki nesneler kesilmez */
 const yer=an=>{pic.style.transition=an?'transform .6s ease':'none';const W=stage.clientWidth;pic.style.transform='translate('+(iki?(yan?W-bw:0):(W-bw)/2)+'px,'+Math.max(0,(stage.clientHeight-bh)/2)+'px)'};
 const lay=()=>{const W=sc.clientWidth||390,H=sc.clientHeight||700;iki=H>W;sc.classList.toggle('iki',iki);
- if(iki){const ust=q('.ltop').offsetHeight+q('.lyan').offsetHeight;bw=Math.max(W,Math.min(W/.54,(H-ust-108-52*Math.ceil(Math.max(...[0,1].map(y=>items.filter(i=>taraf(i)===y).length))/2))*16/9));bh=bw*9/16;if(bw<=W*1.02)iki=false;stage.style.flex='0 0 '+Math.round(bh)+'px'}
+ if(iki){q('.lyan').style.display='';const ust=q('.ltop').offsetHeight+q('.lyan').offsetHeight;bw=Math.max(W,Math.min(W/.54,(H-ust-108-52*Math.ceil(Math.max(...[0,1].map(y=>items.filter(i=>taraf(i)===y).length))/2))*16/9));bh=bw*9/16;if(bw<=W*1.02)iki=false;stage.style.flex='0 0 '+Math.round(bh)+'px'}
  else{stage.style.flex='';const w=stage.clientWidth||W,h=stage.clientHeight||H;bw=Math.min(w,h*16/9);bh=bw*9/16}
  q('.lyan').style.display=iki?'':'none';pic.style.width=bw+'px';pic.style.height=bh+'px';if(!iki)yan=0;yer();upd()};
 const git=(y,an)=>{yan=y;yer(an!==0);upd()};
