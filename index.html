@@ -499,7 +499,7 @@ const TR=[['Kan grubu A+','Kan grubu 0+','Kan grubu B+'],['Sol elini kullanıyor
 sus.forEach(p=>{p.tr=TR.map((a,i)=>i===2?a[p.gl?0:1]:p.g||R()<.45?cp[i]:pk(a.filter(x=>x!==cp[i])));if(!p.g&&p.tr.every((t,i)=>t===cp[i]))p.tr[0]=TR[0].filter(x=>x!==cp[0])[0]});
 /* mekânlar: ilki olay yeri, ikincisi konunun diğer yeri */
 const dogu=VAKA.DOGU.test(place),sah=a=>a[0]==='ev'?(dogu?['diyarbakir',a[2]]:['esenyurt',a[1]]):[a[0],a[1]],o1=sah(K.o),o2=sah(K.i);
-const ara=(sc,dl,k)=>{const adlar=dl.map(d=>d[1]),ev=dl.map((d,j)=>{const id='d'+n+k+j;EV[id]={i:d[0],n:d[1],d:d[2]};return id});return mix(SAHNE[sc].filter(o=>!adlar.includes(o[0]))).slice(0,6).map(o=>o.concat(null)).concat(dl.map((d,j)=>SAHNE[sc].find(o=>o[0]===d[1]).concat(ev[j])))};
+const ara=(sc,dl,k)=>{const adlar=dl.map(d=>d[1]),ev=dl.map((d,j)=>{const id='d'+n+k+j;EV[id]={i:d[0],n:d[1],d:d[2]};return id});const es=dl.map((d,j)=>SAHNE[sc].find(o=>o[0]===d[1]).concat(ev[j])),bos=mix(SAHNE[sc].filter(o=>!adlar.includes(o[0]))),don=[];/* sol ve sağ tarafa dengeli dağıt */while(don.length<4&&bos.length){const f=es.concat(don).reduce((t,o)=>t+(o[1]<50?1:-1),0);let k=bos.findIndex(o=>f>0?o[1]>=50:o[1]<50);don.push(bos.splice(Math.max(0,k),1)[0])}return don.map(o=>o.concat(null)).concat(es)};
 const O=VAKA.OLAY[o1[0]],d1=[O[0]].concat(mix(O.slice(1)).slice(0,2)),d2=o2[0]==='diyarbakir'?K.dd:K.d;
 const steps=[{t:'cine',img:T[1]==='studio'?'studio':o1[0],lines:['AKSOY HATTI – '+place.toLocaleUpperCase('tr'),T[2][0],T[2][1],K.c].filter(x=>!(ti===3&&x===T[2][1]))},
 {t:'say',who:'host',bg:'studio',x:place+' dosyası önünde. Üç kişi, üç ifade. Biri yalan söylüyor.'},

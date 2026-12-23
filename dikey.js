@@ -4,8 +4,35 @@ const st=document.createElement('style');st.textContent=`
 #hud{padding-top:calc(8px + env(safe-area-inset-top))}
 #tabs{height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 .acard .av{background-position:50% 15%}
-.lmap{display:none}
+/* olay yeri: resim kaydırılmaz. Dik ekranda iki parça (sol, sağ), yan ekranda bütün. Üstüne karartma ve ışık binmez. */
+.lscape .lstage::before,.lscape .lstage::after,.lscape .stage .pic::after{display:none!important}
+.lscape .lstage img{filter:contrast(1.04) saturate(1.1) brightness(1.06)!important}
+.lscape .lstage{cursor:pointer;touch-action:manipulation!important;background:#0b0e16;scrollbar-width:none}
+.lscape .lad{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffd54a}
+.lscape .lyan{display:flex;gap:8px;padding:6px 10px;background:#1b2233;flex:none}
+.lscape .lyan button{flex:1;min-height:40px;border:2px solid #4a5680;border-radius:12px;background:#28324f;color:#cfd3ff;font:700 15px system-ui;cursor:pointer}
+.lscape .lyan button.on{background:#4f5be0;border-color:#ffd54f;color:#fff}.lscape .lyan button b{color:#ffd54f;margin-inline-start:4px}
+.lscape .lyan button.ok b{color:#7dff9b}
+.lscape .lyar{margin:0;color:#cfd3ff;font:500 13px/1.35 system-ui;text-align:center}
+.lscape .lwd{border:2px solid #56649a;cursor:pointer;color:#fff;font:700 15px/1.2 system-ui;border-radius:12px;padding:8px 10px;min-height:44px;text-align:center}
+.lscape .lwd i{font-style:normal}
+.lscape .lwd.ev{background:#a8380b;border-color:#ff9a5c}
+.lscape .lwd.var{background:#17402a;border-color:#2e9e57;color:#9fe5b8;opacity:.75}
+.lscape .lw{max-height:none;overflow:visible}
+.lscape .hint{min-height:46px;font-size:22px;padding:4px 18px;cursor:pointer}.lscape .hint small{display:inline;font-size:14px;margin-inline-start:6px;font-weight:700}
+.parla{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;background:radial-gradient(circle,#ffe27a66,#ffd54f33 55%,#ffd54f00 72%);box-shadow:0 0 0 3px #ffe27acc,0 0 30px #ffd54f;animation:parla 1.2s ease-in-out infinite}
+@keyframes parla{50%{opacity:.45}}
+@media (orientation:landscape){
+ .scr.search.lscape{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(170px,24vw);padding-left:env(safe-area-inset-left)!important;padding-right:env(safe-area-inset-right)!important}
+ .lscape .ltop{grid-column:1/-1}.lscape .lyan{display:none}.lscape .lstage{height:auto;min-height:0}
+ .lscape .lbar{flex-direction:column;align-items:stretch;overflow-y:auto;gap:6px}
+ .lscape .lw{flex:0 0 auto;flex-direction:column;flex-wrap:nowrap}.lscape .lwd{min-height:34px;padding:4px 8px;font-size:13px}
+ .lscape .lyar{font-size:11px}.lscape .btn.done{white-space:normal}
+}
 @media (orientation:portrait){
+ .lscape .ltop{padding:calc(8px + env(safe-area-inset-top)) 12px 6px;font-size:15px}
+ .lscape .lbar{flex:1 1 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));min-height:0;overflow-y:auto}
+ .lscape .lw{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #wrap{max-width:620px}
  .scr:not(.search){padding-top:calc(60px + env(safe-area-inset-top))}
  .gec{top:calc(58px + env(safe-area-inset-top))!important}
@@ -17,20 +44,6 @@ const st=document.createElement('style');st.textContent=`
  #tabs button b{font-size:21px;line-height:1.1}
  .tabov{padding:calc(12px + env(safe-area-inset-top)) 14px calc(72px + env(safe-area-inset-bottom))}
  .tabov .grid{grid-template-columns:1fr!important}
- /* olay yeri: resim ekranın boyunu doldurur, sağa sola kaydırılır */
- .lscape .ltop{flex-wrap:wrap;gap:4px 10px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;font-size:15px}
- .lscape .ltop>span:nth-child(3){order:-1;flex:1 0 100%;text-align:center;font-size:17px;color:#ffd54a}
- .lscape .lcb i{padding:2px 8px;font-size:12px}
- .lscape .lbar{flex-wrap:wrap;gap:6px 10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
- .lscape .lw{order:-1;flex:1 0 100%;max-height:72px;justify-content:center;align-content:flex-start;gap:6px}
- .lscape .lwd{font-size:15px;padding:5px 11px;border-radius:9px}
- .lscape .lcnt{flex:1;text-align:start;font-size:22px}.lscape .lcnt small{display:inline;font-size:13px;margin-inline-start:6px}
- .lscape .hint{font-size:26px;padding:6px 26px}.lscape .hint small{font-size:12px}
- .lscape .btn.done{flex:1 0 100%;order:9}
- .lscape .lzoom{right:10px;top:auto;bottom:12px}.lscape .lzoom button{width:44px;height:44px;font-size:22px}
- .lmap{display:block;position:absolute;left:10px;bottom:12px;width:132px;aspect-ratio:16/9;border:2px solid #fff;border-radius:8px;overflow:hidden;z-index:5;box-shadow:0 4px 14px #000a}
- .lmap img{width:100%;height:100%;object-fit:cover;filter:brightness(.6)!important;display:block}
- .lmap i{position:absolute;border:2px solid #ffd54a;border-radius:4px;box-shadow:0 0 0 200px #0006;pointer-events:none}
  .found2 b{font-size:22px}
  /* tutuklama: şüpheliler alt alta, profil yan yana okunur */
  .acards{flex-direction:column}
@@ -50,11 +63,4 @@ const st=document.createElement('style');st.textContent=`
  .scr .btn:not(.alt):not(.stop){min-height:52px}.cine .btn.go{min-height:56px}
  .st .stage2{min-height:140px}.opt{padding:9px 11px}.logo h1{font-size:40px}
 }`;document.head.appendChild(st);
-/* küçük harita: resmin neresine bakıldığını gösterir, dokununca oraya gider */
-let anlat=0;const _s=STEP.search;STEP.search=function(s){_s(s);const sc=app.firstElementChild,stage=sc.querySelector('.stage');if(!stage)return;
-const m=el('<div class="lmap"><img alt="" draggable="false" src="'+img(s.scene)+'"><i></i></div>'),k=m.querySelector('i');stage.appendChild(m);
-sc._gor=(x,y,w,h,W,H)=>{k.style.cssText='left:'+x/W*100+'%;top:'+y/H*100+'%;width:'+w/W*100+'%;height:'+h/H*100+'%'};
-const git=e=>{e.stopPropagation();if(e.type==='pointerup'||(e.type==='pointermove'&&!e.buttons))return;const r=m.getBoundingClientRect();sc._center((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};
-['pointerdown','pointermove','pointerup'].forEach(t=>m.addEventListener(t,git));
-if(innerHeight>innerWidth&&anlat++<2)toast('Resmi parmağınla sağa sola kaydır')};
 })();
