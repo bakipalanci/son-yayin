@@ -57,12 +57,12 @@ const flas=()=>{const f=el('<div class="fx"></div>');wrap.appendChild(f);setTime
 const _give=STEP.give;STEP.give=function(s){_give(s);flas()};
 const _match=STEP.match;STEP.match=function(s){_match(s);const p=app.querySelector('.panel'),b=el('<button class="mini mskip">Geç ⏭</button>');b.onclick=next;p.appendChild(b)};
 /* harita */
-const _se=startEndless;startEndless=function(i){S.gv=3;_se(i)};
-const _re=resume;resume=function(sv){if(sv.ch>=STORY&&sv.gv!==3){delete sv.q;sv.ev=[];sv.flags={};sv.hist=[];sv.wrong=0;delete sv.tc}sv.gv=3;_re(sv)};
-const placeName=i=>{if(i<STORY)return CH[i].title.split(': ').pop();const c=CASTS[i-STORY];if(c)return c[0];const t=gen(i,THEMES.length).title;return t.split(' · ').pop()};
+const _se=startEndless;startEndless=function(i){S.gv=4;_se(i)};
+const _re=resume;resume=function(sv){if(sv.gv!==4){/* eski sürümde yarım kalan bölüm yeni kurguyla baştan açılır */delete sv.q;sv.ev=[];sv.flags={};sv.hist=[];sv.wrong=0;delete sv.tc}sv.gv=4;_re(sv)};
+const placeName=i=>THEMES[i%THEMES.length][0]+(CASTS[i]?' · '+CASTS[i][0]:'');
 function harita(){const sv=load()||null,cur=sv?sv.ch:0,stars=sv&&sv.st||{};document.getElementById('hud').style.display='none';
 const sc=screen('studio','<div class="mhead">🗺️ Dosya haritası<small>Toplam yıldız: '+((sv&&sv.stars)||0)+'</small></div><div class="mlist"></div><div class="mfoot"><button class="btn alt mback">◂ Ana ekran</button><button class="btn mplay">Oyna ▸</button></div>','map');
-const L=sc.querySelector('.mlist'),from=Math.max(0,cur-5),play=()=>{if(sv){S=sv;resume(sv)}else{title();const b=app.querySelector('.logo .btn');b&&b.click()}};
+const L=sc.querySelector('.mlist'),from=Math.max(0,cur-5),play=()=>{if(sv){S=sv;resume(sv)}else{title();const b=app.querySelector('.logo .new');b&&b.click()}};
 for(let i=from;i<cur+8;i++){const st=i<cur?'done':i===cur?'now':'lock';const n=el('<button class="node '+st+'"><b>'+(st==='lock'?'🔒':i+1)+'</b><span>'+placeName(i)+'<small>'+(st==='done'?'⭐'.repeat(stars[i]||1):st==='now'?'Sıradaki dosya':'')+'</small></span></button>');if(st==='now')n.onclick=play;L.appendChild(n)}
 sc.querySelector('.mback').onclick=title;sc.querySelector('.mplay').onclick=play;const n=L.querySelector('.now');n&&n.scrollIntoView({block:'center'})}
 window.harita=harita;
@@ -113,8 +113,8 @@ go.onclick=()=>{if(run)return;run=true;go.disabled=true;go.textContent='Analiz s
 
 /* tutuklama: zanlı profili */
 STEP.arrest=function(s){hush();let tries=0;
-const sc=screen(s.sus[0].id,'<div class="panel arr"><small>ZANLI PROFİLİ · TUTUKLAMA</small><h3>🔎 '+(s.title||'Faili yakala')+'</h3><p class="aprof">Laboratuvar ve ifadelerden çıkan profil:</p><div class="chips">'+s.prof.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><div class="acards">'+s.sus.map((x,xi)=>'<button class="acard" data-k="'+xi+'"><span class="av" style="background-image:url('+img(x.id)+')"></span><b>'+x.n+'</b><ul>'+x.tr.map(t=>'<li class="'+(s.prof.includes(t)?'m':'')+'">'+t+'</li>').join('')+'</ul><span class="cuff">🔒 Tutukla</span></button>').join('')+'</div></div>','talk');
+const sc=screen(s.sus[0].id,'<div class="panel arr"><small>Tutuklama</small><h3>🔎 '+(s.title||'Faili yakala')+'</h3><p class="aprof">Otopsi ve kameradan çıkan profil:</p><div class="chips">'+s.prof.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><div class="acards">'+s.sus.map((x,xi)=>'<button class="acard" data-k="'+xi+'"><span class="av" style="background-image:url('+img(x.id)+')"></span><b>'+x.n+'</b><ul>'+x.tr.map(t=>'<li data-m="'+(s.prof.includes(t)?1:0)+'">'+t+'</li>').join('')+'</ul><span class="cuff">🔒 Tutukla</span></button>').join('')+'</div></div>','talk');
 say('Profile uyan kişiyi tutukla.','host');
 sc.querySelectorAll('.acard').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=s.sus[+b.dataset.k].id;if(id===s.cul){SFX.win();try{document.body.classList.add("fxf");setTimeout(()=>document.body.classList.remove("fxf"),500)}catch(e){}say(s.win,'anlat');score({g:10,a:10,r:10});S.arrests=(S.arrests||0)+1;try{save(S)}catch(e){}
-const m=modal('<div class="big">🚔</div><h3>FAİL YAKALANDI!</h3><p>'+s.win+'</p><div class="scrow"><span>Yakalanan zanlı</span><b>'+(S.arrests)+'</b></div><button class="btn">Devam ▸</button>');m.querySelector('.btn').onclick=()=>{hush();m.remove();next()}}
-else{tries++;b.disabled=true;b.classList.add('no');SFX.bad();score({a:-6});toast('Profil uymuyor! Adalet −6');if(tries>=s.sus.length-1){const c=sc.querySelectorAll('.acard')[s.sus.findIndex(x=>x.id===s.cul)];c.classList.add('hl')}}})};
+const m=modal('<div class="big">🚔</div><h3>KATİL YAKALANDI!</h3><p>'+s.win+'</p><div class="scrow"><span>Yakalanan zanlı</span><b>'+(S.arrests)+'</b></div><button class="btn">Devam ▸</button>');m.querySelector('.btn').onclick=()=>{hush();m.remove();next()}}
+else{tries++;S.wrong++;b.disabled=true;b.classList.add('no');SFX.bad();score({a:-6});toast('Profil uymuyor! Kartları tek tek karşılaştır.');sc.querySelectorAll('.acard li[data-m="1"]').forEach(l=>l.classList.add('m'));if(tries>=s.sus.length-1){const c=sc.querySelectorAll('.acard')[s.sus.findIndex(x=>x.id===s.cul)];c.classList.add('hl')}}})};

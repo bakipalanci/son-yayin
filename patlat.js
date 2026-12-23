@@ -47,7 +47,7 @@ m.querySelector('.x').onclick=()=>m.remove();start()}
 window.PATLAT=play;
 /* delil arama: ipucu artik oyunla kazaniliyor */
 const _search=STEP.search;STEP.search=function(s){_search(s);const sc=app.firstElementChild,h=sc.querySelector('.hint'),pic=sc.querySelector('.pic');h.innerHTML='🍬<small>İpucu</small>';
-h.onclick=()=>play(()=>{if(!sc.isConnected)return;const p=sc._hintPos&&sc._hintPos();if(!p)return;const r=el('<div class="ring" style="left:'+p[0]+'%;top:'+p[1]+'%"></div>');pic.appendChild(r);if(sc._center)sc._center(p[0],p[1],2);toast('İpucu kazandın! 💡');setTimeout(()=>r.remove(),4000)})};
+h.onclick=()=>play(()=>{if(!sc.isConnected)return;const p=sc._hintPos&&sc._hintPos();if(!p)return;const r=el('<div class="ring" style="left:'+p[0]+'%;top:'+p[1]+'%"></div>');pic.appendChild(r);if(sc._center)sc._center(p[0],p[1],innerHeight>innerWidth?1.4:2);toast('İpucu kazandın! 💡');setTimeout(()=>r.remove(),4000)})};
 /* yuzlestirme: dogru delili oyunla ogren */
 let cur=null;const _conf=STEP.confront;STEP.confront=function(s){cur=s;_conf(s)};
 const add=()=>{const sc=app.querySelector('.scr.confront');if(!sc||!cur||!sc.querySelector('.grid')||sc.querySelector('.ptb'))return;const s=cur,b=el('<button class="mini ptb">🍬 İpucu kazan (patlatma oyunu)</button>');b.onclick=()=>play(()=>{const e=[...sc.querySelectorAll('.evbtn')].find(x=>s.ok.includes(x.dataset.ev));if(e){e.classList.add('hot');e.scrollIntoView({block:'nearest'});toast('Doğru delil parlıyor 💡')}});sc.appendChild(b)};

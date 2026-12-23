@@ -90,30 +90,16 @@ function dustOn(stage){
 new MutationObserver(()=>{document.querySelectorAll('.lscape .lstage').forEach(dustOn)}).observe(document.body,{childList:true,subtree:true});
 
 
-/* aynı nesneden sahnede birden fazla olanları (ördek, ayı, peluş, bebek) listeden çıkar: her nesneden sahnede yalnızca 1 tane kalsın */
-try{for(const k of Object.keys(FILL))FILL[k]=FILL[k].filter(f=>!/ördek|ayı|peluş|^bebek/i.test(f[0]))}catch(e){}
-
-
-/* ---- OYUN SADECE YATAY ---- */
 const rs=document.createElement('style');rs.textContent=`
-#rot{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 40%,#2b2370,#0d0f17 70%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;font:800 22px system-ui}
-#rot .ph{font-size:84px;animation:rotph 2.2s ease-in-out infinite}#rot span{font:600 15px system-ui;opacity:.75}
-@keyframes rotph{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (orientation:portrait){#rot{display:flex}}
 .lcol,.rcol{display:flex;flex-direction:column;gap:8px;min-width:0}
 @media (orientation:landscape) and (max-height:560px){
  .logo[data-sp]{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 22px;max-width:820px;margin:0 auto;align-items:center;padding:12px 20px!important}
  .logo[data-sp] h1{font-size:44px!important;line-height:1.05}.logo[data-sp] .cast i{width:44px;height:44px}
  .logo[data-sp] .btn{padding:10px!important;font-size:15px}.logo[data-sp] .pwa{display:flex;gap:6px}.logo[data-sp] .pwa .btn{flex:1;font-size:12px;padding:8px 4px!important}
 }`;document.head.appendChild(rs);
-const rot=document.createElement('div');rot.id='rot';rot.innerHTML='<div class="ph">📱</div><div>Oyun yatay oynanır</div><span>Telefonu yan çevir</span>';document.body.appendChild(rot);
-function splitLogo(){const l=document.querySelector('.logo');if(!l)return;if(!l.dataset.sp&&l.children.length>=8){l.dataset.sp=1;const L=document.createElement('div'),R=document.createElement('div');L.className='lcol';R.className='rcol';[...l.children].forEach((c,i)=>(i<5?L:R).appendChild(c));l.append(L,R)}
+function splitLogo(){const l=document.querySelector('.logo');if(!l)return;if(!l.dataset.sp&&l.children.length>=7){l.dataset.sp=1;const L=document.createElement('div'),R=document.createElement('div');L.className='lcol';R.className='rcol';[...l.children].forEach((c,i)=>(i<5?L:R).appendChild(c));l.append(L,R)}
  const rc=l.querySelector(':scope>.rcol'),pw=l.querySelector(':scope>.pwa');if(rc&&pw)rc.appendChild(pw)}
 new MutationObserver(splitLogo).observe(document.body,{childList:true,subtree:true});splitLogo();
-addEventListener('pointerdown',()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},{once:true});
-
-/* araba yol bulmacasını kaldır */
-STEP.road=function(){next()};
 
 /* ===== 1) OLAYLARI SIRALA: anında geri bildirim ===== */
 STEP.order=function(s){
@@ -258,12 +244,12 @@ const tabs=document.createElement('div');tabs.id='tabs';
 const TB=[['scene','🔎','Suç Mahalleri'],['kit','🧰','Adli Kit'],['lab','🧪','Laboratuvar'],['sus','🕵️','Şüpheliler']];
 tabs.innerHTML=TB.map(t=>'<button data-t="'+t[0]+'"><b>'+t[1]+'</b><span>'+T(t[2])+'</span></button>').join('');
 (document.getElementById('wrap')||document.body).appendChild(tabs);
-const ICO=['🩸','✋','👓'];
+const ICO=['🩸','✋','👓','👟'];
 function pcard(id,full){const P=PEOPLE[id]||{n:'?',r:''},tr=TRK.tr[id],pf=TRK.prof;
  let ic='',match=false;
  if(tr){const ms=tr.map(t=>pf&&pf.includes(t));match=ms.every(Boolean);ic=tr.map((t,i)=>'<span class="'+(ms[i]?'m':'')+'" title="'+t+'">'+ICO[i]+'</span>').join('')}
  else ic=ICO.map(i=>'<span class="q">?</span>').join('');
- return '<div class="pcard">'+(match&&full?'<div class="stp">'+T('EŞLEŞME!')+'</div>':'')+'<div class="hd">'+P.n.toLocaleUpperCase('tr')+'</div><div class="pr"><div class="av" style="background-image:url('+img(id)+')"></div><div><small><b>'+P.r+'</b></small>'+(tr?'<small>'+tr.join(' · ')+'</small>':'<small>'+T('Profil bilgisi henüz yok')+'</small>')+'</div></div><div class="ic">'+ic+'</div></div>'}
+ return '<div class="pcard">'+'<div class="hd">'+P.n.toLocaleUpperCase('tr')+'</div><div class="pr"><div class="av" style="background-image:url('+img(id)+')"></div><div><small><b>'+P.r+'</b></small>'+(tr?'<small>'+tr.join(' · ')+'</small>':'<small>'+T('Profil bilgisi henüz yok')+'</small>')+'</div></div><div class="ic">'+ic+'</div></div>'}
 function openTab(k){trkReset();const ov=document.createElement('div');ov.className='tabov';let h='';
  const name={scene:'Suç Mahalleri',kit:'Adli Kit',lab:'Laboratuvar',sus:'Şüpheliler'}[k];
  if(k==='scene'){h=TRK.scenes.length?TRK.scenes.map(c=>'<div class="it"><img src="'+img(c.scene)+'"><div><b>'+c.title+'</b><small>'+T('Bu mekânda delil arandı.')+'</small></div></div>').join(''):'<p>'+T('Henüz mekân yok.')+'</p>'}
@@ -275,18 +261,19 @@ function openTab(k){trkReset();const ov=document.createElement('div');ov.classNa
 tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=document.querySelector('.tabov');if(o)o.remove();openTab(b.dataset.t)});
 
 /* her adımda evreyi işaretle ve takip et */
+function izle(k,st){
+  const arr=(CH[chI]&&CH[chI].steps||[]).find(x=>x.t==='arrest');
+  if(k==='search'&&!TRK.scenes.some(c=>c.scene===st.scene))TRK.scenes.push({scene:st.scene,title:st.title||'Olay yeri'});
+  if(k==='lab'&&st.rows&&!TRK.labs.some(l=>l.title===st.title)){TRK.labs.push({title:st.title,rows:st.rows});if(st.kind==='otopsi'&&arr)TRK.prof=arr.prof}
+  if(k==='ask'&&st.who&&PEOPLE[st.who]&&/^p/.test(st.who)){if(!TRK.sus.includes(st.who))TRK.sus.push(st.who);const x=arr&&arr.sus.find(y=>y.id===st.who);if(x)TRK.tr[st.who]=x.tr}
+  if(arr)TRK.cul=arr.cul}
+/* kayıttan dönünce sekmeler boş kalmasın: oynanmış adımları yeniden işle */
+const _res=resume;resume=function(sv){const kalan=sv.gv===4&&sv.q?sv.q.length:0;_res(sv);if(!kalan)return;trkReset();const st=CH[chI].steps;st.slice(0,Math.max(0,st.length-kalan)).forEach(x=>izle(x.t,x))};
 const PH={search:'scene',give:'kit',match:'kit',order:'kit',lab:'lab',ask:'sus',say:'sus',slip:'sus',arrest:'sus',verdict:'sus'};
 for(const k of Object.keys(STEP)){const f=STEP[k];STEP[k]=function(st){trkReset();
-  if(k==='search'&&!TRK.scenes.some(c=>c.scene===st.scene))TRK.scenes.push({scene:st.scene,title:st.title||'Olay yeri'});
-  if(k==='lab'&&st.rows)TRK.labs.push({title:st.title,rows:st.rows});
-  if(k==='ask'&&st.who&&!TRK.sus.includes(st.who)&&PEOPLE[st.who]&&/^p/.test(st.who))TRK.sus.push(st.who);
-  if(k==='arrest'){TRK.prof=st.prof;TRK.cul=st.cul;st.sus.forEach(x=>{TRK.tr[x.id]=x.tr;if(!TRK.sus.includes(x.id))TRK.sus.push(x.id)})}
-  if(k==='verdict'&&st.list){const g=st.list.find(x=>x.guilty);if(g)TRK.cul=g.id}
+    izle(k,st);
   const ph=PH[k];tabs.classList.add('on');tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',b.dataset.t===ph));
   return f.apply(this,arguments)}}
-
-/* tutuklama kartlarına EŞLEŞME damgası */
-const _arr=STEP.arrest;STEP.arrest=function(st){_arr(st);const cards=[...app.querySelectorAll('.acard')];cards.forEach((c,i)=>{const x=st.sus[i];if(x&&x.tr.every(t=>st.prof.includes(t))){const d=document.createElement('div');d.className='stp';d.textContent=T('EŞLEŞME!');d.style.cssText='position:absolute;right:4px;top:6px;transform:rotate(-12deg);color:#ff3b5c;border:3px solid #ff3b5c;border-radius:8px;padding:1px 6px;font:900 13px system-ui;background:#fffd;pointer-events:none';c.style.position='relative';c.appendChild(d)}})};
 
 /* ===== MAHKEME + AFERİN ===== */
 function wellDone(cb){const w=document.createElement('div');w.className='wd';w.innerHTML='<div class="bd"><i>🚓</i><b>'+T('AFERİN!')+'</b><span>'+T('Dosya kapandı. Katil adalete teslim edildi.')+'</span></div>';document.body.appendChild(w);try{SFX.win()}catch(e){}w.onclick=()=>{w.remove();cb()};setTimeout(()=>{if(w.isConnected){w.remove();cb()}},3600)}
@@ -295,7 +282,7 @@ function court(cb){trkReset();const kid=TRK.cul,kn=(PEOPLE[kid]||{n:'Sanık'}).n
  const lines=[
   'Duruşmayı açıyorum. Sanığın dosyası karşımda.',
   'Olay yerinden toplanan deliller, laboratuvar raporları ve ifadeler tek bir kişiyi gösteriyor.',
-  'Sanığı kasten öldürmekten ağırlaştırılmış müebbet hapis cezasına çarptırıyorum. Duruşma sona erdi.'];
+  'Sanığı kasten öldürmekten müebbet hapis cezasına çarptırıyorum. Duruşma sona erdi.'];
  let i=0;const sc=screen('studio','<div class="court"><div class="bench"><span class="scale">⚖️</span><div class="judge" style="background-image:url('+jf+')"></div></div><div class="dlg" style="width:min(640px,94%);padding:12px 16px;font-size:16px"><b style="color:#2563eb;display:block;font-size:13px">'+T('Yargıç Hilmi Kalkan')+' · '+T('Sanık')+': '+kn+'</b><p class="ct"></p></div><button class="btn" style="width:min(640px,94%)">'+T('Devam ▸')+'</button></div>','talk');
  const ct=sc.querySelector('.ct'),b=sc.querySelector('.btn');
  const show=()=>{ct.textContent=T(lines[i]);try{say(lines[i],'anlat')}catch(e){}b.textContent=i<lines.length-1?T('Devam ▸'):T('Karar ▸')};show();
