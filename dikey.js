@@ -56,7 +56,7 @@ const st=document.createElement('style');st.textContent=`
  .pfx canvas.top{max-height:30vh;width:auto;max-width:100%;margin:0 auto}
  .labdoc{font-size:14px}.lres{font-size:14px}
  .scr .evx .acts .btn:not(.alt):not(.stop){font-size:14px;padding:12px 2px;min-height:56px;letter-spacing:-.2px}
- .court .bench{width:100%;height:150px}.court .judge{width:104px;height:124px}
+ .court .dlg{display:block}.court .bench{width:100%;height:150px}.court .judge{width:104px;height:124px}
  .logo .btn{min-height:52px}
 }
 @media (orientation:portrait) and (max-height:700px){

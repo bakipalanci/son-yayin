@@ -269,7 +269,7 @@ function izle(k,st){
   if(arr)TRK.cul=arr.cul}
 /* kayıttan dönünce sekmeler boş kalmasın: oynanmış adımları yeniden işle */
 const _res=resume;resume=function(sv){const kalan=sv.gv===4&&sv.q?sv.q.length:0;_res(sv);if(!kalan)return;trkReset();const st=CH[chI].steps;st.slice(0,Math.max(0,st.length-kalan)).forEach(x=>izle(x.t,x))};
-const PH={search:'scene',give:'kit',match:'kit',order:'kit',lab:'lab',ask:'sus',say:'sus',slip:'sus',arrest:'sus',verdict:'sus'};
+const PH={search:'scene',give:'kit',match:'kit',order:'kit',lab:'lab',ask:'sus',say:'sus',slip:'sus',arrest:'sus',verdict:'sus',itiraf:'sus'};
 for(const k of Object.keys(STEP)){const f=STEP[k];STEP[k]=function(st){trkReset();
     izle(k,st);
   const ph=PH[k];tabs.classList.add('on');tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',b.dataset.t===ph));
