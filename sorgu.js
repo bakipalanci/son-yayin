@@ -104,7 +104,7 @@ const evk=id=>{const e=EV[id];return{id,i:e.i,n:T(e.n.replace(/^[^:]{2,20}: /,''
 const adimlar=()=>(CH[chI]&&CH[chI].steps)||[];
 /* konuyla ilgisi başka: olay yerinden bulunan ama aletin kendisi olmayan deliller */
 const yerDelil=()=>{const a=[];adimlar().filter(x=>x.t==='search'&&!x.yan).forEach((s,k)=>s.liste.filter(o=>o[5]).forEach(o=>{if(!/a0$/.test(o[5]))a.push(o[5])}));return a.filter(id=>EV[id])};
-window.SORGU={evk,kar};
+
 
 /* ortak ekran: üstte zanlı, altta söz + el. */
 let nabiz=0;
@@ -170,7 +170,7 @@ STEP.itiraf=function(s){hush();const a=adimlar(),who=s.who,R0=rng(chI*577+31),si
 const _g=gen;gen=function(n,tc){const c=_g(n,tc),ar=c.steps.findIndex(s=>s.t==='arrest'),ot=c.steps.find(s=>s.kind==='otopsi');if(ar<0||!ot||!ot.rows)return c;const k=VAKA.V.findIndex(v=>ot.sub.startsWith(v.k+' · '));if(k<0||!VAKA.ITIRAF[k])return c;
  c.steps.splice(ar+1,0,{t:'itiraf',who:c.steps[ar].cul,konu:k,win:c.steps[ar].win});return c};
 /* eski kayıt: eklenen adımlar kalan sıraya girsin. Eski sıra = yeni sıranın yeni adımlar çıkarılmış hâli. */
-window.YENI_ADIM=new Set(['itiraf']);
+window.YENI_ADIM=new Set(['itiraf']);window.SORGU={evk,kar,oda,elver,durdur:()=>clearInterval(nabiz)};
 const _r=resume;resume=function(sv){try{if(sv&&sv.gv===4&&sv.q&&sv.q.length&&sv.ch>=STORY&&!sv.q.some(x=>x.yan)){ensure(sv.ch,sv);const y=CH[sv.ch].steps,q=sv.q.map(x=>x.t),es=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
-  if(!es(y.slice(-q.length).map(x=>x.t),q)){const e=y.map((x,i)=>i).filter(i=>!YENI_ADIM.has(y[i].t)),t=e.slice(-q.length);if(es(t.map(i=>y[i].t),q))sv.q=y.slice(t[0])}}}catch(e){}return _r(sv)};
+  if(!es(y.slice(-q.length).map(x=>x.t),q)){const e=y.map((x,i)=>i).filter(i=>!y[i].yan&&!YENI_ADIM.has(y[i].t)),t=e.slice(-q.length);if(es(t.map(i=>y[i].t),q))sv.q=y.slice(t[0])}}}catch(e){}return _r(sv)};
 })();

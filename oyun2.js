@@ -263,13 +263,13 @@ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=document.query
 /* her adımda evreyi işaretle ve takip et */
 function izle(k,st){
   const arr=(CH[chI]&&CH[chI].steps||[]).find(x=>x.t==='arrest');
-  if(k==='search'&&!TRK.scenes.some(c=>c.scene===st.scene))TRK.scenes.push({scene:st.scene,title:st.title||'Olay yeri'});
+  if(st.yan)return;if(k==='search'&&!TRK.scenes.some(c=>c.scene===st.scene))TRK.scenes.push({scene:st.scene,title:st.title||'Olay yeri'});
   if(k==='lab'&&st.rows&&!TRK.labs.some(l=>l.title===st.title)){TRK.labs.push({title:st.title,rows:st.rows});if(st.kind==='otopsi'&&arr)TRK.prof=arr.prof}
   if(k==='ask'&&st.who&&PEOPLE[st.who]&&/^p/.test(st.who)){if(!TRK.sus.includes(st.who))TRK.sus.push(st.who);const x=arr&&arr.sus.find(y=>y.id===st.who);if(x)TRK.tr[st.who]=x.tr}
   if(arr)TRK.cul=arr.cul}
 /* kayıttan dönünce sekmeler boş kalmasın: oynanmış adımları yeniden işle */
 const _res=resume;resume=function(sv){const kalan=sv.gv===4&&sv.q?sv.q.length:0;_res(sv);if(!kalan)return;trkReset();const st=CH[chI].steps;st.slice(0,Math.max(0,st.length-kalan)).forEach(x=>izle(x.t,x))};
-const PH={search:'scene',give:'kit',match:'kit',order:'kit',lab:'lab',ask:'sus',say:'sus',slip:'sus',arrest:'sus',verdict:'sus',itiraf:'sus'};
+const PH={search:'scene',give:'kit',match:'kit',order:'kit',lab:'lab',ask:'sus',say:'sus',slip:'sus',arrest:'sus',verdict:'sus',itiraf:'sus',olay:'scene',yansuc:'sus'};
 for(const k of Object.keys(STEP)){const f=STEP[k];STEP[k]=function(st){trkReset();
     izle(k,st);
   const ph=PH[k];tabs.classList.add('on');tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',b.dataset.t===ph));
