@@ -10,7 +10,7 @@ const N={nefes:['Nefessiz bırakılmış.','Smothered.','مات خنقاً.','�
 const YON={el:[W('El izi','Hand mark','أثر اليد','손자국'),W('Baş parmak izi sağda. Saldırgan solak.','Thumb mark on the right. The attacker is left-handed.','أثر الإبهام على اليمين. المهاجم أعسر.','엄지 자국이 오른쪽. 범인은 왼손잡이다.'),W('Baş parmak izi solda. Saldırgan sağ elini kullanıyor.','Thumb mark on the left. The attacker is right-handed.','أثر الإبهام على اليسار. المهاجم أيمن.','엄지 자국이 왼쪽. 범인은 오른손잡이다.')],
  yara:[W('Yaranın yönü','Direction of the wound','اتجاه الجرح','상처 방향')],darbe:['Darbe yönü']};
 const lif=W('Üstünden iplik kopmuş. Kurbanın yüzüne bununla bastırılmış.','Fibres are torn from it. It was pressed on the victim\'s face.','انتُزعت منه ألياف. ضُغط به على وجه الضحية.','섬유가 뜯겨 있다. 이것으로 피해자의 얼굴을 눌렀다.'),akim=W('Kablosu soyulmuş, ucu yanık. Kurban buna dokununca akıma kapılmış.','The cable is stripped and the end is burnt. The victim touched it and was electrocuted.','سلكه مكشوف وطرفه محترق. لمسه الضحية فصعقه التيار.','전선 피복이 벗겨지고 끝이 탔다. 피해자가 만지자 감전됐다.'),gogus=W('Tabanında kumaş izi var. Kurbanın göğsüne bununla vurulmuş.','There is a fabric print on the base. It was used to strike the chest.','على قاعدته أثر قماش. ضُرب به صدر الضحية.','바닥에 천 자국이 있다. 이것으로 가슴을 가격했다.');
-const YUZ={0:[50,38,2.5],6:[50,33,2],7:[50,34,2.6],8:[50,41,2.4]};
+const YUZ={0:[50,38,2.5],6:[50,33,2],7:[50,34,2.6],8:[50,41,2.4],15:[50,27,3.1]};
 VAKA.OLUM=[
 /* 0 dede */{z:Z(N.nefes,G),yon:'el',adim:['elizi','kesi','organ','boru','kan'],org:['o_kalp','o_akciger'],kusur:['o_akciger','nokta',1240],f_org:'f_nokta',alet:{villa:['Mor maske','🎭',lif]}},
 /* 1 taksici */{z:Z(N.delici,G),yon:'yara',adim:['sonda','kesi','emme','organ','tirnak'],yara:[59,38],kanyer:[[.12,.4,.34,.21],[-.12,.62,.3,.16]],ml:1400,org:['o_karaciger','o_kalp'],kusur:['o_kalp','delik'],f_org:'f_kdelik',alet:{terminal:['Gökkuşağı sırt çantası','🔪',W('Ön gözünde silinmiş bir bıçak var. Kabzada kan kalmış.','A wiped knife is in the front pocket. Blood is left on the handle.','في جيبها الأمامي سكين ممسوحة. بقي دم على المقبض.','앞주머니에 닦은 칼이 있다. 손잡이에 피가 남았다.')]}},
@@ -27,7 +27,7 @@ VAKA.OLUM=[
 /* 12 taş ustası */{z:V[12].z,yon:'darbe',adim:['isik','rontgen','beyin','kesi','kan']},
 /* 13 dernek başkanı */{z:V[13].z,yon:'darbe',adim:['saat','rontgen','beyin','kesi','organ'],org:['o_akciger','o_kalp','o_karaciger'],f_org:'f_saglam'},
 /* 14 tablo onarımcısı */{z:Z(N.akim,G),yon:'el',adim:['elizi','avuc','kesi','mikro','kan'],mik:1},
-/* 15 bağlama ustası */{z:Z(N.zehir,G),yon:'el',adim:['isik','kesi','mide','test','tirnak'],mide:1},
+/* 15 bağlama ustası */{z:Z(N.zehir,G),yon:'el',adim:['elizi','kesi','mide','test','tirnak'],mide:1},
 /* 16 sandık başkanı */{z:Z(N.gogus,G),yon:'darbe',adim:['tirnak','kaburga','kesi','emme','organ'],kanyer:[[.14,.54,.32,.17],[-.1,.74,.34,.16]],ml:1600,org:['o_kalp','o_karaciger','o_dalak'],kusur:['o_dalak','yirtik'],f_org:'f_dalak'}];
 VAKA.OLUM[11].alet=VAKA.OLUM[4].alet;
 VAKA.OLUM.forEach((o,k)=>{V[k].z=o.z;if(YUZ[k]){o.el='v'+k+'.jpg';o.elz=YUZ[k]}});
