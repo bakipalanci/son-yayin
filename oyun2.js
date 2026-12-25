@@ -277,8 +277,7 @@ for(const k of Object.keys(STEP)){const f=STEP[k];STEP[k]=function(st){trkReset(
 
 /* ===== MAHKEME + AFERİN ===== */
 function wellDone(cb){const w=document.createElement('div');w.className='wd';w.innerHTML='<div class="bd"><i>🚓</i><b>'+T('AFERİN!')+'</b><span>'+T('Dosya kapandı. Katil adalete teslim edildi.')+'</span></div>';document.body.appendChild(w);try{SFX.win()}catch(e){}w.onclick=()=>{w.remove();cb()};setTimeout(()=>{if(w.isConnected){w.remove();cb()}},3600)}
-function court(cb){trkReset();const kid=TRK.cul,kn=(PEOPLE[kid]||{n:'Sanık'}).n;const R=typeof rng==='function'?rng(chI*131+7):Math.random;
- let jf='';try{jf=portrait(R,true,'carsi','mahkeme').src}catch(e){}
+function court(cb){trkReset();const kid=TRK.cul,kn=(PEOPLE[kid]||{n:'Sanık'}).n; const jf='yuz/h0.jpg';
  const lines=[
   'Duruşmayı açıyorum. Sanığın dosyası karşımda.',
   'Olay yerinden toplanan deliller, laboratuvar raporları ve ifadeler tek bir kişiyi gösteriyor.',

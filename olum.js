@@ -24,10 +24,14 @@ VAKA.OLUM=[
 /* 9 baba */{z:Z(N.delici,G),yon:'yara',adim:['isik','sonda','kesi','organ','kan'],iz:'i_cene',r:'r_g',yara:[64,36],org:['o_kalp','o_akciger'],kusur:['o_akciger','adelik'],f_org:'f_adelik',alet:{villa:['Şemsiye','☂️',W('Metal ucunda kan izi var. Yara bununla açılmış.','There is blood on the metal tip. It made the wound.','على طرفها المعدني دم. هي التي أحدثت الجرح.','금속 끝에 핏자국이 있다. 이것으로 찔렀다.')]}},
 /* 10 veznedar */{z:Z(N.gogus,A),yon:'darbe',adim:['kesi','kaburga','organ','emme','saat'],kanyer:[[-.14,.52,.3,.18],[.1,.72,.36,.17]],ml:2100,org:['o_dalak','o_akciger','o_karaciger'],kusur:['o_karaciger','kyirtik'],f_org:'f_karaciger',alet:{kadikoy:['Asma terazi','⚖️',gogus]}},
 /* 11 daire sahibi */{z:Z(N.akim,G),yon:'el',adim:['saat','avuc','kesi','mikro','elizi'],mik:1},
-/* 12 taş ustası */{z:V[12].z,yon:'darbe',adim:['isik','rontgen','beyin','kesi','kan']}];
+/* 12 taş ustası */{z:V[12].z,yon:'darbe',adim:['isik','rontgen','beyin','kesi','kan']},
+/* 13 dernek başkanı */{z:V[13].z,yon:'darbe',adim:['saat','rontgen','beyin','kesi','organ'],org:['o_akciger','o_kalp','o_karaciger'],f_org:'f_saglam'},
+/* 14 tablo onarımcısı */{z:Z(N.akim,G),yon:'el',adim:['elizi','avuc','kesi','mikro','kan'],mik:1},
+/* 15 bağlama ustası */{z:Z(N.zehir,G),yon:'el',adim:['isik','kesi','mide','test','tirnak'],mide:1},
+/* 16 sandık başkanı */{z:Z(N.gogus,G),yon:'darbe',adim:['tirnak','kaburga','kesi','emme','organ'],kanyer:[[.14,.54,.32,.17],[-.1,.74,.34,.16]],ml:1600,org:['o_kalp','o_karaciger','o_dalak'],kusur:['o_dalak','yirtik'],f_org:'f_dalak'}];
 VAKA.OLUM[11].alet=VAKA.OLUM[4].alet;
 VAKA.OLUM.forEach((o,k)=>{V[k].z=o.z;if(YUZ[k]){o.el='v'+k+'.jpg';o.elz=YUZ[k]}});
-VAKA.OLUM[4].el=VAKA.OLUM[11].el='avuc0.jpg';VAKA.OLUM[4].elz=VAKA.OLUM[11].elz=[48,78,2.5];VAKA.OLUM[5].el='g5.jpg';VAKA.OLUM[5].elz=[50,31.5,1.6];
+VAKA.OLUM[4].el=VAKA.OLUM[11].el=VAKA.OLUM[14].el='avuc0.jpg';VAKA.OLUM[4].elz=VAKA.OLUM[11].elz=VAKA.OLUM[14].elz=[48,78,2.5];VAKA.OLUM[5].el='g5.jpg';VAKA.OLUM[5].elz=[50,31.5,1.6];
 const yer1=c=>((c&&c.steps||[]).find(s=>s.t==='search')||{}).scene;
 VAKA.OLUM[0].lif=()=>'#7d3fc0';VAKA.OLUM[7].lif=()=>yer1(CH[chI])==='esenyurt'?'#e05a78':'#2f8fd0';
 V[0].c=W('Önce eceli sanıldı. Adli tıp, dedenin nefessiz bırakıldığını buldu.','It looked like a natural death. Forensics found that he had been smothered.','ظنوه موتاً طبيعياً. لكن الطب الشرعي وجد أنه خُنق.','자연사로 보였다. 그러나 부검에서 질식사로 밝혀졌다.');

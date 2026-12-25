@@ -59,7 +59,7 @@ const _match=STEP.match;STEP.match=function(s){_match(s);const p=app.querySelect
 /* harita */
 const _se=startEndless;startEndless=function(i){S.gv=4;_se(i)};
 const _re=resume;resume=function(sv){if(sv.gv!==4){/* eski sürümde yarım kalan bölüm yeni kurguyla baştan açılır */delete sv.q;sv.ev=[];sv.flags={};sv.hist=[];sv.wrong=0;delete sv.tc}sv.gv=4;_re(sv)};
-const placeName=i=>THEMES[i%THEMES.length][0]+(CASTS[i]?' · '+CASTS[i][0]:'');
+const placeName=i=>THEMES[KONU(i,THEMES.length)][0]+(CASTS[i]?' · '+CASTS[i][0]:'');
 function harita(){const sv=load()||null,cur=sv?sv.ch:0,stars=sv&&sv.st||{};document.getElementById('hud').style.display='none';
 const sc=screen('studio','<div class="mhead">🗺️ Dosya haritası<small>Toplam yıldız: '+((sv&&sv.stars)||0)+'</small></div><div class="mlist"></div><div class="mfoot"><button class="btn alt mback">◂ Ana ekran</button><button class="btn mplay">Oyna ▸</button></div>','map');
 const L=sc.querySelector('.mlist'),from=Math.max(0,cur-5),play=()=>{if(sv){S=sv;resume(sv)}else{title();const b=app.querySelector('.logo .new');b&&b.click()}};
