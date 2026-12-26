@@ -4,7 +4,9 @@ on:
     branches: [magaza]
 permissions:
   contents: read
-concurrency: {group: magaza-deneme-${{ github.sha }}, cancel-in-progress: true}
+concurrency:
+  group: "magaza-deneme-${{ github.sha }}"
+  cancel-in-progress: true
 defaults: {run: {working-directory: uygulama, shell: 'bash -eo pipefail {0}'}}
 jobs:
   android:
