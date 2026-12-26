@@ -66,7 +66,20 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath cikti/App.xcarchive archive CODE_SIGNING_ALLOWED=NO -quiet
           APP=cikti/App.xcarchive/Products/Applications/App.app; ls "$APP"; du -sh "$APP"; test -f "$APP/PrivacyInfo.xcprivacy"
           plutil -p "$APP/Info.plist" | tee cikti/ios-info.txt; rm -rf cikti/App.xcarchive
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ios, path: "uygulama/cikti/*"}
+  ios-benzetim:
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {aygit: [buyuk, orta, tablet]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: python3 -m venv ~/v && ~/v/bin/pip -q install opencv-python-headless numpy && npm ci && mkdir -p cikti
       - name: Benzetimde deneme
+        timeout-minutes: 28
         run: |
           ~/v/bin/python araclar/www_yap.py
           npx cap sync ios
@@ -74,7 +87,7 @@ jobs:
           DENEME=1 ~/v/bin/python araclar/www_yap.py
           npx cap sync ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/deneme build CODE_SIGNING_ALLOWED=NO -quiet
-          bash araclar/ios_dene.sh
+          bash araclar/ios_dene.sh ${{ matrix.aygit }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: ios, path: "uygulama/cikti/*"}
+        with: {name: 'ios-${{ matrix.aygit }}', path: "uygulama/cikti/*"}

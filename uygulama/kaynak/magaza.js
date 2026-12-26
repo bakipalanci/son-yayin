@@ -49,6 +49,7 @@ st.textContent = `.bilgi{max-height:calc(100dvh - 32px - env(safe-area-inset-top
 .bilgi .kay{overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px;line-height:1.45;font-size:15px;min-height:0}
 .bilgi h3{font-size:19px}.bilgi h4{font-size:16px;color:#ffd54f;margin-top:8px}.bilgi small{opacity:.75}
 .bilgi .btn{min-height:50px}.gzl{background:none;border:0;color:#cfd3ff;text-decoration:underline;font:600 14px system-ui;padding:12px;min-height:44px;cursor:pointer;align-self:center}
+:lang(ar) .logo h1{line-height:1.5;padding:4px 0 10px}
 :lang(en) .evx .bag.seal::after{content:'SEALED'}:lang(ar) .evx .bag.seal::after{content:'مختوم'}:lang(ko) .evx .bag.seal::after{content:'봉인됨'}
 html{-webkit-text-size-adjust:100%}body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}.bilgi .kay{-webkit-user-select:text;user-select:text}
 /* otopsinin iç muayenesi: tarama görüntüsü */
