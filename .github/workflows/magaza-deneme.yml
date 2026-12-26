@@ -2,6 +2,7 @@ name: Mağaza denemesi
 on:
   push:
     branches: [magaza]
+    paths-ignore: [".github/workflows/magaza-iphone.yml", "uygulama/araclar/ios_dene.sh", "uygulama/BENIOKU.md"]
 permissions:
   contents: read
 concurrency:
@@ -71,25 +72,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: ios, path: "uygulama/cikti/*"}
-  ios-benzetim:
-    runs-on: macos-26
-    timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {aygit: [buyuk, orta, tablet]}}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 24}
-      - run: python3 -m venv ~/v && ~/v/bin/pip -q install opencv-python-headless numpy && npm ci && mkdir -p cikti
-      - name: Benzetimde deneme
-        timeout-minutes: 28
-        run: |
-          ~/v/bin/python araclar/www_yap.py
-          npx cap sync ios
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/normal build CODE_SIGNING_ALLOWED=NO -quiet
-          DENEME=1 ~/v/bin/python araclar/www_yap.py
-          npx cap sync ios
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/deneme build CODE_SIGNING_ALLOWED=NO -quiet
-          bash araclar/ios_dene.sh ${{ matrix.aygit }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'ios-${{ matrix.aygit }}', path: "uygulama/cikti/*"}
