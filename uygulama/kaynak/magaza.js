@@ -34,12 +34,22 @@ const T = {
 };
 const say = s => tr(s);
 
+/* ---- öbür dillerde Türkçe kalan yazılar ---- */
+W('CANLI', 'LIVE', 'مباشر', '생방송'); W('ONAYLANDI', 'APPROVED', 'معتمد', '승인됨');
+W('Sanığı kasten öldürmekten müebbet hapis cezasına çarptırıyorum. Duruşma sona erdi.', 'I sentence the defendant to life in prison for murder. The hearing is closed.', 'أحكم على المتهم بالسجن المؤبد بتهمة القتل العمد. رُفعت الجلسة.', '피고인에게 살인죄로 무기징역을 선고한다. 재판을 마친다.');
+PAT.unshift(
+  [/^(.+) bir delil getirdi\. Usulüne uygun topla\.$/, '$1 brought evidence. Collect it by the book.', 'أحضر $1 دليلاً. اجمعه حسب الأصول.', '$1이(가) 증거를 가져왔다. 절차대로 수집하라.'],
+  [/^SERİ x(\d+)(.*)$/, 'STREAK x$1$2', 'سلسلة x$1$2', '연속 x$1$2'],
+  [/^(\d+) puan$/, '$1 points', '$1 نقطة', '$1점'],
+  [/^Dosya No: (SY-\d+) · Analiz Raporu$/, 'File no: $1 · Analysis report', 'ملف رقم: $1 · تقرير تحليل', '사건 번호: $1 · 분석 보고서']);
+
 /* ---- görünüm ---- */
 const st = document.createElement('style');
 st.textContent = `.bilgi{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;text-align:start!important}
 .bilgi .kay{overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px;line-height:1.45;font-size:15px;min-height:0}
 .bilgi h3{font-size:19px}.bilgi h4{font-size:16px;color:#ffd54f;margin-top:8px}.bilgi small{opacity:.75}
 .bilgi .btn{min-height:50px}.gzl{background:none;border:0;color:#cfd3ff;text-decoration:underline;font:600 14px system-ui;padding:12px;min-height:44px;cursor:pointer;align-self:center}
+:lang(en) .evx .bag.seal::after{content:'SEALED'}:lang(ar) .evx .bag.seal::after{content:'مختوم'}:lang(ko) .evx .bag.seal::after{content:'봉인됨'}
 html{-webkit-text-size-adjust:100%}body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}.bilgi .kay{-webkit-user-select:text;user-select:text}
 /* otopsinin iç muayenesi: tarama görüntüsü */
 .tarama .ots:is([data-a=kesi],[data-a=organ],[data-a=emme],[data-a=beyin],[data-a=boru],[data-a=mide],[data-a=sonda]){filter:grayscale(1) contrast(1.25) brightness(.7) sepia(1) hue-rotate(155deg) saturate(1.7)}`;
@@ -83,6 +93,10 @@ async function geriYukle() {
   try { const {value} = await Preferences.get({key: 'yedek'}); if (!value) return; const o = JSON.parse(value); for (const k in o) localStorage.setItem(k, o[k]); if (o.sonyayin_v1 && document.querySelector('.logo')) location.reload() } catch (e) {}
 }
 geriYukle(); setInterval(yedekle, 10000);
+
+/* ---- tablet: oyun ekranı doldursun (görüntü alanı daraltılır, yazılar büyür) ---- */
+const vp = document.querySelector('meta[name=viewport]'), tablet = Math.min(screen.width, screen.height) >= 700;
+if (tablet && yerel) { let eski = ''; const ayarla = () => { const yan = matchMedia('(orientation:landscape)').matches, v = 'width=' + (yan ? 1000 : 640) + ',viewport-fit=cover'; if (v !== eski) { eski = v; vp.content = v } }; ayarla(); addEventListener('orientationchange', () => setTimeout(ayarla, 50)); matchMedia('(orientation:landscape)').addEventListener('change', ayarla) }
 
 /* ---- telefon ---- */
 const arka = () => { try { hush() } catch (e) {} try { if (AC && AC.state === 'running') AC.suspend() } catch (e) {} yedekle() };

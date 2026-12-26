@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 concurrency: {group: magaza-deneme, cancel-in-progress: true}
-defaults: {run: {working-directory: uygulama}}
+defaults: {run: {working-directory: uygulama, shell: 'bash -eo pipefail {0}'}}
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -19,14 +19,16 @@ jobs:
       - run: npm ci && python3 -m pip install --user opencv-python-headless numpy
       - name: Mağaza paketi
         run: |
-          python3 araclar/www_yap.py && npx cap sync android
+          python3 araclar/www_yap.py
+          npx cap sync android
           cd android && ./gradlew --no-daemon -q bundleRelease assembleDebug lintVitalRelease
           mkdir -p ../cikti && cp app/build/outputs/bundle/release/app-release.aab ../cikti/ && cp app/build/outputs/apk/debug/app-debug.apk ../cikti/son-yayin-kur-dene.apk
           "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/aapt2 dump badging ../cikti/son-yayin-kur-dene.apk | tee ../cikti/apk.txt | head -40
           ls -la ../cikti
       - name: Kendi kendine oynayan deneme yapımı
         run: |
-          DENEME=1 python3 araclar/www_yap.py && npx cap sync android
+          DENEME=1 python3 araclar/www_yap.py
+          npx cap sync android
           cd android && ./gradlew --no-daemon -q assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../cikti/deneme.apk
       - name: KVM
         working-directory: .
@@ -58,16 +60,19 @@ jobs:
           npm ci && xcodebuild -version && xcrun simctl list devices available | head -60
       - name: Telefon için derleme (imzasız)
         run: |
-          ~/v/bin/python araclar/www_yap.py && npx cap sync ios
+          ~/v/bin/python araclar/www_yap.py
+          npx cap sync ios
           mkdir -p cikti
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath cikti/App.xcarchive archive CODE_SIGNING_ALLOWED=NO -quiet
           APP=cikti/App.xcarchive/Products/Applications/App.app; ls "$APP"; du -sh "$APP"; test -f "$APP/PrivacyInfo.xcprivacy"
           plutil -p "$APP/Info.plist" | tee cikti/ios-info.txt; rm -rf cikti/App.xcarchive
       - name: Benzetimde deneme
         run: |
-          ~/v/bin/python araclar/www_yap.py && npx cap sync ios
+          ~/v/bin/python araclar/www_yap.py
+          npx cap sync ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/normal build CODE_SIGNING_ALLOWED=NO -quiet
-          DENEME=1 ~/v/bin/python araclar/www_yap.py && npx cap sync ios
+          DENEME=1 ~/v/bin/python araclar/www_yap.py
+          npx cap sync ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/deneme build CODE_SIGNING_ALLOWED=NO -quiet
           bash araclar/ios_dene.sh
       - uses: actions/upload-artifact@v4

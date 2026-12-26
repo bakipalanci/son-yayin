@@ -3,7 +3,7 @@
 Kullanım: OYUN=/yol/son-yayin python3 araclar/www_yap.py     Canlı dosyalara dokunmaz."""
 import base64,json,os,re,shutil,subprocess,sys,tempfile
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OYUN=os.environ.get('OYUN') or os.path.join(K,'..','..')
+OYUN=os.environ.get('OYUN') or os.path.dirname(K)
 W=os.environ.get('CIKTI') or os.path.join(K,'www');ayar=json.load(open(K+'/magaza_ayar.json',encoding='utf8'));giz=json.load(open(K+'/metin/gizlilik.json',encoding='utf8'))
 if os.environ.get('OTOPSI'):ayar['otopsi']=os.environ['OTOPSI']
 assert ayar['otopsi'] in('acik','tarama')
@@ -18,7 +18,9 @@ JS=re.findall(r'<script src="([\w.]+\.js)"></script>',s)
 assert 'dikey.js' in JS and len(JS)>=14
 for f in JS:
     t=oku(os.path.join(OYUN,f))
-    if f=='oyun2.js':t=t.replace('CRIMINAL CASE DÜZENİ','EKRAN DÜZENİ')
+    if f=='oyun2.js':
+        t=t.replace('CRIMINAL CASE DÜZENİ','EKRAN DÜZENİ')
+        t=bir(t,"if(!/parmak/i.test(s.title||''))return _lab(s);","if(!/parmak/i.test(s.title||'')&&!(s.kind==='lab'&&s.n>=200))return _lab(s);")   # parmak izi oyunu öbür dillerde de açılsın
     if f=='otopsi.js':t=bir(t,'ADLİ TIP KURUMU','ADLİ TIP RAPORU')   # gerçek devlet kurumunun adı
     if f=='ses.js':t=t.replace(' (Google AI Studio)','')
     yaz(os.path.join(W,f),t)
