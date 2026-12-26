@@ -96,7 +96,7 @@ async function geriYukle() {
 geriYukle(); setInterval(yedekle, 10000);
 
 /* ---- tablet: oyun ekranı doldursun (görüntü alanı daraltılır, yazılar büyür) ---- */
-const vp = document.querySelector('meta[name=viewport]'), tablet = Math.min(screen.width, screen.height) >= 700;
+const vp = document.querySelector('meta[name=viewport]'), tablet = Math.min(innerWidth, innerHeight) >= 700;
 if (tablet && yerel) { let eski = ''; const ayarla = () => { const yan = matchMedia('(orientation:landscape)').matches, v = 'width=' + (yan ? 1000 : 640) + ',viewport-fit=cover'; if (v !== eski) { eski = v; vp.content = v } }; ayarla(); addEventListener('orientationchange', () => setTimeout(ayarla, 50)); matchMedia('(orientation:landscape)').addEventListener('change', ayarla) }
 
 /* ---- telefon ---- */
