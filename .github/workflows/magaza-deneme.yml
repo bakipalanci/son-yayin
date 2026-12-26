@@ -1,0 +1,75 @@
+name: Mağaza denemesi
+on:
+  push:
+    branches: [magaza]
+permissions:
+  contents: read
+concurrency: {group: magaza-deneme, cancel-in-progress: true}
+defaults: {run: {working-directory: uygulama}}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: npm ci && python3 -m pip install --user opencv-python-headless numpy
+      - name: Mağaza paketi
+        run: |
+          python3 araclar/www_yap.py && npx cap sync android
+          cd android && ./gradlew --no-daemon -q bundleRelease assembleDebug lintVitalRelease
+          mkdir -p ../cikti && cp app/build/outputs/bundle/release/app-release.aab ../cikti/ && cp app/build/outputs/apk/debug/app-debug.apk ../cikti/son-yayin-kur-dene.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/aapt2 dump badging ../cikti/son-yayin-kur-dene.apk | tee ../cikti/apk.txt | head -40
+          ls -la ../cikti
+      - name: Kendi kendine oynayan deneme yapımı
+        run: |
+          DENEME=1 python3 araclar/www_yap.py && npx cap sync android
+          cd android && ./gradlew --no-daemon -q assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../cikti/deneme.apk
+      - name: KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          working-directory: uygulama
+          script: bash araclar/android_dene.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android, path: "uygulama/cikti/*"}
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: |
+          python3 -m venv ~/v && ~/v/bin/pip -q install opencv-python-headless numpy
+          npm ci && xcodebuild -version && xcrun simctl list devices available | head -60
+      - name: Telefon için derleme (imzasız)
+        run: |
+          ~/v/bin/python araclar/www_yap.py && npx cap sync ios
+          mkdir -p cikti
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath cikti/App.xcarchive archive CODE_SIGNING_ALLOWED=NO -quiet
+          APP=cikti/App.xcarchive/Products/Applications/App.app; ls "$APP"; du -sh "$APP"; test -f "$APP/PrivacyInfo.xcprivacy"
+          plutil -p "$APP/Info.plist" | tee cikti/ios-info.txt; rm -rf cikti/App.xcarchive
+      - name: Benzetimde deneme
+        run: |
+          ~/v/bin/python araclar/www_yap.py && npx cap sync ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/normal build CODE_SIGNING_ALLOWED=NO -quiet
+          DENEME=1 ~/v/bin/python araclar/www_yap.py && npx cap sync ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/deneme build CODE_SIGNING_ALLOWED=NO -quiet
+          bash araclar/ios_dene.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ios, path: "uygulama/cikti/*"}

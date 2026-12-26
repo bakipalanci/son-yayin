@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Son Yayın</string>
+    <string name="title_activity_main">Son Yayın</string>
+    <string name="package_name">com.bakipalanci.sonyayin</string>
+    <string name="custom_url_scheme">com.bakipalanci.sonyayin</string>
+</resources>

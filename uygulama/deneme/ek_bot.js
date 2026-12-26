@@ -1,0 +1,10 @@
+window.BOT_EK=(A,q,kotu)=>{const iz=q('.izy');if(!iz)return;const b=q('.otb'),y=document.querySelector('.yn[data-ok="1"]');if(y){if(kotu&&!iz._k){iz._k=1;document.querySelector('.yn[data-ok="0"]').click();return 'yanlış yön'}y.click();return 'yön'}
+const n=document.querySelector('.num');if(n){const c=CH[chI].steps.find(s=>s.t==='arrest').prof[3].match(/\d+/)[0],r=CH[chI].steps.find(s=>s.kind==='otopsi').rows[3][1].match(/\d+/)[0];if(c!==r)return 'NUMARAYOK';if(kotu&&!iz._n){iz._n=1;[...n.children].find(x=>x.dataset.n!==c).click();return 'yanlış numara'}n.querySelector('[data-n="'+c+'"]').click();return 'numara'}
+const s=document.querySelector('.izy .ots');if(b){if(s._koy&&!document.querySelector('.otz'))s._koy(s._uc);b.click();return 'iz düğme'}
+const r=s.getBoundingClientRect(),ev=(t,x,yy)=>s.dispatchEvent(new PointerEvent(t,{pointerId:1,clientX:r.left+r.width*x/100,clientY:r.top+r.height*yy/100,bubbles:true}));
+const d=[...document.querySelectorAll('.dml')];if(d.length){if(d.every(x=>+x.style.opacity>=1))return 'w';ev('pointerdown',50,50);d.forEach(x=>{for(let k=0;k<8;k++)ev('pointermove',parseFloat(x.style.left),parseFloat(x.style.top))});ev('pointerup',50,50);return 'luminol'}
+if(document.querySelector('.kmr')){ev('pointerdown',50,8);for(const x of [40,50,60])for(let k=8;k<=94;k+=3)ev('pointermove',x,k);ev('pointerup',50,90);return 'kaldır'}return 'w'};
+{const _b=BOT_EK;window.BOT_EK=(A,q,kotu)=>{if(q('.stop')){const s=CH[chI].steps.find(x=>x.t==='slip');if(q('.tx').textContent===tr(s.lines[s.at])||q('.tx').textContent===s.lines[s.at]){q('.stop').click();return 'dur'}return 'w'}
+ const k=document.querySelector('.klp');if(k){k._bit();return 'kelepçe'}
+ const onk=q('.onk'),ids=A('.els button').map(b=>b.dataset.k);if(onk&&ids.some(x=>/^y/.test(x))){if(ids.length!==4||new Set(A('.els button b').map(x=>x.textContent)).size!==4)return 'YANELYOK '+ids;if(kotu&&!q('.els .yok')){A('.els button').find(b=>!/^y/.test(b.dataset.k)).click();onk.click();return 'yanlış yan delil'}A('.els button').find(b=>/^y/.test(b.dataset.k)).click();if(onk.disabled)return 'w';onk.click();return 'yan delil'}
+ return _b(A,q,kotu)}}

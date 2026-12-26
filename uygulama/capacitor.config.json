@@ -1,0 +1,25 @@
+{
+  "appId": "com.bakipalanci.sonyayin",
+  "appName": "Son Yayın",
+  "webDir": "www",
+  "backgroundColor": "#07080dff",
+  "zoomEnabled": false,
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 4000,
+      "backgroundColor": "#07080d",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
+  }
+}

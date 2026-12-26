@@ -1,0 +1,24 @@
+{
+  "name": "son-yayin-uygulama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Son Yayın – Kayıp Dosyaları mağaza uygulaması (Capacitor)",
+  "scripts": {
+    "hazirla": "python3 araclar/www_yap.py",
+    "esitle": "npm run hazirla && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}
