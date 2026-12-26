@@ -2,7 +2,7 @@ name: Sanal iPhone denemesi
 on:
   push:
     branches: [magaza]
-    paths: [".github/workflows/magaza-iphone.yml", "uygulama/araclar/ios_dene.sh"]
+    paths: [".github/workflows/magaza-iphone.yml", "uygulama/araclar/ios_dene.sh", "uygulama/deneme/**", "uygulama/capacitor.config.json"]
 permissions:
   contents: read
 defaults: {run: {working-directory: uygulama, shell: 'bash -eo pipefail {0}'}}
@@ -10,7 +10,6 @@ jobs:
   ios-benzetim:
     runs-on: macos-15
     timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {aygit: [orta, tablet]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +26,7 @@ jobs:
           DENEME=1 ~/v/bin/python araclar/www_yap.py
           npx cap sync ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/deneme build CODE_SIGNING_ALLOWED=NO -quiet
-          bash araclar/ios_dene.sh ${{ matrix.aygit }}
+          for a in orta tablet; do bash araclar/ios_dene.sh $a || touch /tmp/kaldi; done; test ! -e /tmp/kaldi
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'ios-${{ matrix.aygit }}', path: "uygulama/cikti/*"}
+        with: {name: ios-benzetim, path: "uygulama/cikti/*"}

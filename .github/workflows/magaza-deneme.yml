@@ -2,7 +2,7 @@ name: Mağaza denemesi
 on:
   push:
     branches: [magaza]
-    paths-ignore: [".github/workflows/magaza-iphone.yml", "uygulama/araclar/ios_dene.sh", "uygulama/BENIOKU.md"]
+    paths-ignore: [".github/workflows/magaza-iphone.yml", "uygulama/araclar/ios_dene.sh", "uygulama/BENIOKU.md", "uygulama/deneme/**"]
 permissions:
   contents: read
 concurrency:
